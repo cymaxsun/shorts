@@ -7,6 +7,8 @@
 - Individual transcripts: `references/ricks-clips/transcripts/01_...` – `33_...`
 - Videos (zero duplicates): `#1–#14` in `out/refs/ricks-clips/`, `#15–#33` in `references/ricks-clips/videos/`
 
+For scriptwriting, use the [hook and story archetype guide](HOOKS.md). It codes all 33 openings and replaces this report’s one-size-fits-all scripting checklist with rules for each story archetype.
+
 ---
 
 ## 1. Full Performance Leaderboard (All 33 Shorts)

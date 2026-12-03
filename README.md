@@ -8,8 +8,10 @@ Vertical animated story shorts (`1080×1920` / `1440×2560`, `30 fps`) built wit
 | --- | --- |
 | `.agents/skills/stick-3d-short/SKILL.md` | Default V2 production skill and quality targets |
 | `AGENTS.md` | Repo-level agent instructions |
+| `src/lib/pbr3d/` | CC0 Poly Haven HDRI reflections, PBR normal/roughness textures, glTF props/foliage, instanced 3D grass & ballast |
 | `src/lib/stick2d/` | 2D hand-drawn stick-figure actors (`StickActor`, outfits, expressions, lip-sync, `cardShade`) |
-| `src/lib/smooth3d/` | Beveled/curved 3D sets, painted stylized materials, `StylizedRig` lighting, Remotion/Three sync |
+| `src/lib/smooth3d/` | Beveled/curved 3D prop helpers, volumetric shafts, `StylizedRig`, Remotion/Three sync |
+| `scripts/fetch_polyhaven.py` | Downloads CC0 Poly Haven HDRIs, 1K PBR textures, and glTF models into `public/assets/pbr/` |
 | `src/lib/camera/` | Ease-in-out camera glides, capped hold push-ins, impact kicks, punch-ins, DOF focus |
 | `src/lib/vfx/` | Grounded physical VFX (`ComicParticles`, `ImpactRing`, `SpeedLines`, `FlashOverlay`) |
 | `src/lib/captions/` | Locked `70.3%` 1–2 word kinetic captions (`buildCaptionChunks`, `KineticCaptions`) |
@@ -21,10 +23,11 @@ Vertical animated story shorts (`1080×1920` / `1440×2560`, `30 fps`) built wit
 
 ## Setup
 
-Install Node dependencies and verify types:
+Install Node dependencies, fetch CC0 Poly Haven PBR assets (`public/assets/pbr/`), and verify types:
 
 ```sh
 npm ci
+python3 scripts/fetch_polyhaven.py
 npm run typecheck
 npm run studio
 ```

@@ -1239,7 +1239,7 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   const microSway = Math.sin(t * 2.1 + seed * 1.1) * 1.7;
   const microHeadBob = Math.sin(t * 3.6 + seed * 1.5) * 2.5 + Math.cos(t * 6.2 + seed) * 0.8;
   const bob = isWalk
-    ? -Math.abs(Math.sin(two * phase)) * 12 * u
+    ? -Math.abs(Math.sin(two * phase)) * (opts.feet ? 3.2 : 12) * u
     : isRage ? Math.abs(Math.sin(t * 42)) * 4 * u : isShock ? -16 * u : idleBob;
   const seatDrop = isSit ? 0.46 * HH : 0;
 
@@ -1252,7 +1252,15 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   // 1. SLENDER STICK LEGS & THIN BENT-STROKE TICK FEET
   const legW = 5.6 * u;
   const footW = 6.8 * u;
-  if (isSit) {
+  if (opts.feet && !opts.hideLegs) {
+    opts.feet.forEach(({ankle, toe}, i) => {
+      const side = i === 0 ? -1 : 1;
+      const hip: P2 = [300 + side * 14 * u, torsoBot - .12 * HH];
+      const knee: P2 = [(hip[0] + ankle[0]) * .5 + (toe[0] - ankle[0]) * .26, (hip[1] + ankle[1]) * .50];
+      p.stroke(throughCurve(hip, knee, ankle), legW, INK);
+      p.stroke([ankle, toe], footW, INK);
+    });
+  } else if (isSit && !opts.hideLegs) {
     // Classic seated stick legs dangling/resting cleanly (Horse Mirror bench look!)
     for (const side of [-1, 1] as const) {
       const hx = 300 + side * 14 * u;
@@ -1264,7 +1272,7 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
       p.stroke(throughCurve([hx, hy], [kx, ky], [fx, fy]), legW, INK);
       p.stroke([[fx, fy], [fx + side * 15 * u, fy + 2 * u]], footW, INK);
     }
-  } else {
+  } else if (!opts.hideLegs) {
     const lift = isWalk ? 58 : isShock ? 14 : 0;
     const spread = isRage ? 28 : 22;
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
@@ -1282,7 +1290,11 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   // Torso lean + subtle organic sway
   const baseTilt = opts.tilt ?? (isRage ? Math.sin(t * 46) * 3.5 : isWalk ? 4 : (seed % 2 ? 2.2 : -2.2));
   const tiltDeg = baseTilt + (isRage ? 0 : microSway);
-  p.rot = tiltDeg ? [rad(tiltDeg), 300, torsoBot] : null;
+  const torsoRotation: Pen["rot"] = tiltDeg ? [rad(tiltDeg), 300, torsoBot] : null;
+  const baseHeadTilt = opts.headTilt ?? (facing * 3 + (seed % 2 ? -2.5 : 2.5));
+  const headTiltDeg = baseHeadTilt + microHeadBob;
+  const headRotation: Pen["rot"] = tiltDeg || headTiltDeg ? [rad(tiltDeg + headTiltDeg), 300, chinY] : null;
+  p.rot = torsoRotation;
 
   // Slim vertical bean/pill torso geometry
   const T: Blob = {
@@ -1303,13 +1315,39 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   const walkSwing = isWalk ? Math.sin(two * phase) : 0;
   const leftPose: ArmPose = opts.leftArm ?? (isRage ? "raise" : isShock ? "shrug" : isSit ? "table" : "rest");
   const rightPose: ArmPose = opts.rightArm ?? (isRage ? "raise" : isShock ? "shrug" : isSit ? "table" : "rest");
+  const earCover = Math.min(1, Math.max(0, opts.coverEars ?? 0));
 
   const buildArm = (side: -1 | 1, armPose: ArmPose, prop: HandPropKind | undefined) => {
+    if (earCover > 0) {
+      // Follow the head's independent idle tilt, then express the hand in the torso's pose.
+      p.rot = headRotation;
+      const anchor = p.P(300 + side * H.a * .982, hc + H.b * .07);
+      p.rot = torsoRotation ? [-torsoRotation[0], torsoRotation[1], torsoRotation[2]] : null;
+      const hand = p.P(...anchor);
+      p.rot = torsoRotation;
+      const base = computeArm(side, armPose, tcx, T.a, chinY, HH, u, t, side * walkSwing);
+      const bent = throughCurve(base.pts[0], [hand[0] + side * 27 * u, chinY + .10 * HH], hand);
+      return {
+        pts: base.pts.map(([x, y], i): P2 => [
+          x + (bent[i][0] - x) * earCover,
+          y + (bent[i][1] - y) * earCover,
+        ]),
+        inFront: true,
+        prop,
+      };
+    }
     if (opts.reach && opts.reach.side === side) {
       const sh: P2 = [tcx + side * 0.85 * T.a, chinY + 0.14 * HH];
       const base = computeArm(side, armPose, tcx, T.a, chinY, HH, u, t, side * walkSwing).pts;
       const amt = opts.reach.amount ?? 1;
-      const tip = opts.reach.tip;
+      const tip = opts.reach.lockTip && torsoRotation
+        ? (() => {
+            p.rot = [-torsoRotation[0], torsoRotation[1], torsoRotation[2]];
+            const contact = p.P(...opts.reach.tip);
+            p.rot = torsoRotation;
+            return contact;
+          })()
+        : opts.reach.tip;
       const hand: P2 = [
         base[base.length - 1][0] * (1 - amt) + tip[0] * amt,
         base[base.length - 1][1] * (1 - amt) + tip[1] * amt,
@@ -1349,9 +1387,7 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   if (armR.inFront) drawArm(armR, 1);
 
   // 5. HEAD + HAIR + HAT + FACE + ACCESSORIES
-  const baseHeadTilt = opts.headTilt ?? (facing * 3 + (seed % 2 ? -2.5 : 2.5));
-  const headTiltDeg = baseHeadTilt + microHeadBob;
-  p.rot = tiltDeg || headTiltDeg ? [rad(tiltDeg + headTiltDeg), 300, chinY] : null;
+  p.rot = headRotation;
 
   const hairStyle = spec.headgear?.hair ?? "none";
   const hairCol = spec.headgear?.hairColor ?? "#543628";
@@ -1378,5 +1414,12 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   // Accessories (aviators, round glasses, bow tie, cigar)
   drawAccessories2D(p, spec, 300, hc, chinY, W, facing, ow);
 
+  if (earCover > 0) {
+    p.rot = torsoRotation;
+    for (const arm of [armL, armR]) {
+      const [x, y] = arm.pts[arm.pts.length - 1];
+      p.dot(x, y, (5.4 + 1.8 * earCover) * u, INK);
+    }
+  }
   p.rot = null;
 }

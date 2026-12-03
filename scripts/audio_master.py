@@ -302,7 +302,7 @@ def render_mix(spec: dict[str, Any], out_wav: Path) -> dict[str, Any]:
         trim_s = cue.get("trim_s")
         s_buf = decode_ffmpeg(
             s_path,
-            af=sfx_af,
+            af=f"{sfx_af},{cue['af']}" if cue.get("af") else sfx_af,
             offset_s=float(cue.get("offset_s", 0.0)),
             dur_s=float(trim_s) if trim_s is not None else None,
         )

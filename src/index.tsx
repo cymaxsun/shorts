@@ -1,3 +1,4 @@
+import { FrozenOrchard, FRAMES as ORCHARD_FRAMES } from "./videos/frozen-orchard/FrozenOrchard";
 import { HoldingHands } from "./videos/holding-hands-add-on/HoldingHands";
 import { FPS as HANDS_FPS, FRAMES as HANDS_FRAMES } from "./videos/holding-hands-add-on/story";
 import { GoogleDomain } from "./videos/google-domain/GoogleDomain";
@@ -26,9 +27,36 @@ import { FakeFlushV2 } from "./videos/fake-flush-v2/FakeFlushV2";
 import { OPENING_PREVIEW_FRAMES } from "./videos/fake-flush/openingPreview";
 import { FPS as FAKE_FLUSH_FPS, FRAMES as FAKE_FLUSH_FRAMES } from "./videos/fake-flush/story";
 import { SHOWCASE_FPS, SHOWCASE_FRAMES, UpgradeShowcase } from "./videos/upgrade-showcase/UpgradeShowcase";
+import { BulletTrainBeak } from "./videos/bullet-train-beak/BulletTrainBeak";
+import { BulletTrainPbrTest } from "./videos/bullet-train-beak/PbrTest";
+import { FPS as BULLET_TRAIN_FPS, FRAMES as BULLET_TRAIN_FRAMES } from "./videos/bullet-train-beak/story";
 
 const Root = () => (
   <>
+    <Composition
+      id="FrozenOrchard"
+      component={FrozenOrchard}
+      durationInFrames={ORCHARD_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BulletTrainPbrTest"
+      component={BulletTrainPbrTest}
+      durationInFrames={3}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BulletTrainBeak"
+      component={BulletTrainBeak}
+      durationInFrames={BULLET_TRAIN_FRAMES}
+      fps={BULLET_TRAIN_FPS}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="FakeFlushV2"
       component={FakeFlushV2}

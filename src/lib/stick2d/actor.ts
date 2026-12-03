@@ -36,7 +36,8 @@ function getContactBlobTex() {
 export type StickActorPose = StickPoseOpts & {
   at?: [number, number, number];
   /** Optional 3D world point [x, y, z] for a hand to reach toward (projects smoothly onto the 2D card!). */
-  reachWorld?: { side: -1 | 1; target: [number, number, number]; amount?: number };
+  reachWorld?: { side: -1 | 1; target: [number, number, number]; amount?: number; lockTip?: boolean };
+  feetWorld?: readonly {ankle: [number, number, number]; toe: [number, number, number]}[];
   /** Override billboard yaw (rad); omit to face camera smoothly. */
   yaw?: number;
   /** Keep contact blob visible (false when seated in a chair or perched above floor). */
@@ -122,6 +123,24 @@ export class StickActor {
     const yaw = opts.yaw !== undefined ? opts.yaw : Math.atan2(cam.position.x - p.x, cam.position.z - p.z);
     this.card.rotation.y = yaw;
 
+    const sin = Math.sin(yaw);
+    const cos = Math.cos(yaw);
+    const dxCamera = p.x - cam.position.x;
+    const dzCamera = p.z - cam.position.z;
+    const planeDepth = dxCamera * sin + dzCamera * cos;
+    const width = CARD_W * this.cardScale;
+    const height = CARD_H * this.cardScale;
+    const projectContact = ([x, y, z]: [number, number, number]): [number, number] => {
+      const dx = x - cam.position.x;
+      const dy = y - cam.position.y;
+      const dz = z - cam.position.z;
+      const depth = dx * sin + dz * cos;
+      const fraction = Math.abs(depth) > .001 ? planeDepth / depth : 1;
+      const localX = (dx * fraction - dxCamera) * cos - (dz * fraction - dzCamera) * sin;
+      const localY = cam.position.y + dy * fraction - p.y;
+      return [300 + localX * 600 / width, 975 - localY * 1000 / height];
+    };
+
     // Project optional 3D world point onto the 2D card's 600x1000 design space!
     let reach = opts.reach;
     if (opts.reachWorld) {
@@ -132,13 +151,16 @@ export class StickActor {
       const w = CARD_W * this.cardScale;
       const h = CARD_H * this.cardScale;
       // Local X on rotated billboard plane: right vector = [cos(yaw), 0, -sin(yaw)]
-      const localX = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+      const localX = dx * cos - dz * sin;
       const tipX = 300 + (localX / w) * 600;
       const tipY = 975 - (dy / h) * 1000;
-      reach = { side: opts.reachWorld.side, tip: [tipX, tipY], amount: opts.reachWorld.amount ?? 1 };
+      reach = {side: opts.reachWorld.side, amount: opts.reachWorld.amount ?? 1,
+        tip: opts.reachWorld.lockTip ? projectContact(opts.reachWorld.target) : [tipX, tipY],
+        lockTip: opts.reachWorld.lockTip};
     }
 
-    const drawOpts: StickPoseOpts = { ...opts, reach };
+    const feet = opts.feetWorld?.map(({ankle, toe}) => ({ankle: projectContact(ankle), toe: projectContact(toe)})) ?? opts.feet;
+    const drawOpts: StickPoseOpts = { ...opts, reach, feet };
     // Redraw cleanly at Retina 750x1250
     const key = JSON.stringify({
       m: drawOpts.mode, ph: Math.round((drawOpts.phase ?? 0) * 60),
@@ -146,7 +168,9 @@ export class StickActor {
       e: drawOpts.expr, tk: drawOpts.talk, bl: drawOpts.blink, sw: drawOpts.sweat,
       tl: drawOpts.tilt, ht: drawOpts.headTilt, gd: drawOpts.lookDown, la: drawOpts.leftArm, ra: drawOpts.rightArm,
       lp: drawOpts.leftProp, rp: drawOpts.rightProp, lt: Math.round((drawOpts.light ?? -2.35) * 10),
-      rc: reach ? [reach.side, Math.round(reach.tip[0]), Math.round(reach.tip[1]), Math.round((reach.amount ?? 1) * 20)] : null,
+      ec: drawOpts.coverEars,
+      rc: reach ? [reach.side, Math.round(reach.tip[0]), Math.round(reach.tip[1]), Math.round((reach.amount ?? 1) * 20), reach.lockTip] : null,
+      ft: feet?.flatMap(({ankle, toe}) => [...ankle, ...toe].map(Math.round)), hl: drawOpts.hideLegs,
     });
     if (key === this.lastKey) return;
     this.lastKey = key;

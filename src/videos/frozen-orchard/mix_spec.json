@@ -1,0 +1,368 @@
+{
+  "duration_s": 59.13,
+  "target_lufs": -14.1,
+  "duck_db": -4.7,
+  "voice": {
+    "path": "src/videos/frozen-orchard/voice/voice.wav",
+    "gain_db": 0
+  },
+  "music": [
+    {
+      "track": "out/frozen-orchard/score.wav",
+      "start_s": 0.0,
+      "end_s": 33.819,
+      "gain_db": -7.2,
+      "fade_in": 0.06,
+      "fade_out": 0.23
+    },
+    {
+      "track": "out/frozen-orchard/score.wav",
+      "start_s": 35.073,
+      "end_s": 54.358,
+      "offset_s": 35.073,
+      "gain_db": -7.7,
+      "fade_in": 0.23,
+      "fade_out": 0.27
+    },
+    {
+      "track": "out/frozen-orchard/score.wav",
+      "start_s": 55.918,
+      "end_s": 59.13,
+      "offset_s": 55.918,
+      "gain_db": -8.1,
+      "fade_in": 0.18,
+      "fade_out": 0.12
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "src/videos/frozen-orchard/sprinkler.mp3",
+      "at_s": 0.0,
+      "offset_s": 7,
+      "trim_s": 2.308,
+      "gain_db": -16.8,
+      "pan": -0.28,
+      "fade_in": 0.13,
+      "fade_out": 0.14
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 0.89,
+      "gain_db": -23.9,
+      "pan": 0.01,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 2.797,
+      "gain_db": -22.6,
+      "pan": -0.01,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 4.325,
+      "gain_db": -22.8,
+      "pan": 0.0,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:pop_click",
+      "at_s": 4.737,
+      "trim_s": 0.2,
+      "gain_db": -21,
+      "pan": 0.14
+    },
+    {
+      "sound": "src/videos/frozen-orchard/sprinkler.mp3",
+      "at_s": 5.378,
+      "offset_s": 1.8,
+      "trim_s": 20.424,
+      "gain_db": -18.5,
+      "pan": -0.27,
+      "fade_in": 0.26,
+      "fade_out": 1.49
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 5.466,
+      "gain_db": -18.5,
+      "pan": -0.1,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 7.075,
+      "gain_db": -18.5,
+      "pan": 0.45,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 9.097,
+      "gain_db": -21.9,
+      "pan": -0.18,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 10.87,
+      "gain_db": -19.4,
+      "pan": 0.17,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 15.639,
+      "gain_db": -18.5,
+      "pan": 0.15,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:impact_wood",
+      "at_s": 16.931,
+      "trim_s": 0.24,
+      "gain_db": -25,
+      "pan": -0.18,
+      "fade_out": 0.14
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 17.191,
+      "gain_db": -21.8,
+      "pan": 0.03,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 18.025,
+      "gain_db": -18.5,
+      "pan": 0.45,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 19.717,
+      "gain_db": -22.8,
+      "pan": 0.06,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 21.7,
+      "gain_db": -18.5,
+      "pan": -0.45,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 23.593,
+      "gain_db": -19.8,
+      "pan": -0.04,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 25.46,
+      "gain_db": -18.5,
+      "pan": 0.45,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 28.016,
+      "gain_db": -22.9,
+      "pan": 0.06,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:pop_bubble",
+      "at_s": 30.897,
+      "trim_s": 0.19,
+      "gain_db": -24,
+      "pan": -0.18
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 32.107,
+      "gain_db": -23.7,
+      "pan": -0.02,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 35.874,
+      "gain_db": -22.6,
+      "pan": -0.01,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 38.026,
+      "gain_db": -18.5,
+      "pan": 0.25,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 39.935,
+      "gain_db": -18.5,
+      "pan": 0.45,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:impact_wood",
+      "at_s": 41.672,
+      "trim_s": 0.21,
+      "gain_db": -24,
+      "pan": 0.18
+    },
+    {
+      "sound": "src/videos/frozen-orchard/sprinkler.mp3",
+      "at_s": 42.806,
+      "offset_s": 8.5,
+      "trim_s": 8.98,
+      "gain_db": -23.0,
+      "pan": -0.2,
+      "fade_in": 0.25,
+      "fade_out": 0.35
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 44.697,
+      "gain_db": -22.9,
+      "pan": -0.01,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 46.232,
+      "gain_db": -24.5,
+      "pan": 0.01,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 48.555,
+      "gain_db": -22.6,
+      "pan": 0.03,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 50.673,
+      "gain_db": -21.7,
+      "pan": -0.04,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "src/videos/frozen-orchard/sprinkler-indoors.flac",
+      "at_s": 54.485,
+      "trim_s": 2.47,
+      "gain_db": -13.6,
+      "pan": 0.46,
+      "fade_in": 0.3,
+      "fade_out": 0.23
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 54.711,
+      "gain_db": -23.6,
+      "pan": 0.0,
+      "fade_in": 0.05,
+      "fade_out": 0.2,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:whoosh_cinematic",
+      "at_s": 56.54,
+      "trim_s": 2.2,
+      "gain_db": -15.5,
+      "pan": 0.12,
+      "fade_in": 0.05,
+      "fade_out": 0.6,
+      "af": "lowpass=f=4200",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "src/videos/frozen-orchard/sprinkler.mp3",
+      "at_s": 56.95,
+      "offset_s": 7.47,
+      "trim_s": 2.07,
+      "gain_db": -8.6,
+      "pan": 0.52,
+      "fade_in": 0.18,
+      "fade_out": 0.09
+    }
+  ]
+}

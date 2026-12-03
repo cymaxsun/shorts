@@ -114,8 +114,12 @@ export type StickPoseOpts = {
   rightArm?: ArmPose;
   leftProp?: HandPropKind;
   rightProp?: HandPropKind;
+  coverEars?: number;         // 0..1 blend from the arm poses to hands at the head contour
   /** Optional 2D card-space target [x, y] in 600x1000 design units for a reaching arm (set automatically by reachWorld!). */
-  reach?: { side: -1 | 1; tip: [number, number]; amount?: number };
+  reach?: { side: -1 | 1; tip: [number, number]; amount?: number; lockTip?: boolean };
+  /** Projected ankle and toe contact points in the card's design space. */
+  feet?: readonly {ankle: [number, number]; toe: [number, number]}[];
+  hideLegs?: boolean;
   light?: number;             // 2D light angle in rad (default upper-left -2.25 rad)
   sideView?: boolean;         // draw clean 2D profile side view instead of front/3/4
   flipX?: boolean;            // mirror side view

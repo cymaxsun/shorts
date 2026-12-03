@@ -1,0 +1,119 @@
+{
+  "soundfont": "generaluser",
+  "mix_profile": "minimal",
+  "bpm": 98,
+  "beats_per_bar": 4,
+  "swing": 0.045,
+  "humanize_ms": 9,
+  "seed": 500,
+  "duration_s": 61.5,
+  "fade_out_s": 0.18,
+  "synth_gain": 0.78,
+  "reverb_room": 0.39,
+  "reverb_damp": 0.58,
+  "reverb_level": 0.25,
+  "instruments": {
+    "bass": {"preset": "upright_bass", "pan": 64, "vol": 99, "reverb": 11, "chorus": 0},
+    "marimba": {"preset": "marimba", "pan": 48, "vol": 95, "reverb": 20, "chorus": 0},
+    "pizz": {"preset": "pizzicato", "pan": 77, "vol": 87, "reverb": 22, "chorus": 0},
+    "koto": {"preset": "koto", "pan": 38, "vol": 90, "reverb": 29, "chorus": 0},
+    "vibes": {"preset": "vibraphone", "pan": 79, "vol": 83, "reverb": 24, "chorus": 4},
+    "celesta": {"preset": "celesta", "pan": 72, "vol": 72, "reverb": 24, "chorus": 0},
+    "flute": {"preset": "flute", "pan": 57, "vol": 75, "reverb": 26, "chorus": 0},
+    "woodblock": {"preset": "drums", "pan": 64, "vol": 64, "reverb": 10, "chorus": 0}
+  },
+  "sections": [
+    {
+      "name": "sketch",
+      "bars": 1.875,
+      "chords": ["Dm7", "A7sus4"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.84},
+        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.77}
+      },
+      "melodies": {"koto": [[0, "D4", 0.55, 72], [1.75, "A4", 0.45, 68], [3.25, "G4", 0.68, 62], [5.5, "E4", 0.8, 61]]}
+    },
+    {
+      "name": "test_train",
+      "bars": 4.625,
+      "chords": ["Dm7", "Gm7", "Dm7", "Bbmaj7", "A7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.88},
+        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.79},
+        "woodblock": {"pattern": "drums_minimal", "vel": 0.62}
+      },
+      "melodies": {
+        "vibes": [[2.5, "D5", 0.8, 67], [4.0, "A4", 0.7, 62], [8.5, "F4", 0.8, 74],
+          [12.5, "G4", 0.72, 72], [17, "E4", 0.74, 66]],
+        "pizz": [[3.25, "F4", 0.3, 67], [9.75, "C4", 0.21, 64], [15.75, "Bb3", 0.38, 70]]
+      }
+    },
+    {
+      "name": "failed_fixes",
+      "bars": 3.25,
+      "chords": ["Gm7", "Dm7", "Gm7", "A7sus4"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.89},
+        "pizz": {"pattern": "pizz_minimal", "octave": 4, "vel": 0.83}
+      },
+      "melodies": {
+        "koto": [[1, "G4", 0.65, 63], [2.5, "F4", 0.73, 59], [6, "A4", 0.52, 70],
+          [9, "Bb4", 0.78, 70], [9.75, "G4", 0.65, 63], [11.5, "E4", 0.6, 69]]
+      }
+    },
+    {
+      "name": "kingfisher_sketch",
+      "bars": 3.25,
+      "chords": ["Dm7", "Bbmaj7", "Gm7", "A7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.81},
+        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.68}
+      },
+      "melodies": {
+        "koto": [[0, "D4", 0.65, 73], [2.5, "A4", 0.65, 67], [4.75, "C5", 0.54, 67],
+          [6, "A4", 0.65, 61], [9.5, "G4", 0.62, 66], [12, "E4", 0.85, 62]],
+        "celesta": [[2.8, "E5", 0.62, 52], [6.25, "D5", 0.6, 52], [10.25, "F5", 0.51, 57]]
+      }
+    },
+    {
+      "name": "pressure_wave",
+      "bars": 4.5,
+      "chords": ["Dm7", "Em7", "Gm7", "Dm7", "A7sus4"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.81},
+        "woodblock": {"pattern": "drums_minimal", "vel": 0.70}
+      },
+      "melodies": {
+        "marimba": [[1.25, "D4", 0.28, 68], [3.25, "A4", 0.27, 65], [5.25, "G4", 0.21, 70],
+          [9.25, "Bb4", 0.24, 73], [10, "G4", 0.29, 63], [13.25, "F4", 0.21, 68], [16.50, "E4", 0.52, 67]],
+        "vibes": [[2.0, "F4", 0.91, 62], [7.5, "E4", 0.93, 59], [10.8, "D4", 0.95, 68], [15.2, "A4", 0.93, 63]]
+      }
+    },
+    {
+      "name": "pond_dive",
+      "bars": 2.875,
+      "chords": ["Dm7", "G9", "Dm7"],
+      "patterns": {"bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.70}},
+      "melodies": {
+        "koto": [[0, "D4", 0.84, 72], [3, "A4", 0.68, 61], [4, "G4", 0.52, 67], [8, "D4", 0.99, 65], [10, "F4", 0.61, 64]],
+        "flute": [[1.0, "A5", 0.54, 65], [2.0, "G5", 0.91, 57], [5.25, "D5", 1.11, 58], [9.15, "F5", 0.70, 61]],
+        "celesta": [[3.25, "A5", 0.42, 55], [6.75, "D6", 0.62, 58], [8.25, "A5", 0.82, 55]]
+      }
+    },
+    {
+      "name": "quiet_test",
+      "bars": 4.75,
+      "chords": ["Dm7", "G9", "Dm7", "G9", "Dm7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.89},
+        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.76}
+      },
+      "melodies": {
+        "koto": [[1.5, "D4", 0.86, 66], [4.0, "G4", 0.81, 65], [6, "B4", 0.7, 62], [10.25, "A4", 0.82, 66],
+          [12.5, "G4", 0.64, 58], [14.75, "D5", 0.8, 66], [17.75, ["D4", "A4", "D5"], 0.78, 78]],
+        "vibes": [[2.75, "A4", 0.62, 68], [5.5, "E5", 0.81, 65], [9.0, "F4", 1.03, 66],
+          [12, "B4", 0.75, 70], [15.5, "A4", 0.63, 66], [17.75, "F5", 0.86, 66]]
+      }
+    }
+  ]
+}

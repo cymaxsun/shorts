@@ -5,5 +5,8 @@
 /out/
 /references/ricks-clips/videos/
 /references/ricks-clips/meta/
+/public/assets/pbr/
 **/__pycache__/
 .DS_Store
+.env
+.env.*
