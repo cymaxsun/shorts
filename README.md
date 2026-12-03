@@ -17,7 +17,7 @@ Vertical animated story shorts (`1080×1920` / `1440×2560`, `30 fps`) built wit
 | `scripts/score_synth.py` | FluidSynth MIDI score renderer (`assets/audio/soundfonts/GeneralUser-GS.sf2`) |
 | `scripts/audio_master.py` | Declarative JSON audio mixer, vocal EQ, music ducking, and `-14 LUFS` mastering |
 | `scripts/omnivoice_narration.py` | Local narration generator using OmniVoice |
-| `references/` | Private style research (study technique only; keep scripts, characters, and shots original) |
+| `references/` | Private style research (`ANALYSIS.md`, 1,140 contact-sheet frames in `sheets/`, 152 hi-res `540×960` comparison frames in `frames/`, transcripts) |
 
 ## Setup
 

@@ -8,5 +8,5 @@ For all animated story shorts in this repo, use the [`stick-3d-short`](.agents/s
 - `scripts/audio_master.py` + `assets/audio/starter/` — broadcast vocal EQ, audible voice-ducked music (`~9–15 dB` below voice), warm low-mid glide whooshes + stereo Mixkit SFX, and `-14 LUFS` mastering.
 - Reference compositions: `FakeFlushV2` (`src/videos/fake-flush-v2/`) for full narrative acting, continuous camera takes, locked captions, and minimal FluidSynth scoring; `UpgradeShowcase` (`src/videos/upgrade-showcase/UpgradeShowcase.tsx`) for kit wiring.
 
-- `references/` contains private style research (including `references/ricks-clips/ANALYSIS.md`). Use it to study visual/script technique and create original scripts, characters, voices, and shots.
+- `references/` contains private style research (`references/ricks-clips/ANALYSIS.md`, 19 60-frame contact sheets under `references/ricks-clips/sheets/` [1,140 frames], 152 hi-res `540×960` comparison frames under `references/ricks-clips/frames/`, and `references/ricks-clips/frames_index.json`). Use it to study visual/script technique and run side-by-side visual comparisons while keeping scripts, characters, voices, and shots original.
 - Run `npm ci`, then `npm run typecheck` or `npm run studio` as needed. Create a separate composition for each new short.
