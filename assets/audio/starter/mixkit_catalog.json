@@ -1,0 +1,464 @@
+{
+  "whoosh": [
+    [
+      "Air woosh",
+      "https://assets.mixkit.co/active_storage/sfx/1491/1491-preview.mp3"
+    ],
+    [
+      "Arrow whoosh",
+      "https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3"
+    ],
+    [
+      "Fast whoosh transition",
+      "https://assets.mixkit.co/active_storage/sfx/2608/2608-preview.mp3"
+    ],
+    [
+      "Air zoom vacuum",
+      "https://assets.mixkit.co/active_storage/sfx/2638/2638-preview.mp3"
+    ],
+    [
+      "Magic transition sweep presentation",
+      "https://assets.mixkit.co/active_storage/sfx/1487/1487-preview.mp3"
+    ],
+    [
+      "Dagger woosh",
+      "https://assets.mixkit.co/active_storage/sfx/2637/2637-preview.mp3"
+    ],
+    [
+      "Fast air transition sweep",
+      "https://assets.mixkit.co/active_storage/sfx/1168/1168-preview.mp3"
+    ],
+    [
+      "Woosh wind",
+      "https://assets.mixkit.co/active_storage/sfx/2627/2627-preview.mp3"
+    ],
+    [
+      "Fast swipe zoom",
+      "https://assets.mixkit.co/active_storage/sfx/2607/2607-preview.mp3"
+    ],
+    [
+      "Fast air woosh",
+      "https://assets.mixkit.co/active_storage/sfx/2639/2639-preview.mp3"
+    ]
+  ],
+  "impact": [
+    [
+      "Cinematic whoosh deep impact",
+      "https://assets.mixkit.co/active_storage/sfx/788/788-preview.mp3"
+    ],
+    [
+      "Big cinematic impact",
+      "https://assets.mixkit.co/active_storage/sfx/2908/2908-preview.mp3"
+    ],
+    [
+      "Movie trailer epic impact",
+      "https://assets.mixkit.co/active_storage/sfx/2182/2182-preview.mp3"
+    ],
+    [
+      "Wood hard hit",
+      "https://assets.mixkit.co/active_storage/sfx/2782/2782-preview.mp3"
+    ],
+    [
+      "Epic impact afar explosion",
+      "https://assets.mixkit.co/active_storage/sfx/498/498-preview.mp3"
+    ],
+    [
+      "Deep heartbeat impact",
+      "https://assets.mixkit.co/active_storage/sfx/2198/2198-preview.mp3"
+    ],
+    [
+      "Strong punches to the body",
+      "https://assets.mixkit.co/active_storage/sfx/1687/1687-preview.mp3"
+    ],
+    [
+      "Dramatic metal explosion impact",
+      "https://assets.mixkit.co/active_storage/sfx/2589/2589-preview.mp3"
+    ],
+    [
+      "Shot light energy flowing",
+      "https://assets.mixkit.co/active_storage/sfx/784/784-preview.mp3"
+    ],
+    [
+      "Reverse cinematic impact trailer",
+      "https://assets.mixkit.co/active_storage/sfx/2902/2902-preview.mp3"
+    ]
+  ],
+  "cinematic": [
+    [
+      "Cinematic whoosh fast transition",
+      "https://assets.mixkit.co/active_storage/sfx/1143/1143-preview.mp3"
+    ],
+    [
+      "Cinematic whoosh deep impact",
+      "https://assets.mixkit.co/active_storage/sfx/488/488-preview.mp3"
+    ],
+    [
+      "Cinematic transition swoosh heartbeat trailer",
+      "https://assets.mixkit.co/active_storage/sfx/788/788-preview.mp3"
+    ],
+    [
+      "Big cinematic impact",
+      "https://assets.mixkit.co/active_storage/sfx/2290/2290-preview.mp3"
+    ],
+    [
+      "Epic orchestra transition",
+      "https://assets.mixkit.co/active_storage/sfx/1486/1486-preview.mp3"
+    ],
+    [
+      "Cinematic tunnel reverb woosh",
+      "https://assets.mixkit.co/active_storage/sfx/790/790-preview.mp3"
+    ],
+    [
+      "Cinematic trailer riser",
+      "https://assets.mixkit.co/active_storage/sfx/2350/2350-preview.mp3"
+    ],
+    [
+      "Magic sparkle whoosh",
+      "https://assets.mixkit.co/active_storage/sfx/1287/1287-preview.mp3"
+    ],
+    [
+      "Cinematic laser gun thunder",
+      "https://assets.mixkit.co/active_storage/sfx/1088/1088-preview.mp3"
+    ],
+    [
+      "Tape rewind cinematic transition",
+      "https://assets.mixkit.co/active_storage/sfx/677/677-preview.mp3"
+    ]
+  ],
+  "comedy": [
+    [
+      "Cartoon toy whistle",
+      "https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3"
+    ],
+    [
+      "Long pop",
+      "https://assets.mixkit.co/active_storage/sfx/2882/2882-preview.mp3"
+    ],
+    [
+      "Cartoon laugh voice",
+      "https://assets.mixkit.co/active_storage/sfx/471/471-preview.mp3"
+    ],
+    [
+      "Sad game over trombone",
+      "https://assets.mixkit.co/active_storage/sfx/2364/2364-preview.mp3"
+    ],
+    [
+      "Hard pop click",
+      "https://assets.mixkit.co/active_storage/sfx/424/424-preview.mp3"
+    ],
+    [
+      "Crowd laugh",
+      "https://assets.mixkit.co/active_storage/sfx/414/414-preview.mp3"
+    ],
+    [
+      "Laughing cartoon creature",
+      "https://assets.mixkit.co/active_storage/sfx/2894/2894-preview.mp3"
+    ],
+    [
+      "Boing hit sound",
+      "https://assets.mixkit.co/active_storage/sfx/473/473-preview.mp3"
+    ],
+    [
+      "Cartoon failure piano",
+      "https://assets.mixkit.co/active_storage/sfx/744/744-preview.mp3"
+    ],
+    [
+      "Trombone disappoint",
+      "https://assets.mixkit.co/active_storage/sfx/2813/2813-preview.mp3"
+    ]
+  ],
+  "pop": [
+    [
+      "Long pop",
+      "https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3"
+    ],
+    [
+      "Message pop alert",
+      "https://assets.mixkit.co/active_storage/sfx/2364/2364-preview.mp3"
+    ],
+    [
+      "Hard pop click",
+      "https://assets.mixkit.co/active_storage/sfx/3005/3005-preview.mp3"
+    ],
+    [
+      "Explainer video pops whoosh light pop",
+      "https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3"
+    ],
+    [
+      "Bubble pop up alert notification",
+      "https://assets.mixkit.co/active_storage/sfx/2356/2356-preview.mp3"
+    ],
+    [
+      "Dry pop up notification alert",
+      "https://assets.mixkit.co/active_storage/sfx/2925/2925-preview.mp3"
+    ],
+    [
+      "Soap bubble sound",
+      "https://assets.mixkit.co/active_storage/sfx/2363/2363-preview.mp3"
+    ],
+    [
+      "Game blood pop slide",
+      "https://assets.mixkit.co/active_storage/sfx/2359/2359-preview.mp3"
+    ],
+    [
+      "Silly pop cluster",
+      "https://assets.mixkit.co/active_storage/sfx/2365/2365-preview.mp3"
+    ],
+    [
+      "Electric pop",
+      "https://assets.mixkit.co/active_storage/sfx/2361/2361-preview.mp3"
+    ]
+  ],
+  "player": [
+    [
+      "Record player vinyl scratch",
+      "https://assets.mixkit.co/active_storage/sfx/2042/2042-preview.mp3"
+    ],
+    [
+      "Player losing or failing",
+      "https://assets.mixkit.co/active_storage/sfx/2039/2039-preview.mp3"
+    ],
+    [
+      "Game success alert",
+      "https://assets.mixkit.co/active_storage/sfx/2043/2043-preview.mp3"
+    ],
+    [
+      "Player jumping in a video game",
+      "https://assets.mixkit.co/active_storage/sfx/2045/2045-preview.mp3"
+    ],
+    [
+      "Extra bonus in a video game",
+      "https://assets.mixkit.co/active_storage/sfx/2040/2040-preview.mp3"
+    ],
+    [
+      "Player Boost Recharging",
+      "https://assets.mixkit.co/active_storage/sfx/701/701-preview.mp3"
+    ],
+    [
+      "Record player needle drop on vinyl",
+      "https://assets.mixkit.co/active_storage/sfx/2038/2038-preview.mp3"
+    ],
+    [
+      "Game treasure coin",
+      "https://assets.mixkit.co/active_storage/sfx/2041/2041-preview.mp3"
+    ],
+    [
+      "Player recharging In video game",
+      "https://assets.mixkit.co/active_storage/sfx/2037/2037-preview.mp3"
+    ],
+    [
+      "Player select notification",
+      "https://assets.mixkit.co/active_storage/sfx/2044/2044-preview.mp3"
+    ]
+  ],
+  "bathroom": [
+    [
+      "Bathroom sink water drip",
+      "https://assets.mixkit.co/active_storage/sfx/1870/1870-preview.mp3"
+    ],
+    [
+      "Shower water",
+      "https://assets.mixkit.co/active_storage/sfx/203/203-preview.mp3"
+    ],
+    [
+      "Creaking public toilet door",
+      "https://assets.mixkit.co/active_storage/sfx/3215/3215-preview.mp3"
+    ],
+    [
+      "Spray water or liquid",
+      "https://assets.mixkit.co/active_storage/sfx/1890/1890-preview.mp3"
+    ],
+    [
+      "Air freshener spray",
+      "https://assets.mixkit.co/active_storage/sfx/1889/1889-preview.mp3"
+    ],
+    [
+      "Bathroom toilet flush",
+      "https://assets.mixkit.co/active_storage/sfx/1883/1883-preview.mp3"
+    ],
+    [
+      "Soap dispenser press squish",
+      "https://assets.mixkit.co/active_storage/sfx/1875/1875-preview.mp3"
+    ],
+    [
+      "Bathroom sink water running",
+      "https://assets.mixkit.co/active_storage/sfx/1871/1871-preview.mp3"
+    ],
+    [
+      "Toilet flush",
+      "https://assets.mixkit.co/active_storage/sfx/1891/1891-preview.mp3"
+    ],
+    [
+      "Light pull switch",
+      "https://assets.mixkit.co/active_storage/sfx/1874/1874-preview.mp3"
+    ]
+  ],
+  "crowd": [
+    [
+      "Crowd laugh",
+      "https://assets.mixkit.co/active_storage/sfx/478/478-preview.mp3"
+    ],
+    [
+      "Ending show audience clapping",
+      "https://assets.mixkit.co/active_storage/sfx/444/444-preview.mp3"
+    ],
+    [
+      "Restaurant crowd talking ambience",
+      "https://assets.mixkit.co/active_storage/sfx/429/429-preview.mp3"
+    ],
+    [
+      "Laughing teenagers",
+      "https://assets.mixkit.co/active_storage/sfx/462/462-preview.mp3"
+    ],
+    [
+      "Huge crowd cheering victory",
+      "https://assets.mixkit.co/active_storage/sfx/476/476-preview.mp3"
+    ],
+    [
+      "Conference audience clapping strongly",
+      "https://assets.mixkit.co/active_storage/sfx/364/364-preview.mp3"
+    ],
+    [
+      "Big crowd talking loop",
+      "https://assets.mixkit.co/active_storage/sfx/610/610-preview.mp3"
+    ],
+    [
+      "Cheering crowd loud whistle",
+      "https://assets.mixkit.co/active_storage/sfx/368/368-preview.mp3"
+    ],
+    [
+      "People in fair ambience and laughter",
+      "https://assets.mixkit.co/active_storage/sfx/3022/3022-preview.mp3"
+    ],
+    [
+      "Stadium joy shouting crowd",
+      "https://assets.mixkit.co/active_storage/sfx/460/460-preview.mp3"
+    ]
+  ],
+  "bell": [
+    [
+      "Bell notification",
+      "https://assets.mixkit.co/active_storage/sfx/937/937-preview.mp3"
+    ],
+    [
+      "Happy bells notification",
+      "https://assets.mixkit.co/active_storage/sfx/600/600-preview.mp3"
+    ],
+    [
+      "Achievement bell",
+      "https://assets.mixkit.co/active_storage/sfx/110/110-preview.mp3"
+    ],
+    [
+      "Cartoon door melodic bell",
+      "https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3"
+    ],
+    [
+      "Relaxing bell chime",
+      "https://assets.mixkit.co/active_storage/sfx/603/603-preview.mp3"
+    ],
+    [
+      "Church bell calling",
+      "https://assets.mixkit.co/active_storage/sfx/938/938-preview.mp3"
+    ],
+    [
+      "Uplifting bells notification",
+      "https://assets.mixkit.co/active_storage/sfx/2256/2256-preview.mp3"
+    ],
+    [
+      "Kids cartoon close bells",
+      "https://assets.mixkit.co/active_storage/sfx/601/601-preview.mp3"
+    ],
+    [
+      "Happy bell alert",
+      "https://assets.mixkit.co/active_storage/sfx/931/931-preview.mp3"
+    ],
+    [
+      "Service bell",
+      "https://assets.mixkit.co/active_storage/sfx/1569/1569-preview.mp3"
+    ]
+  ],
+  "explosion": [
+    [
+      "Epic impact afar explosion",
+      "https://assets.mixkit.co/active_storage/sfx/1687/1687-preview.mp3"
+    ],
+    [
+      "Dramatic metal explosion impact",
+      "https://assets.mixkit.co/active_storage/sfx/1704/1704-preview.mp3"
+    ],
+    [
+      "Explosion hit",
+      "https://assets.mixkit.co/active_storage/sfx/1278/1278-preview.mp3"
+    ],
+    [
+      "Distant thunder explosion",
+      "https://assets.mixkit.co/active_storage/sfx/2804/2804-preview.mp3"
+    ],
+    [
+      "Bomb drop impact",
+      "https://assets.mixkit.co/active_storage/sfx/351/351-preview.mp3"
+    ],
+    [
+      "Trailer screaming people annihilation",
+      "https://assets.mixkit.co/active_storage/sfx/1689/1689-preview.mp3"
+    ],
+    [
+      "Multiple fireworks explosions",
+      "https://assets.mixkit.co/active_storage/sfx/1562/1562-preview.mp3"
+    ],
+    [
+      "Car explosion debris",
+      "https://assets.mixkit.co/active_storage/sfx/1686/1686-preview.mp3"
+    ],
+    [
+      "Underground explosion impact echo",
+      "https://assets.mixkit.co/active_storage/sfx/2780/2780-preview.mp3"
+    ],
+    [
+      "Drums of war call",
+      "https://assets.mixkit.co/active_storage/sfx/2809/2809-preview.mp3"
+    ]
+  ],
+  "door": [
+    [
+      "Creaky door open",
+      "https://assets.mixkit.co/active_storage/sfx/197/197-preview.mp3"
+    ],
+    [
+      "Knocking on a thick wooden door",
+      "https://assets.mixkit.co/active_storage/sfx/110/110-preview.mp3"
+    ],
+    [
+      "Cartoon door melodic bell",
+      "https://assets.mixkit.co/active_storage/sfx/190/190-preview.mp3"
+    ],
+    [
+      "Scary wooden door opening",
+      "https://assets.mixkit.co/active_storage/sfx/1523/1523-preview.mp3"
+    ],
+    [
+      "Heavy sliding door",
+      "https://assets.mixkit.co/active_storage/sfx/194/194-preview.mp3"
+    ],
+    [
+      "Slamming a door",
+      "https://assets.mixkit.co/active_storage/sfx/201/201-preview.mp3"
+    ],
+    [
+      "Prison metal door close",
+      "https://assets.mixkit.co/active_storage/sfx/189/189-preview.mp3"
+    ],
+    [
+      "Creaky closing wood door",
+      "https://assets.mixkit.co/active_storage/sfx/337/337-preview.mp3"
+    ],
+    [
+      "Wooden floorboard creak",
+      "https://assets.mixkit.co/active_storage/sfx/2842/2842-preview.mp3"
+    ],
+    [
+      "Door key in door lock",
+      "https://assets.mixkit.co/active_storage/sfx/111/111-preview.mp3"
+    ]
+  ]
+}

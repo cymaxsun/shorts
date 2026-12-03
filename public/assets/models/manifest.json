@@ -1,0 +1,481 @@
+{
+  "furniture": [
+    {
+      "id": "furniture/toilet",
+      "path": "assets/models/furniture/toilet.glb",
+      "bytes": 18112
+    },
+    {
+      "id": "furniture/toiletSquare",
+      "path": "assets/models/furniture/toiletSquare.glb",
+      "bytes": 17548
+    },
+    {
+      "id": "furniture/bathroomSink",
+      "path": "assets/models/furniture/bathroomSink.glb",
+      "bytes": 22536
+    },
+    {
+      "id": "furniture/bathroomMirror",
+      "path": "assets/models/furniture/bathroomMirror.glb",
+      "bytes": 6792
+    },
+    {
+      "id": "furniture/bathroomCabinet",
+      "path": "assets/models/furniture/bathroomCabinet.glb",
+      "bytes": 7216
+    },
+    {
+      "id": "furniture/table",
+      "path": "assets/models/furniture/table.glb",
+      "bytes": 8196
+    },
+    {
+      "id": "furniture/tableCoffee",
+      "path": "assets/models/furniture/tableCoffee.glb",
+      "bytes": 8256
+    },
+    {
+      "id": "furniture/tableRound",
+      "path": "assets/models/furniture/tableRound.glb",
+      "bytes": 6444
+    },
+    {
+      "id": "furniture/chair",
+      "path": "assets/models/furniture/chair.glb",
+      "bytes": 10756
+    },
+    {
+      "id": "furniture/chairCushion",
+      "path": "assets/models/furniture/chairCushion.glb",
+      "bytes": 12588
+    },
+    {
+      "id": "furniture/chairDesk",
+      "path": "assets/models/furniture/chairDesk.glb",
+      "bytes": 39016
+    },
+    {
+      "id": "furniture/desk",
+      "path": "assets/models/furniture/desk.glb",
+      "bytes": 15048
+    },
+    {
+      "id": "furniture/deskCorner",
+      "path": "assets/models/furniture/deskCorner.glb",
+      "bytes": 17984
+    },
+    {
+      "id": "furniture/computerScreen",
+      "path": "assets/models/furniture/computerScreen.glb",
+      "bytes": 6404
+    },
+    {
+      "id": "furniture/computerKeyboard",
+      "path": "assets/models/furniture/computerKeyboard.glb",
+      "bytes": 3476
+    },
+    {
+      "id": "furniture/laptop",
+      "path": "assets/models/furniture/laptop.glb",
+      "bytes": 5540
+    },
+    {
+      "id": "furniture/kitchenCabinet",
+      "path": "assets/models/furniture/kitchenCabinet.glb",
+      "bytes": 10444
+    },
+    {
+      "id": "furniture/kitchenSink",
+      "path": "assets/models/furniture/kitchenSink.glb",
+      "bytes": 23480
+    },
+    {
+      "id": "furniture/kitchenFridge",
+      "path": "assets/models/furniture/kitchenFridge.glb",
+      "bytes": 20116
+    },
+    {
+      "id": "furniture/kitchenStove",
+      "path": "assets/models/furniture/kitchenStove.glb",
+      "bytes": 54324
+    },
+    {
+      "id": "furniture/kitchenCoffeeMachine",
+      "path": "assets/models/furniture/kitchenCoffeeMachine.glb",
+      "bytes": 13332
+    },
+    {
+      "id": "furniture/bookcaseOpen",
+      "path": "assets/models/furniture/bookcaseOpen.glb",
+      "bytes": 18020
+    },
+    {
+      "id": "furniture/bookcaseClosed",
+      "path": "assets/models/furniture/bookcaseClosed.glb",
+      "bytes": 23132
+    },
+    {
+      "id": "furniture/books",
+      "path": "assets/models/furniture/books.glb",
+      "bytes": 6864
+    },
+    {
+      "id": "furniture/bedSingle",
+      "path": "assets/models/furniture/bedSingle.glb",
+      "bytes": 18636
+    },
+    {
+      "id": "furniture/bedDouble",
+      "path": "assets/models/furniture/bedDouble.glb",
+      "bytes": 23368
+    },
+    {
+      "id": "furniture/lampRoundFloor",
+      "path": "assets/models/furniture/lampRoundFloor.glb",
+      "bytes": 6600
+    },
+    {
+      "id": "furniture/lampRoundTable",
+      "path": "assets/models/furniture/lampRoundTable.glb",
+      "bytes": 6604
+    },
+    {
+      "id": "furniture/lampSquareCeiling",
+      "path": "assets/models/furniture/lampSquareCeiling.glb",
+      "bytes": 5628
+    },
+    {
+      "id": "furniture/loungeSofa",
+      "path": "assets/models/furniture/loungeSofa.glb",
+      "bytes": 9644
+    },
+    {
+      "id": "furniture/pottedPlant",
+      "path": "assets/models/furniture/pottedPlant.glb",
+      "bytes": 7576
+    },
+    {
+      "id": "furniture/plantSmall1",
+      "path": "assets/models/furniture/plantSmall1.glb",
+      "bytes": 8224
+    },
+    {
+      "id": "furniture/rugRound",
+      "path": "assets/models/furniture/rugRound.glb",
+      "bytes": 10164
+    },
+    {
+      "id": "furniture/rugRectangle",
+      "path": "assets/models/furniture/rugRectangle.glb",
+      "bytes": 3188
+    },
+    {
+      "id": "furniture/trashcan",
+      "path": "assets/models/furniture/trashcan.glb",
+      "bytes": 6452
+    },
+    {
+      "id": "furniture/cardboardBoxClosed",
+      "path": "assets/models/furniture/cardboardBoxClosed.glb",
+      "bytes": 5400
+    },
+    {
+      "id": "furniture/cardboardBoxOpen",
+      "path": "assets/models/furniture/cardboardBoxOpen.glb",
+      "bytes": 5404
+    },
+    {
+      "id": "furniture/televisionModern",
+      "path": "assets/models/furniture/televisionModern.glb",
+      "bytes": 6368
+    },
+    {
+      "id": "furniture/wallDoorway",
+      "path": "assets/models/furniture/wallDoorway.glb",
+      "bytes": 6444
+    },
+    {
+      "id": "furniture/wallWindow",
+      "path": "assets/models/furniture/wallWindow.glb",
+      "bytes": 10744
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "vehicles/sedan",
+      "path": "assets/models/vehicles/sedan.glb",
+      "bytes": 172216
+    },
+    {
+      "id": "vehicles/sedan-sports",
+      "path": "assets/models/vehicles/sedan-sports.glb",
+      "bytes": 177676
+    },
+    {
+      "id": "vehicles/hatchback-sports",
+      "path": "assets/models/vehicles/hatchback-sports.glb",
+      "bytes": 197804
+    },
+    {
+      "id": "vehicles/suv",
+      "path": "assets/models/vehicles/suv.glb",
+      "bytes": 207572
+    },
+    {
+      "id": "vehicles/suv-luxury",
+      "path": "assets/models/vehicles/suv-luxury.glb",
+      "bytes": 175908
+    },
+    {
+      "id": "vehicles/truck",
+      "path": "assets/models/vehicles/truck.glb",
+      "bytes": 176360
+    },
+    {
+      "id": "vehicles/truck-flat",
+      "path": "assets/models/vehicles/truck-flat.glb",
+      "bytes": 207424
+    },
+    {
+      "id": "vehicles/police",
+      "path": "assets/models/vehicles/police.glb",
+      "bytes": 195336
+    },
+    {
+      "id": "vehicles/taxi",
+      "path": "assets/models/vehicles/taxi.glb",
+      "bytes": 175608
+    },
+    {
+      "id": "vehicles/van",
+      "path": "assets/models/vehicles/van.glb",
+      "bytes": 175664
+    },
+    {
+      "id": "vehicles/delivery",
+      "path": "assets/models/vehicles/delivery.glb",
+      "bytes": 240264
+    },
+    {
+      "id": "vehicles/ambulance",
+      "path": "assets/models/vehicles/ambulance.glb",
+      "bytes": 233612
+    },
+    {
+      "id": "vehicles/cone",
+      "path": "assets/models/vehicles/cone.glb",
+      "bytes": 16696
+    }
+  ],
+  "buildings": [
+    {
+      "id": "buildings/building-a",
+      "path": "assets/models/buildings/building-a.glb",
+      "bytes": 108936
+    },
+    {
+      "id": "buildings/building-b",
+      "path": "assets/models/buildings/building-b.glb",
+      "bytes": 106408
+    },
+    {
+      "id": "buildings/building-c",
+      "path": "assets/models/buildings/building-c.glb",
+      "bytes": 102788
+    },
+    {
+      "id": "buildings/building-d",
+      "path": "assets/models/buildings/building-d.glb",
+      "bytes": 95160
+    },
+    {
+      "id": "buildings/building-e",
+      "path": "assets/models/buildings/building-e.glb",
+      "bytes": 128208
+    },
+    {
+      "id": "buildings/building-f",
+      "path": "assets/models/buildings/building-f.glb",
+      "bytes": 148952
+    },
+    {
+      "id": "buildings/building-h",
+      "path": "assets/models/buildings/building-h.glb",
+      "bytes": 127384
+    },
+    {
+      "id": "buildings/building-skyscraper-a",
+      "path": "assets/models/buildings/building-skyscraper-a.glb",
+      "bytes": 111336
+    },
+    {
+      "id": "buildings/detail-awning-wide",
+      "path": "assets/models/buildings/detail-awning-wide.glb",
+      "bytes": 5544
+    }
+  ],
+  "houses": [
+    {
+      "id": "houses/building-type-a",
+      "path": "assets/models/houses/building-type-a.glb",
+      "bytes": 98604
+    },
+    {
+      "id": "houses/building-type-b",
+      "path": "assets/models/houses/building-type-b.glb",
+      "bytes": 146720
+    },
+    {
+      "id": "houses/building-type-c",
+      "path": "assets/models/houses/building-type-c.glb",
+      "bytes": 99592
+    },
+    {
+      "id": "houses/building-type-d",
+      "path": "assets/models/houses/building-type-d.glb",
+      "bytes": 147368
+    },
+    {
+      "id": "houses/fence-1x2",
+      "path": "assets/models/houses/fence-1x2.glb",
+      "bytes": 16492
+    },
+    {
+      "id": "houses/tree-large",
+      "path": "assets/models/houses/tree-large.glb",
+      "bytes": 5812
+    },
+    {
+      "id": "houses/tree-small",
+      "path": "assets/models/houses/tree-small.glb",
+      "bytes": 5812
+    }
+  ],
+  "street": [
+    {
+      "id": "street/light-curved",
+      "path": "assets/models/street/light-curved.glb",
+      "bytes": 9496
+    },
+    {
+      "id": "street/light-square",
+      "path": "assets/models/street/light-square.glb",
+      "bytes": 6996
+    },
+    {
+      "id": "street/sign-highway",
+      "path": "assets/models/street/sign-highway.glb",
+      "bytes": 17308
+    },
+    {
+      "id": "street/road-straight",
+      "path": "assets/models/street/road-straight.glb",
+      "bytes": 5264
+    }
+  ],
+  "nature": [
+    {
+      "id": "nature/tree_oak",
+      "path": "assets/models/nature/tree_oak.glb",
+      "bytes": 14644
+    },
+    {
+      "id": "nature/tree_detailed",
+      "path": "assets/models/nature/tree_detailed.glb",
+      "bytes": 31412
+    },
+    {
+      "id": "nature/tree_pineRoundA",
+      "path": "assets/models/nature/tree_pineRoundA.glb",
+      "bytes": 14488
+    },
+    {
+      "id": "nature/tree_pineTallA",
+      "path": "assets/models/nature/tree_pineTallA.glb",
+      "bytes": 7200
+    },
+    {
+      "id": "nature/tree_fat",
+      "path": "assets/models/nature/tree_fat.glb",
+      "bytes": 5576
+    },
+    {
+      "id": "nature/plant_bushLarge",
+      "path": "assets/models/nature/plant_bushLarge.glb",
+      "bytes": 6436
+    },
+    {
+      "id": "nature/plant_bushDetailed",
+      "path": "assets/models/nature/plant_bushDetailed.glb",
+      "bytes": 10172
+    },
+    {
+      "id": "nature/rock_largeA",
+      "path": "assets/models/nature/rock_largeA.glb",
+      "bytes": 7552
+    },
+    {
+      "id": "nature/rock_largeB",
+      "path": "assets/models/nature/rock_largeB.glb",
+      "bytes": 8560
+    },
+    {
+      "id": "nature/cliff_block_rock",
+      "path": "assets/models/nature/cliff_block_rock.glb",
+      "bytes": 2776
+    },
+    {
+      "id": "nature/fence_simple",
+      "path": "assets/models/nature/fence_simple.glb",
+      "bytes": 5712
+    },
+    {
+      "id": "nature/bridge_wood",
+      "path": "assets/models/nature/bridge_wood.glb",
+      "bytes": 15692
+    },
+    {
+      "id": "nature/campfire_stones",
+      "path": "assets/models/nature/campfire_stones.glb",
+      "bytes": 17344
+    },
+    {
+      "id": "nature/stump_old",
+      "path": "assets/models/nature/stump_old.glb",
+      "bytes": 9564
+    }
+  ],
+  "props": [
+    {
+      "id": "props/bowl-soup",
+      "path": "assets/models/props/bowl-soup.glb",
+      "bytes": 11188
+    },
+    {
+      "id": "props/cup-coffee",
+      "path": "assets/models/props/cup-coffee.glb",
+      "bytes": 7872
+    },
+    {
+      "id": "props/mug",
+      "path": "assets/models/props/mug.glb",
+      "bytes": 20236
+    },
+    {
+      "id": "props/barrel",
+      "path": "assets/models/props/barrel.glb",
+      "bytes": 26812
+    },
+    {
+      "id": "props/bottle-oil",
+      "path": "assets/models/props/bottle-oil.glb",
+      "bytes": 10500
+    },
+    {
+      "id": "props/plate",
+      "path": "assets/models/props/plate.glb",
+      "bytes": 8480
+    }
+  ]
+}

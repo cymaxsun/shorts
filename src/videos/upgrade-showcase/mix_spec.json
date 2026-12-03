@@ -1,0 +1,39 @@
+{
+  "duration_s": 8.0,
+  "target_lufs": -14.0,
+  "duck_db": -10.0,
+  "music": [
+    {
+      "track": "music:quirky_comical",
+      "start_s": 0.0,
+      "end_s": 4.90,
+      "offset_s": 1.2,
+      "gain_db": -5.5,
+      "fade_in": 0.12,
+      "fade_out": 0.06
+    },
+    {
+      "track": "music:jazz_upbeat",
+      "start_s": 6.0,
+      "end_s": 8.0,
+      "offset_s": 4.0,
+      "gain_db": -5.0,
+      "fade_in": 0.10,
+      "fade_out": 0.45
+    }
+  ],
+  "sfx": [
+    { "sound": "sfx:whoosh_fast",      "at_s": 0.04, "gain_db": -4.0, "pan": 0.0 },
+    { "sound": "sfx:pop_bubble",       "at_s": 0.48, "gain_db": -3.0, "pan": -0.2 },
+    { "sound": "sfx:punch_hit",        "at_s": 1.07, "gain_db": -1.5, "pan": 0.35 },
+    { "sound": "sfx:whoosh_cinematic", "at_s": 1.98, "gain_db": -2.5, "pan": 0.0 },
+    { "sound": "sfx:toilet_flush",     "at_s": 2.86, "gain_db": -4.5, "pan": 0.25, "trim_s": 1.15, "fade_out": 0.2 },
+    { "sound": "sfx:bell_ding",        "at_s": 3.20, "gain_db": -5.0, "pan": 0.2 },
+    { "sound": "sfx:whoosh_fast",      "at_s": 3.98, "gain_db": -3.0, "pan": 0.0 },
+    { "sound": "sfx:vinyl_scratch",    "at_s": 4.90, "gain_db": -1.5, "pan": 0.0, "trim_s": 0.85 },
+    { "sound": "sfx:pop_bubble",       "at_s": 4.95, "gain_db": -2.0, "pan": -0.3 },
+    { "sound": "sfx:whoosh_cinematic", "at_s": 5.98, "gain_db": -2.0, "pan": 0.0 },
+    { "sound": "sfx:money_coins",      "at_s": 6.76, "gain_db": -3.5, "pan": 0.25, "trim_s": 0.9 },
+    { "sound": "sfx:bell_ding",        "at_s": 7.15, "gain_db": -4.0, "pan": 0.0 }
+  ]
+}

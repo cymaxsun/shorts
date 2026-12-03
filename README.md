@@ -1,33 +1,66 @@
-# Claude Animated Shorts
+# Animated Shorts
 
-The free Claude skill from the video **"How to Make Viral Animated Shorts Using Claude (Full Workflow)"**.
+Vertical animated story shorts (`1080×1920` / `1440×2560`, `30 fps`) built with Three.js inside Remotion: 2D hand-drawn stick-figure characters in stylized 3D sets, continuous ease-in-out camera motion, grounded VFX, locked kinetic captions, FluidSynth scores, and `-14 LUFS` mastered audio.
 
-It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
+## Architecture
 
-Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
+| Path | Purpose |
+| --- | --- |
+| `.agents/skills/stick-3d-short/SKILL.md` | Default V2 production skill and quality targets |
+| `AGENTS.md` | Repo-level agent instructions |
+| `src/lib/stick2d/` | 2D hand-drawn stick-figure actors (`StickActor`, outfits, expressions, lip-sync, `cardShade`) |
+| `src/lib/smooth3d/` | Beveled/curved 3D sets, painted stylized materials, `StylizedRig` lighting, Remotion/Three sync |
+| `src/lib/camera/` | Ease-in-out camera glides, capped hold push-ins, impact kicks, punch-ins, DOF focus |
+| `src/lib/vfx/` | Grounded physical VFX (`ComicParticles`, `ImpactRing`, `SpeedLines`, `FlashOverlay`) |
+| `src/lib/captions/` | Locked `70.3%` 1–2 word kinetic captions (`buildCaptionChunks`, `KineticCaptions`) |
+| `src/videos/` | Individual short compositions (`FakeFlushV2` and `UpgradeShowcase` are the V2 references) |
+| `scripts/score_synth.py` | FluidSynth MIDI score renderer (`assets/audio/soundfonts/GeneralUser-GS.sf2`) |
+| `scripts/audio_master.py` | Declarative JSON audio mixer, vocal EQ, music ducking, and `-14 LUFS` mastering |
+| `scripts/omnivoice_narration.py` | Local narration generator using OmniVoice |
+| `references/` | Private style research (study technique only; keep scripts, characters, and shots original) |
 
-## What's inside
-| Path | What it is |
-|---|---|
-| `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |
-| `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
-| `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
-| `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
-| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
-| `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
-| `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
-| `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+## Setup
 
-## Install
-1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
-2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
-3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
+Install Node dependencies and verify types:
 
-Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
+```sh
+npm ci
+npm run typecheck
+npm run studio
+```
 
-## Notes
-- Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
-- Story, characters and voice should always be your own. Use the references for the look, not the content.
+Set up Python for audio synthesis, mastering, and QA (requires `ffmpeg` and `fluidsynth`):
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+## Local Narration (OmniVoice)
+
+On Apple Silicon, use Python 3.11 and FFmpeg. OmniVoice uses its own venv and caches model files in `.cache/omnivoice/`:
+
+```sh
+python3.11 -m venv .venv-omnivoice
+.venv-omnivoice/bin/python -m pip install -r requirements-omnivoice.txt
+.venv-omnivoice/bin/python scripts/omnivoice_narration.py narration.txt out/voice.wav
+```
+
+## Audio & Rendering
+
+Render a FluidSynth score and master the final audio mix:
+
+```sh
+.venv/bin/python scripts/score_synth.py src/videos/<name>/score_spec.json out/<name>/score.wav
+.venv/bin/python scripts/audio_master.py src/videos/<name>/mix_spec.json public/<name>/mix.wav
+```
+
+Render a composition:
+
+```sh
+npx remotion render src/index.tsx <CompId> out/<name>/<name>.mp4 --codec h264 --crf 16 --gl=angle --concurrency=4
+```
 
 ## License
-The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
+
+Code and docs are MIT (see `LICENSE`). Reference material under `references/` is private study material only.

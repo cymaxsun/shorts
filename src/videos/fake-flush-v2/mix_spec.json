@@ -1,0 +1,41 @@
+{
+  "duration_s": 50.5,
+  "target_lufs": -14,
+  "duck_db": -5.0,
+  "voice": {"path": "src/videos/fake-flush/voice/voice.wav", "gain_db": 0},
+  "music": [
+    {"track": "out/fake-flush-v2/score.wav", "start_s": 0,    "end_s": 1.24,  "offset_s": 0.0,  "gain_db": -8.0,  "fade_in": 0.04, "fade_out": 0.22},
+    {"track": "out/fake-flush-v2/score.wav", "start_s": 1.02, "end_s": 3.45,  "offset_s": 1.02, "gain_db": -15.5, "fade_in": 0.22, "fade_out": 0.26},
+    {"track": "out/fake-flush-v2/score.wav", "start_s": 3.19, "end_s": 50.50, "offset_s": 3.19, "gain_db": -8.0,  "fade_in": 0.26, "fade_out": 0.45}
+  ],
+  "sfx": [
+    {"sound": "sfx:pop_click", "at_s": 1.10, "gain_db": -12, "pan": -0.21, "trim_s": 0.13},
+    {"sound": "src/videos/fake-flush-v2/speaker-rush.m4a", "at_s": 1.12, "gain_db": -2.8, "pan": -0.27, "trim_s": 2.09, "fade_in": 0.045, "fade_out": 0.24},
+    {"sound": "sfx:pop_click", "at_s": 5.26, "gain_db": -12.5, "pan": -0.20, "trim_s": 0.13},
+    {"sound": "src/videos/fake-flush-v2/speaker-rush.m4a", "at_s": 5.28, "gain_db": -6.7, "pan": -0.18, "trim_s": 5.48, "fade_in": 0.06, "fade_out": 0.51},
+    {"sound": "sfx:whoosh_fast", "at_s": 15.40, "gain_db": -16, "trim_s": 0.42, "fade_out": 0.16},
+    {"sound": "sfx:toilet_creak", "at_s": 16.16, "gain_db": -20, "trim_s": 0.8, "fade_out": 0.22, "pan": 0.24},
+    {"sound": "sfx:pop_click", "at_s": 18.82, "gain_db": -11, "pan": 0.29, "trim_s": 0.14},
+    {"sound": "sfx:pop_click", "at_s": 19.39, "gain_db": -14, "pan": -0.19, "trim_s": 0.11},
+    {"sound": "sfx:toilet_flush", "at_s": 19.42, "gain_db": -6, "pan": -0.17, "trim_s": 1.96, "fade_out": 0.12},
+    {"sound": "src/videos/fake-flush-v2/stall-flush-tail.flac", "at_s": 21.26, "gain_db": -10, "pan": -0.48, "trim_s": 2.66, "fade_in": 0.12, "fade_out": 0.67},
+    {"sound": "sfx:pop_click", "at_s": 26.17, "gain_db": -14, "pan": -0.18, "trim_s": 0.11},
+    {"sound": "sfx:toilet_flush", "at_s": 26.20, "gain_db": -6, "pan": -0.16, "trim_s": 1.8, "fade_out": 0.65},
+    {"sound": "sfx:whoosh_air", "at_s": 27.93, "gain_db": -21, "trim_s": 0.63, "fade_out": 0.24},
+    {"sound": "sfx:pop_click", "at_s": 33.82, "gain_db": -14, "pan": -0.60, "trim_s": 0.13},
+    {"sound": "sfx:pop_click", "at_s": 34.06, "gain_db": -14, "pan": 0, "trim_s": 0.13},
+    {"sound": "sfx:pop_click", "at_s": 34.30, "gain_db": -14, "pan": 0.56, "trim_s": 0.13},
+    {"sound": "sfx:toilet_flush", "at_s": 33.86, "gain_db": -17, "pan": -0.56, "trim_s": 1.50, "fade_out": 0.52},
+    {"sound": "sfx:toilet_flush", "at_s": 34.10, "gain_db": -18, "pan": 0, "trim_s": 1.27, "fade_out": 0.45},
+    {"sound": "sfx:toilet_flush", "at_s": 34.34, "gain_db": -17, "pan": 0.53, "trim_s": 1.05, "fade_out": 0.36},
+    {"sound": "sfx:toilet_flush", "at_s": 37.14, "gain_db": -20, "offset_s": 2.4, "trim_s": 1.46, "fade_in": 0.10, "fade_out": 0.43},
+    {"sound": "sfx:bell_ding", "at_s": 41.94, "gain_db": -17, "pan": 0.27, "trim_s": 0.85, "fade_out": 0.30},
+    {"sound": "sfx:whoosh_air", "at_s": 43.10, "gain_db": -20, "trim_s": 0.72, "fade_out": 0.24},
+    {"sound": "sfx:pop_click", "at_s": 44.19, "gain_db": -13, "pan": 0.22, "trim_s": 0.13},
+    {"sound": "src/videos/fake-flush-v2/speaker-rush.m4a", "at_s": 44.21, "gain_db": -9, "pan": 0.21, "trim_s": 1.76, "fade_in": 0.05, "fade_out": 0.35},
+    {"sound": "sfx:pop_click", "at_s": 46.57, "gain_db": -12.5, "pan": -0.21, "trim_s": 0.13},
+    {"sound": "src/videos/fake-flush-v2/speaker-rush.m4a", "at_s": 46.59, "gain_db": -8, "pan": -0.25, "trim_s": 1.84, "fade_in": 0.05, "fade_out": 0.34},
+    {"sound": "sfx:pop_click", "at_s": 48.53, "gain_db": -13, "pan": -0.15, "trim_s": 0.12},
+    {"sound": "sfx:toilet_flush", "at_s": 48.56, "gain_db": -4.5, "pan": -0.07, "trim_s": 1.94, "fade_out": 0.32}
+  ]
+}

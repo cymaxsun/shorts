@@ -1,0 +1,9 @@
+/node_modules/
+/.venv/
+/.venv-omnivoice/
+/.cache/
+/out/
+/references/ricks-clips/videos/
+/references/ricks-clips/meta/
+**/__pycache__/
+.DS_Store

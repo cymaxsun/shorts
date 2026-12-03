@@ -1,0 +1,849 @@
+[
+  {
+    "text": "He",
+    "startMs": 0,
+    "endMs": 260,
+    "timestampMs": 0,
+    "confidence": null
+  },
+  {
+    "text": "makes it",
+    "startMs": 260,
+    "endMs": 600,
+    "timestampMs": 260,
+    "confidence": null
+  },
+  {
+    "text": "one rung",
+    "startMs": 600,
+    "endMs": 1160,
+    "timestampMs": 600,
+    "confidence": null
+  },
+  {
+    "text": "up the ladder",
+    "startMs": 1160,
+    "endMs": 1760,
+    "timestampMs": 1160,
+    "confidence": null
+  },
+  {
+    "text": "before",
+    "startMs": 1760,
+    "endMs": 2100,
+    "timestampMs": 1760,
+    "confidence": null
+  },
+  {
+    "text": "two guards",
+    "startMs": 2100,
+    "endMs": 2760,
+    "timestampMs": 2100,
+    "confidence": null
+  },
+  {
+    "text": "come for him.",
+    "startMs": 2760,
+    "endMs": 3475,
+    "timestampMs": 2760,
+    "confidence": null
+  },
+  {
+    "text": "A lab",
+    "startMs": 3600,
+    "endMs": 3860,
+    "timestampMs": 3600,
+    "confidence": null
+  },
+  {
+    "text": "puts five",
+    "startMs": 3860,
+    "endMs": 4420,
+    "timestampMs": 3860,
+    "confidence": null
+  },
+  {
+    "text": "volunteers",
+    "startMs": 4420,
+    "endMs": 4960,
+    "timestampMs": 4420,
+    "confidence": null
+  },
+  {
+    "text": "in a room",
+    "startMs": 4960,
+    "endMs": 5680,
+    "timestampMs": 4960,
+    "confidence": null
+  },
+  {
+    "text": "with a ladder.",
+    "startMs": 5680,
+    "endMs": 6235,
+    "timestampMs": 5680,
+    "confidence": null
+  },
+  {
+    "text": "There's",
+    "startMs": 6460,
+    "endMs": 6660,
+    "timestampMs": 6460,
+    "confidence": null
+  },
+  {
+    "text": "five hundred",
+    "startMs": 6660,
+    "endMs": 7040,
+    "timestampMs": 6660,
+    "confidence": null
+  },
+  {
+    "text": "bucks",
+    "startMs": 7040,
+    "endMs": 7440,
+    "timestampMs": 7040,
+    "confidence": null
+  },
+  {
+    "text": "on a shelf",
+    "startMs": 7440,
+    "endMs": 7980,
+    "timestampMs": 7440,
+    "confidence": null
+  },
+  {
+    "text": "at the top.",
+    "startMs": 7980,
+    "endMs": 8575,
+    "timestampMs": 7980,
+    "confidence": null
+  },
+  {
+    "text": "The instructions",
+    "startMs": 8860,
+    "endMs": 9360,
+    "timestampMs": 8860,
+    "confidence": null
+  },
+  {
+    "text": "say,",
+    "startMs": 9360,
+    "endMs": 9855,
+    "timestampMs": 9360,
+    "confidence": null
+  },
+  {
+    "text": "Anything",
+    "startMs": 10100,
+    "endMs": 10320,
+    "timestampMs": 10100,
+    "confidence": null
+  },
+  {
+    "text": "you can reach",
+    "startMs": 10320,
+    "endMs": 11080,
+    "timestampMs": 10320,
+    "confidence": null
+  },
+  {
+    "text": "is yours.",
+    "startMs": 11080,
+    "endMs": 11595,
+    "timestampMs": 11080,
+    "confidence": null
+  },
+  {
+    "text": "One of them",
+    "startMs": 12040,
+    "endMs": 12480,
+    "timestampMs": 12040,
+    "confidence": null
+  },
+  {
+    "text": "steps onto",
+    "startMs": 12480,
+    "endMs": 13060,
+    "timestampMs": 12480,
+    "confidence": null
+  },
+  {
+    "text": "the first",
+    "startMs": 13060,
+    "endMs": 13480,
+    "timestampMs": 13060,
+    "confidence": null
+  },
+  {
+    "text": "rung.",
+    "startMs": 13480,
+    "endMs": 13895,
+    "timestampMs": 13480,
+    "confidence": null
+  },
+  {
+    "text": "A buzzer",
+    "startMs": 14140,
+    "endMs": 14580,
+    "timestampMs": 14140,
+    "confidence": null
+  },
+  {
+    "text": "goes off.",
+    "startMs": 14580,
+    "endMs": 15115,
+    "timestampMs": 14580,
+    "confidence": null
+  },
+  {
+    "text": "Two guards",
+    "startMs": 15320,
+    "endMs": 15820,
+    "timestampMs": 15320,
+    "confidence": null
+  },
+  {
+    "text": "walk him",
+    "startMs": 15820,
+    "endMs": 16260,
+    "timestampMs": 15820,
+    "confidence": null
+  },
+  {
+    "text": "out a",
+    "startMs": 16260,
+    "endMs": 16580,
+    "timestampMs": 16260,
+    "confidence": null
+  },
+  {
+    "text": "side door.",
+    "startMs": 16580,
+    "endMs": 17155,
+    "timestampMs": 16580,
+    "confidence": null
+  },
+  {
+    "text": "A woman",
+    "startMs": 17400,
+    "endMs": 17660,
+    "timestampMs": 17400,
+    "confidence": null
+  },
+  {
+    "text": "comes in",
+    "startMs": 17660,
+    "endMs": 18180,
+    "timestampMs": 17660,
+    "confidence": null
+  },
+  {
+    "text": "and takes",
+    "startMs": 18180,
+    "endMs": 18580,
+    "timestampMs": 18180,
+    "confidence": null
+  },
+  {
+    "text": "his seat.",
+    "startMs": 18580,
+    "endMs": 19115,
+    "timestampMs": 18580,
+    "confidence": null
+  },
+  {
+    "text": "She spots",
+    "startMs": 19380,
+    "endMs": 19840,
+    "timestampMs": 19380,
+    "confidence": null
+  },
+  {
+    "text": "the money.",
+    "startMs": 19840,
+    "endMs": 20295,
+    "timestampMs": 19840,
+    "confidence": null
+  },
+  {
+    "text": "Before",
+    "startMs": 20540,
+    "endMs": 20680,
+    "timestampMs": 20540,
+    "confidence": null
+  },
+  {
+    "text": "she can",
+    "startMs": 20680,
+    "endMs": 21060,
+    "timestampMs": 20680,
+    "confidence": null
+  },
+  {
+    "text": "get to",
+    "startMs": 21060,
+    "endMs": 21300,
+    "timestampMs": 21060,
+    "confidence": null
+  },
+  {
+    "text": "the ladder,",
+    "startMs": 21300,
+    "endMs": 21675,
+    "timestampMs": 21300,
+    "confidence": null
+  },
+  {
+    "text": "the other",
+    "startMs": 21960,
+    "endMs": 22220,
+    "timestampMs": 21960,
+    "confidence": null
+  },
+  {
+    "text": "four",
+    "startMs": 22220,
+    "endMs": 22500,
+    "timestampMs": 22220,
+    "confidence": null
+  },
+  {
+    "text": "slide their",
+    "startMs": 22500,
+    "endMs": 23080,
+    "timestampMs": 22500,
+    "confidence": null
+  },
+  {
+    "text": "chairs",
+    "startMs": 23080,
+    "endMs": 23420,
+    "timestampMs": 23080,
+    "confidence": null
+  },
+  {
+    "text": "in front",
+    "startMs": 23420,
+    "endMs": 23860,
+    "timestampMs": 23420,
+    "confidence": null
+  },
+  {
+    "text": "of it.",
+    "startMs": 23860,
+    "endMs": 24175,
+    "timestampMs": 23860,
+    "confidence": null
+  },
+  {
+    "text": "They took",
+    "startMs": 24320,
+    "endMs": 24640,
+    "timestampMs": 24320,
+    "confidence": null
+  },
+  {
+    "text": "the last guy,",
+    "startMs": 24640,
+    "endMs": 25355,
+    "timestampMs": 24640,
+    "confidence": null
+  },
+  {
+    "text": "one of them",
+    "startMs": 25620,
+    "endMs": 26000,
+    "timestampMs": 25620,
+    "confidence": null
+  },
+  {
+    "text": "says.",
+    "startMs": 26000,
+    "endMs": 26315,
+    "timestampMs": 26000,
+    "confidence": null
+  },
+  {
+    "text": "The next",
+    "startMs": 26640,
+    "endMs": 26960,
+    "timestampMs": 26640,
+    "confidence": null
+  },
+  {
+    "text": "morning,",
+    "startMs": 26960,
+    "endMs": 27355,
+    "timestampMs": 26960,
+    "confidence": null
+  },
+  {
+    "text": "the lab",
+    "startMs": 27620,
+    "endMs": 27980,
+    "timestampMs": 27620,
+    "confidence": null
+  },
+  {
+    "text": "swaps out",
+    "startMs": 27980,
+    "endMs": 28620,
+    "timestampMs": 27980,
+    "confidence": null
+  },
+  {
+    "text": "another",
+    "startMs": 28620,
+    "endMs": 28860,
+    "timestampMs": 28620,
+    "confidence": null
+  },
+  {
+    "text": "volunteer.",
+    "startMs": 28860,
+    "endMs": 29460,
+    "timestampMs": 28860,
+    "confidence": null
+  },
+  {
+    "text": "The new guy",
+    "startMs": 29460,
+    "endMs": 30300,
+    "timestampMs": 29460,
+    "confidence": null
+  },
+  {
+    "text": "asks",
+    "startMs": 30300,
+    "endMs": 30620,
+    "timestampMs": 30300,
+    "confidence": null
+  },
+  {
+    "text": "the woman",
+    "startMs": 30620,
+    "endMs": 31060,
+    "timestampMs": 30620,
+    "confidence": null
+  },
+  {
+    "text": "why all",
+    "startMs": 31060,
+    "endMs": 31860,
+    "timestampMs": 31060,
+    "confidence": null
+  },
+  {
+    "text": "the chairs",
+    "startMs": 31860,
+    "endMs": 32380,
+    "timestampMs": 31860,
+    "confidence": null
+  },
+  {
+    "text": "are over there.",
+    "startMs": 32380,
+    "endMs": 33175,
+    "timestampMs": 32380,
+    "confidence": null
+  },
+  {
+    "text": "She tells",
+    "startMs": 33420,
+    "endMs": 33840,
+    "timestampMs": 33420,
+    "confidence": null
+  },
+  {
+    "text": "him",
+    "startMs": 33840,
+    "endMs": 34020,
+    "timestampMs": 33840,
+    "confidence": null
+  },
+  {
+    "text": "what they",
+    "startMs": 34020,
+    "endMs": 34280,
+    "timestampMs": 34020,
+    "confidence": null
+  },
+  {
+    "text": "told her.",
+    "startMs": 34280,
+    "endMs": 34760,
+    "timestampMs": 34280,
+    "confidence": null
+  },
+  {
+    "text": "By Friday,",
+    "startMs": 34760,
+    "endMs": 35520,
+    "timestampMs": 34760,
+    "confidence": null
+  },
+  {
+    "text": "everybody",
+    "startMs": 35520,
+    "endMs": 36240,
+    "timestampMs": 35520,
+    "confidence": null
+  },
+  {
+    "text": "in the room",
+    "startMs": 36240,
+    "endMs": 36820,
+    "timestampMs": 36240,
+    "confidence": null
+  },
+  {
+    "text": "is a",
+    "startMs": 36820,
+    "endMs": 37080,
+    "timestampMs": 36820,
+    "confidence": null
+  },
+  {
+    "text": "replacement.",
+    "startMs": 37080,
+    "endMs": 37475,
+    "timestampMs": 37080,
+    "confidence": null
+  },
+  {
+    "text": "The newest",
+    "startMs": 37900,
+    "endMs": 38180,
+    "timestampMs": 37900,
+    "confidence": null
+  },
+  {
+    "text": "volunteer",
+    "startMs": 38180,
+    "endMs": 38680,
+    "timestampMs": 38180,
+    "confidence": null
+  },
+  {
+    "text": "moves a",
+    "startMs": 38680,
+    "endMs": 39220,
+    "timestampMs": 38680,
+    "confidence": null
+  },
+  {
+    "text": "chair.",
+    "startMs": 39220,
+    "endMs": 39495,
+    "timestampMs": 39220,
+    "confidence": null
+  },
+  {
+    "text": "Four hands",
+    "startMs": 39760,
+    "endMs": 40360,
+    "timestampMs": 39760,
+    "confidence": null
+  },
+  {
+    "text": "grab it.",
+    "startMs": 40360,
+    "endMs": 40755,
+    "timestampMs": 40360,
+    "confidence": null
+  },
+  {
+    "text": "Don't.",
+    "startMs": 41080,
+    "endMs": 41460,
+    "timestampMs": 41080,
+    "confidence": null
+  },
+  {
+    "text": "They'll take",
+    "startMs": 41460,
+    "endMs": 42000,
+    "timestampMs": 41460,
+    "confidence": null
+  },
+  {
+    "text": "you away.",
+    "startMs": 42000,
+    "endMs": 42480,
+    "timestampMs": 42000,
+    "confidence": null
+  },
+  {
+    "text": "Who will?",
+    "startMs": 42480,
+    "endMs": 43155,
+    "timestampMs": 42480,
+    "confidence": null
+  },
+  {
+    "text": "Everybody",
+    "startMs": 43460,
+    "endMs": 43720,
+    "timestampMs": 43460,
+    "confidence": null
+  },
+  {
+    "text": "looks at",
+    "startMs": 43720,
+    "endMs": 44180,
+    "timestampMs": 43720,
+    "confidence": null
+  },
+  {
+    "text": "the door.",
+    "startMs": 44180,
+    "endMs": 44575,
+    "timestampMs": 44180,
+    "confidence": null
+  },
+  {
+    "text": "The guards",
+    "startMs": 44860,
+    "endMs": 45240,
+    "timestampMs": 44860,
+    "confidence": null
+  },
+  {
+    "text": "went home",
+    "startMs": 45240,
+    "endMs": 45740,
+    "timestampMs": 45240,
+    "confidence": null
+  },
+  {
+    "text": "on Monday.",
+    "startMs": 45740,
+    "endMs": 46220,
+    "timestampMs": 45740,
+    "confidence": null
+  },
+  {
+    "text": "The guy",
+    "startMs": 46220,
+    "endMs": 46840,
+    "timestampMs": 46220,
+    "confidence": null
+  },
+  {
+    "text": "who spoke up",
+    "startMs": 46840,
+    "endMs": 47680,
+    "timestampMs": 46840,
+    "confidence": null
+  },
+  {
+    "text": "got here",
+    "startMs": 47680,
+    "endMs": 48100,
+    "timestampMs": 47680,
+    "confidence": null
+  },
+  {
+    "text": "yesterday.",
+    "startMs": 48100,
+    "endMs": 48615,
+    "timestampMs": 48100,
+    "confidence": null
+  },
+  {
+    "text": "The newcomer",
+    "startMs": 48840,
+    "endMs": 49540,
+    "timestampMs": 48840,
+    "confidence": null
+  },
+  {
+    "text": "puts the",
+    "startMs": 49540,
+    "endMs": 50000,
+    "timestampMs": 49540,
+    "confidence": null
+  },
+  {
+    "text": "chair back.",
+    "startMs": 50000,
+    "endMs": 50700,
+    "timestampMs": 50000,
+    "confidence": null
+  },
+  {
+    "text": "Then he",
+    "startMs": 50700,
+    "endMs": 51260,
+    "timestampMs": 50700,
+    "confidence": null
+  },
+  {
+    "text": "makes a",
+    "startMs": 51260,
+    "endMs": 51620,
+    "timestampMs": 51260,
+    "confidence": null
+  },
+  {
+    "text": "cardboard",
+    "startMs": 51620,
+    "endMs": 51960,
+    "timestampMs": 51620,
+    "confidence": null
+  },
+  {
+    "text": "sign",
+    "startMs": 51960,
+    "endMs": 52380,
+    "timestampMs": 51960,
+    "confidence": null
+  },
+  {
+    "text": "that says",
+    "startMs": 52380,
+    "endMs": 52800,
+    "timestampMs": 52380,
+    "confidence": null
+  },
+  {
+    "text": "KEEP OFF.",
+    "startMs": 52800,
+    "endMs": 53595,
+    "timestampMs": 52800,
+    "confidence": null
+  },
+  {
+    "text": "He asks",
+    "startMs": 53860,
+    "endMs": 54360,
+    "timestampMs": 53860,
+    "confidence": null
+  },
+  {
+    "text": "how high",
+    "startMs": 54360,
+    "endMs": 55000,
+    "timestampMs": 54360,
+    "confidence": null
+  },
+  {
+    "text": "to hang it.",
+    "startMs": 55000,
+    "endMs": 55480,
+    "timestampMs": 55000,
+    "confidence": null
+  },
+  {
+    "text": "They settle",
+    "startMs": 55480,
+    "endMs": 56180,
+    "timestampMs": 55480,
+    "confidence": null
+  },
+  {
+    "text": "on the",
+    "startMs": 56180,
+    "endMs": 56560,
+    "timestampMs": 56180,
+    "confidence": null
+  },
+  {
+    "text": "bottom rung.",
+    "startMs": 56560,
+    "endMs": 57280,
+    "timestampMs": 56560,
+    "confidence": null
+  },
+  {
+    "text": "He figures",
+    "startMs": 57280,
+    "endMs": 57960,
+    "timestampMs": 57280,
+    "confidence": null
+  },
+  {
+    "text": "somebody",
+    "startMs": 57960,
+    "endMs": 58480,
+    "timestampMs": 57960,
+    "confidence": null
+  },
+  {
+    "text": "in the room",
+    "startMs": 58480,
+    "endMs": 59080,
+    "timestampMs": 58480,
+    "confidence": null
+  },
+  {
+    "text": "must know",
+    "startMs": 59080,
+    "endMs": 59760,
+    "timestampMs": 59080,
+    "confidence": null
+  },
+  {
+    "text": "what happens",
+    "startMs": 59760,
+    "endMs": 60320,
+    "timestampMs": 59760,
+    "confidence": null
+  },
+  {
+    "text": "if you",
+    "startMs": 60320,
+    "endMs": 60640,
+    "timestampMs": 60320,
+    "confidence": null
+  },
+  {
+    "text": "climb,",
+    "startMs": 60640,
+    "endMs": 60940,
+    "timestampMs": 60640,
+    "confidence": null
+  },
+  {
+    "text": "and that's",
+    "startMs": 60940,
+    "endMs": 61620,
+    "timestampMs": 60940,
+    "confidence": null
+  },
+  {
+    "text": "what every",
+    "startMs": 61620,
+    "endMs": 62020,
+    "timestampMs": 61620,
+    "confidence": null
+  },
+  {
+    "text": "one of them",
+    "startMs": 62020,
+    "endMs": 62540,
+    "timestampMs": 62020,
+    "confidence": null
+  },
+  {
+    "text": "thought",
+    "startMs": 62540,
+    "endMs": 62900,
+    "timestampMs": 62540,
+    "confidence": null
+  },
+  {
+    "text": "when they",
+    "startMs": 62900,
+    "endMs": 63380,
+    "timestampMs": 62900,
+    "confidence": null
+  },
+  {
+    "text": "walked in.",
+    "startMs": 63380,
+    "endMs": 64035,
+    "timestampMs": 63380,
+    "confidence": null
+  }
+]

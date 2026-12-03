@@ -1,0 +1,50 @@
+# Sound cues
+
+- 0.00 s · Modern restroom ambience (opening)
+- 1.07 s · Sensor confirmation
+- 1.12 s · First fake flush through the wall speaker
+- 1.30 s · Camera glide to still bowl
+- 3.46 s · Camera glide back to stall
+- 5.23 s · Sensor confirmation on replay
+- 5.26 s · The wave replays the speaker
+- 9.93 s · Camera tilt down to bowl
+- 15.94 s · Hall footsteps
+- 16.17 s · Hall footsteps
+- 16.39 s · Hall footsteps
+- 16.61 s · Hall footsteps
+- 16.63 s · The restroom door opens
+- 16.74 s · Vintage restroom ambience
+- 16.84 s · Hall footsteps
+- 17.13 s · Hall footsteps
+- 18.90 s · Stall latch and partition rattle
+- 19.27 s · Camera glide to early flush
+- 19.40 s · Flush lever
+- 19.45 s · First real flush in the flashback
+- 21.37 s · Water heard from outside the stall
+- 21.94 s · Camera glide past stall divider
+- 26.07 s · Camera glide to second flush
+- 26.18 s · Flush lever
+- 26.23 s · Second real flush in the flashback
+- 28.04 s · Wind and small waves against the reservoir steps
+- 31.84 s · Office keyboard
+- 32.03 s · Office keyboard
+- 32.22 s · Office keyboard
+- 32.41 s · Office keyboard
+- 32.60 s · Office keyboard
+- 33.82 s · Occupancy latch snap
+- 33.87 s · Simultaneous stall flush
+- 34.06 s · Occupancy latch snap
+- 34.11 s · Simultaneous stall flush
+- 34.30 s · Occupancy latch snap
+- 34.35 s · Simultaneous stall flush
+- 37.14 s · A measuring column drains
+- 39.60 s · Camera glide across workshop bench
+- 44.19 s · Workshop prototype sensor demo
+- 44.21 s · Product demonstration
+- 44.35 s · Camera push into speaker
+- 46.18 s · Modern restroom ambience (ending)
+- 46.54 s · Sensor confirmation (ending)
+- 46.57 s · Modern stall playback
+- 48.39 s · Camera glide to real flush
+- 48.54 s · Flush lever
+- 48.59 s · Real flush in the modern stall
