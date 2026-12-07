@@ -2,926 +2,881 @@
   {
     "word": "She",
     "start": 0.0,
-    "end": 0.16
+    "end": 0.24
   },
   {
     "word": "froze",
     "start": 0.32,
-    "end": 0.64
-  },
-  {
-    "word": "the",
-    "start": 0.68,
     "end": 0.72
   },
   {
-    "word": "orchard",
+    "word": "her",
     "start": 0.8,
-    "end": 1.2
+    "end": 0.88
   },
   {
-    "word": "to",
-    "start": 1.28,
-    "end": 1.36
+    "word": "entire",
+    "start": 1.08,
+    "end": 1.52
   },
   {
-    "word": "save",
-    "start": 1.44,
-    "end": 1.68
+    "word": "orchard.",
+    "start": 1.68,
+    "end": 2.24
   },
   {
-    "word": "it.",
-    "start": 1.8,
-    "end": 2.16
+    "word": "You",
+    "start": 2.48,
+    "end": 2.56
   },
   {
-    "word": "On",
-    "start": 2.4,
-    "end": 2.48
+    "word": "see,",
+    "start": 2.64,
+    "end": 3.04
   },
   {
-    "word": "the",
-    "start": 2.56,
-    "end": 2.64
-  },
-  {
-    "word": "coldest",
-    "start": 2.72,
-    "end": 3.12
-  },
-  {
-    "word": "night",
-    "start": 3.2,
-    "end": 3.36
-  },
-  {
-    "word": "of",
-    "start": 3.4,
-    "end": 3.44
-  },
-  {
-    "word": "spring,",
-    "start": 3.52,
-    "end": 4.16
+    "word": "everything",
+    "start": 3.28,
+    "end": 3.52
   },
   {
     "word": "she",
-    "start": 4.24,
-    "end": 4.32
+    "start": 3.64,
+    "end": 3.76
   },
   {
-    "word": "opened",
-    "start": 4.4,
+    "word": "owned",
+    "start": 3.84,
+    "end": 4.16
+  },
+  {
+    "word": "rode",
+    "start": 4.24,
+    "end": 4.48
+  },
+  {
+    "word": "on",
+    "start": 4.56,
     "end": 4.64
   },
   {
-    "word": "the",
-    "start": 4.693,
-    "end": 4.747
+    "word": "this",
+    "start": 4.72,
+    "end": 4.8
   },
   {
-    "word": "valve",
-    "start": 4.8,
-    "end": 5.2
+    "word": "peach",
+    "start": 4.88,
+    "end": 5.12
+  },
+  {
+    "word": "crop,",
+    "start": 5.28,
+    "end": 5.52
   },
   {
     "word": "and",
-    "start": 5.24,
-    "end": 5.28
+    "start": 5.6,
+    "end": 5.68
   },
   {
-    "word": "the",
-    "start": 5.36,
-    "end": 5.4
+    "word": "her",
+    "start": 5.76,
+    "end": 5.84
   },
   {
-    "word": "sprinklers",
-    "start": 5.44,
-    "end": 5.92
-  },
-  {
-    "word": "came",
+    "word": "neighbor",
     "start": 6.0,
     "end": 6.16
   },
   {
-    "word": "on.",
-    "start": 6.24,
-    "end": 6.48
+    "word": "was",
+    "start": 6.28,
+    "end": 6.4
   },
   {
-    "word": "Across",
-    "start": 6.88,
-    "end": 7.28
+    "word": "waiting",
+    "start": 6.52,
+    "end": 6.64
   },
   {
-    "word": "the",
-    "start": 7.32,
-    "end": 7.36
-  },
-  {
-    "word": "fence,",
-    "start": 7.44,
-    "end": 7.92
-  },
-  {
-    "word": "her",
-    "start": 8.0,
-    "end": 8.08
-  },
-  {
-    "word": "competitor",
-    "start": 8.24,
-    "end": 8.64
-  },
-  {
-    "word": "watched",
-    "start": 8.72,
-    "end": 8.96
-  },
-  {
-    "word": "the",
-    "start": 9.04,
-    "end": 9.08
-  },
-  {
-    "word": "water",
-    "start": 9.12,
-    "end": 9.36
-  },
-  {
-    "word": "freeze",
-    "start": 9.52,
-    "end": 9.92
-  },
-  {
-    "word": "right",
-    "start": 10.08,
-    "end": 10.24
-  },
-  {
-    "word": "on",
-    "start": 10.32,
-    "end": 10.36
-  },
-  {
-    "word": "the",
-    "start": 10.4,
-    "end": 10.48
-  },
-  {
-    "word": "peach",
-    "start": 10.56,
-    "end": 10.72
-  },
-  {
-    "word": "blossoms.",
-    "start": 10.8,
-    "end": 11.52
-  },
-  {
-    "word": "\u201cYou're",
-    "start": 11.68,
-    "end": 11.84
-  },
-  {
-    "word": "gonna",
-    "start": 11.88,
-    "end": 12.08
-  },
-  {
-    "word": "break",
-    "start": 12.2,
-    "end": 12.32
-  },
-  {
-    "word": "every",
-    "start": 12.4,
-    "end": 12.64
-  },
-  {
-    "word": "branch",
-    "start": 12.72,
-    "end": 13.04
-  },
-  {
-    "word": "you've",
-    "start": 13.093,
-    "end": 13.2
-  },
-  {
-    "word": "got.\u201d",
-    "start": 13.28,
-    "end": 14.0
-  },
-  {
-    "word": "By",
-    "start": 14.08,
-    "end": 14.24
-  },
-  {
-    "word": "midnight,",
-    "start": 14.32,
-    "end": 14.96
+    "word": "for",
+    "start": 6.72,
+    "end": 6.96
   },
   {
     "word": "one",
-    "start": 15.04,
-    "end": 15.2
+    "start": 7.04,
+    "end": 7.2
   },
   {
-    "word": "branch",
-    "start": 15.28,
-    "end": 15.52
+    "word": "bad",
+    "start": 7.28,
+    "end": 7.52
   },
   {
-    "word": "was",
-    "start": 15.6,
-    "end": 15.76
+    "word": "year",
+    "start": 7.6,
+    "end": 7.84
   },
   {
-    "word": "bent",
-    "start": 15.867,
-    "end": 16.08
+    "word": "to",
+    "start": 7.92,
+    "end": 8.0
   },
   {
-    "word": "so",
-    "start": 16.2,
+    "word": "buy",
+    "start": 8.08,
+    "end": 8.16
+  },
+  {
+    "word": "her",
+    "start": 8.24,
+    "end": 8.32
+  },
+  {
+    "word": "out.",
+    "start": 8.4,
+    "end": 8.8
+  },
+  {
+    "word": "When",
+    "start": 8.84,
+    "end": 8.88
+  },
+  {
+    "word": "a",
+    "start": 8.96,
+    "end": 9.12
+  },
+  {
+    "word": "freak",
+    "start": 9.16,
+    "end": 9.44
+  },
+  {
+    "word": "spring",
+    "start": 9.6,
+    "end": 9.76
+  },
+  {
+    "word": "freeze",
+    "start": 9.92,
+    "end": 10.24
+  },
+  {
+    "word": "hit,",
+    "start": 10.36,
+    "end": 10.64
+  },
+  {
+    "word": "she",
+    "start": 10.76,
+    "end": 10.88
+  },
+  {
+    "word": "didn\u2019t",
+    "start": 10.96,
+    "end": 11.12
+  },
+  {
+    "word": "cover",
+    "start": 11.2,
+    "end": 11.36
+  },
+  {
+    "word": "her",
+    "start": 11.48,
+    "end": 11.6
+  },
+  {
+    "word": "trees\u2014she",
+    "start": 11.8,
+    "end": 12.4
+  },
+  {
+    "word": "turned",
+    "start": 12.48,
+    "end": 12.56
+  },
+  {
+    "word": "the",
+    "start": 12.64,
+    "end": 12.72
+  },
+  {
+    "word": "sprinklers",
+    "start": 12.8,
+    "end": 13.28
+  },
+  {
+    "word": "on",
+    "start": 13.36,
+    "end": 13.6
+  },
+  {
+    "word": "full",
+    "start": 13.68,
+    "end": 13.84
+  },
+  {
+    "word": "blast.",
+    "start": 13.92,
+    "end": 14.64
+  },
+  {
+    "word": "He",
+    "start": 14.76,
+    "end": 14.88
+  },
+  {
+    "word": "laughed",
+    "start": 14.96,
+    "end": 15.28
+  },
+  {
+    "word": "as",
+    "start": 15.36,
+    "end": 15.6
+  },
+  {
+    "word": "ice",
+    "start": 15.68,
+    "end": 15.92
+  },
+  {
+    "word": "sealed",
+    "start": 16.12,
     "end": 16.32
   },
   {
-    "word": "low",
+    "word": "every",
     "start": 16.4,
     "end": 16.64
   },
   {
-    "word": "it",
+    "word": "bloom.",
     "start": 16.72,
-    "end": 16.88
-  },
-  {
-    "word": "brushed",
-    "start": 17.0,
-    "end": 17.2
-  },
-  {
-    "word": "the",
-    "start": 17.24,
     "end": 17.28
   },
   {
-    "word": "ground.",
-    "start": 17.36,
-    "end": 18.16
-  },
-  {
-    "word": "He",
-    "start": 18.28,
-    "end": 18.4
-  },
-  {
-    "word": "shone",
-    "start": 18.44,
-    "end": 18.64
-  },
-  {
-    "word": "his",
-    "start": 18.72,
-    "end": 18.8
-  },
-  {
-    "word": "flashlight",
-    "start": 18.88,
-    "end": 19.44
-  },
-  {
-    "word": "through",
-    "start": 19.52,
-    "end": 19.6
-  },
-  {
-    "word": "the",
-    "start": 19.64,
-    "end": 19.68
-  },
-  {
-    "word": "ice.",
-    "start": 19.76,
-    "end": 20.28
-  },
-  {
     "word": "\u201cYou",
-    "start": 20.48,
-    "end": 20.64
+    "start": 17.4,
+    "end": 17.52
   },
   {
-    "word": "can",
-    "start": 20.72,
+    "word": "just",
+    "start": 17.6,
+    "end": 17.76
+  },
+  {
+    "word": "handed",
+    "start": 17.84,
+    "end": 18.08
+  },
+  {
+    "word": "me",
+    "start": 18.16,
+    "end": 18.24
+  },
+  {
+    "word": "your",
+    "start": 18.36,
+    "end": 18.48
+  },
+  {
+    "word": "farm!\u201d",
+    "start": 18.68,
+    "end": 19.2
+  },
+  {
+    "word": "By",
+    "start": 19.28,
+    "end": 19.36
+  },
+  {
+    "word": "sunrise,",
+    "start": 19.44,
+    "end": 20.08
+  },
+  {
+    "word": "her",
+    "start": 20.2,
+    "end": 20.32
+  },
+  {
+    "word": "orchard",
+    "start": 20.44,
     "end": 20.8
   },
   {
-    "word": "still",
-    "start": 20.88,
-    "end": 20.96
+    "word": "looked",
+    "start": 20.84,
+    "end": 21.12
   },
   {
-    "word": "shut",
-    "start": 21.12,
-    "end": 21.2
+    "word": "wrecked.",
+    "start": 21.2,
+    "end": 21.76
   },
   {
-    "word": "it",
-    "start": 21.28,
-    "end": 21.36
+    "word": "Snapped",
+    "start": 21.84,
+    "end": 22.24
   },
   {
-    "word": "off.\u201d",
-    "start": 21.44,
-    "end": 22.16
-  },
-  {
-    "word": "She",
-    "start": 22.24,
-    "end": 22.4
-  },
-  {
-    "word": "stepped",
-    "start": 22.48,
+    "word": "limbs",
+    "start": 22.32,
     "end": 22.72
   },
   {
-    "word": "over",
-    "start": 22.8,
-    "end": 22.88
+    "word": "littered",
+    "start": 22.773,
+    "end": 22.96
   },
   {
     "word": "the",
-    "start": 22.96,
-    "end": 23.04
+    "start": 23.04,
+    "end": 23.12
   },
   {
-    "word": "branch",
-    "start": 23.24,
-    "end": 23.44
+    "word": "grass,",
+    "start": 23.36,
+    "end": 23.64
   },
   {
     "word": "and",
-    "start": 23.52,
-    "end": 23.6
-  },
-  {
-    "word": "checked",
     "start": 23.68,
     "end": 23.84
   },
   {
-    "word": "the",
+    "word": "one",
     "start": 23.92,
-    "end": 24.0
+    "end": 24.08
   },
   {
-    "word": "next",
-    "start": 24.08,
-    "end": 24.16
+    "word": "heavy",
+    "start": 24.16,
+    "end": 24.4
   },
   {
-    "word": "sprinkler.",
-    "start": 24.24,
-    "end": 25.04
+    "word": "branch",
+    "start": 24.6,
+    "end": 24.8
   },
   {
-    "word": "Across",
-    "start": 25.24,
+    "word": "bent",
+    "start": 24.907,
+    "end": 25.12
+  },
+  {
+    "word": "all",
+    "start": 25.2,
+    "end": 25.36
+  },
+  {
+    "word": "the",
+    "start": 25.4,
     "end": 25.44
   },
   {
-    "word": "the",
+    "word": "way",
     "start": 25.52,
     "end": 25.6
   },
   {
-    "word": "fence,",
-    "start": 25.64,
-    "end": 26.24
+    "word": "to",
+    "start": 25.68,
+    "end": 25.76
   },
   {
-    "word": "his",
-    "start": 26.32,
-    "end": 26.4
+    "word": "the",
+    "start": 25.84,
+    "end": 25.92
   },
   {
-    "word": "trees",
-    "start": 26.48,
+    "word": "dirt.",
+    "start": 25.96,
+    "end": 26.48
+  },
+  {
+    "word": "His",
+    "start": 26.6,
     "end": 26.72
   },
   {
-    "word": "were",
+    "word": "trees",
     "start": 26.8,
-    "end": 26.88
+    "end": 27.12
   },
   {
-    "word": "dry.",
-    "start": 27.08,
-    "end": 27.68
+    "word": "stood",
+    "start": 27.28,
+    "end": 27.44
   },
   {
-    "word": "Every",
-    "start": 27.76,
-    "end": 28.0
+    "word": "dry",
+    "start": 27.64,
+    "end": 27.84
   },
   {
-    "word": "branch",
-    "start": 28.08,
-    "end": 28.4
+    "word": "and",
+    "start": 27.96,
+    "end": 28.08
   },
   {
-    "word": "was",
-    "start": 28.48,
-    "end": 28.64
+    "word": "spotless\u2014and",
+    "start": 28.24,
+    "end": 28.88
   },
   {
-    "word": "still",
-    "start": 28.72,
-    "end": 28.96
+    "word": "he",
+    "start": 28.96,
+    "end": 29.04
   },
   {
-    "word": "standing",
-    "start": 29.16,
-    "end": 29.36
+    "word": "waved",
+    "start": 29.08,
+    "end": 29.28
   },
   {
-    "word": "straight.",
-    "start": 29.44,
+    "word": "a",
+    "start": 29.36,
+    "end": 29.44
+  },
+  {
+    "word": "buyout",
+    "start": 29.56,
+    "end": 29.84
+  },
+  {
+    "word": "offer",
+    "start": 30.0,
     "end": 30.16
   },
   {
-    "word": "When",
+    "word": "over",
     "start": 30.24,
     "end": 30.32
   },
   {
     "word": "the",
     "start": 30.4,
-    "end": 30.44
+    "end": 30.48
   },
   {
-    "word": "ice",
-    "start": 30.48,
-    "end": 30.64
+    "word": "fence.",
+    "start": 30.52,
+    "end": 31.12
   },
   {
-    "word": "melted,",
-    "start": 30.72,
-    "end": 31.413
+    "word": "She",
+    "start": 31.24,
+    "end": 31.36
   },
   {
-    "word": "that",
-    "start": 31.467,
-    "end": 31.52
+    "word": "didn\u2019t",
+    "start": 31.44,
+    "end": 31.68
   },
   {
-    "word": "low",
-    "start": 31.68,
-    "end": 31.84
+    "word": "sign.",
+    "start": 31.84,
+    "end": 32.24
   },
   {
-    "word": "branch",
-    "start": 31.92,
-    "end": 32.32
+    "word": "All",
+    "start": 32.36,
+    "end": 32.48
   },
   {
-    "word": "lifted",
-    "start": 32.4,
-    "end": 32.72
+    "word": "morning,",
+    "start": 32.56,
+    "end": 33.04
   },
   {
-    "word": "off",
-    "start": 32.8,
-    "end": 32.88
+    "word": "she",
+    "start": 33.12,
+    "end": 33.2
   },
   {
-    "word": "the",
-    "start": 32.92,
-    "end": 32.96
+    "word": "calmly",
+    "start": 33.28,
+    "end": 33.68
   },
   {
-    "word": "ground.",
-    "start": 33.04,
-    "end": 33.76
-  },
-  {
-    "word": "By",
-    "start": 33.84,
-    "end": 33.92
-  },
-  {
-    "word": "July,",
-    "start": 34.0,
-    "end": 34.6
-  },
-  {
-    "word": "it",
-    "start": 34.64,
-    "end": 34.68
-  },
-  {
-    "word": "was",
-    "start": 34.72,
-    "end": 34.88
-  },
-  {
-    "word": "brushing",
-    "start": 35.0,
-    "end": 35.2
+    "word": "watched",
+    "start": 33.76,
+    "end": 34.0
   },
   {
     "word": "the",
-    "start": 35.24,
-    "end": 35.28
+    "start": 34.08,
+    "end": 34.16
   },
   {
-    "word": "grass",
-    "start": 35.36,
-    "end": 35.6
+    "word": "sun",
+    "start": 34.24,
+    "end": 34.48
   },
   {
-    "word": "again,",
-    "start": 35.76,
-    "end": 36.24
+    "word": "hit",
+    "start": 34.56,
+    "end": 34.72
   },
   {
-    "word": "this",
-    "start": 36.36,
-    "end": 36.48
+    "word": "the",
+    "start": 34.76,
+    "end": 34.8
   },
   {
-    "word": "time",
-    "start": 36.68,
-    "end": 36.88
+    "word": "ice\u2014already",
+    "start": 34.88,
+    "end": 35.76
   },
   {
-    "word": "under",
-    "start": 37.0,
+    "word": "sure",
+    "start": 35.84,
+    "end": 36.08
+  },
+  {
+    "word": "her",
+    "start": 36.2,
+    "end": 36.32
+  },
+  {
+    "word": "crop",
+    "start": 36.48,
+    "end": 36.64
+  },
+  {
+    "word": "would",
+    "start": 36.72,
+    "end": 36.8
+  },
+  {
+    "word": "be",
+    "start": 36.88,
+    "end": 36.96
+  },
+  {
+    "word": "better",
+    "start": 37.04,
     "end": 37.12
   },
   {
-    "word": "the",
-    "start": 37.16,
-    "end": 37.2
-  },
-  {
-    "word": "weight",
-    "start": 37.28,
+    "word": "than",
+    "start": 37.2,
     "end": 37.36
   },
   {
-    "word": "of",
-    "start": 37.44,
-    "end": 37.48
-  },
-  {
-    "word": "the",
+    "word": "his.",
     "start": 37.52,
-    "end": 37.6
+    "end": 37.92
   },
   {
-    "word": "peaches.",
-    "start": 37.68,
+    "word": "What",
+    "start": 37.96,
+    "end": 38.0
+  },
+  {
+    "word": "her",
+    "start": 38.08,
+    "end": 38.16
+  },
+  {
+    "word": "neighbor",
+    "start": 38.24,
     "end": 38.56
   },
   {
-    "word": "Across",
-    "start": 38.76,
-    "end": 38.96
+    "word": "didn\u2019t",
+    "start": 38.64,
+    "end": 38.88
   },
   {
-    "word": "the",
-    "start": 39.04,
-    "end": 39.12
+    "word": "know",
+    "start": 38.96,
+    "end": 39.2
   },
   {
-    "word": "fence,",
-    "start": 39.16,
-    "end": 39.733
+    "word": "is",
+    "start": 39.28,
+    "end": 39.36
   },
   {
-    "word": "her",
-    "start": 39.787,
-    "end": 39.84
+    "word": "that",
+    "start": 39.44,
+    "end": 39.52
   },
   {
-    "word": "competitor",
-    "start": 40.0,
-    "end": 40.48
-  },
-  {
-    "word": "barely",
-    "start": 40.6,
-    "end": 40.88
-  },
-  {
-    "word": "had",
-    "start": 40.92,
-    "end": 40.96
-  },
-  {
-    "word": "enough",
-    "start": 41.04,
-    "end": 41.28
-  },
-  {
-    "word": "to",
-    "start": 41.36,
-    "end": 41.44
-  },
-  {
-    "word": "fill",
-    "start": 41.52,
-    "end": 41.6
-  },
-  {
-    "word": "a",
-    "start": 41.68,
-    "end": 41.84
-  },
-  {
-    "word": "basket.",
-    "start": 42.08,
-    "end": 42.8
-  },
-  {
-    "word": "Every",
-    "start": 42.88,
-    "end": 43.12
-  },
-  {
-    "word": "time",
-    "start": 43.28,
-    "end": 43.44
-  },
-  {
-    "word": "fresh",
-    "start": 43.6,
-    "end": 43.76
+    "word": "when",
+    "start": 39.6,
+    "end": 39.68
   },
   {
     "word": "water",
-    "start": 43.96,
-    "end": 44.16
+    "start": 39.76,
+    "end": 40.08
   },
   {
-    "word": "froze",
-    "start": 44.213,
-    "end": 44.48
+    "word": "turns",
+    "start": 40.2,
+    "end": 40.36
   },
   {
-    "word": "around",
-    "start": 44.6,
-    "end": 44.72
+    "word": "to",
+    "start": 40.4,
+    "end": 40.56
   },
   {
-    "word": "her",
-    "start": 44.8,
-    "end": 44.88
-  },
-  {
-    "word": "blossoms,",
-    "start": 44.987,
-    "end": 45.6
+    "word": "ice,",
+    "start": 40.64,
+    "end": 41.04
   },
   {
     "word": "it",
-    "start": 45.68,
-    "end": 45.76
+    "start": 41.12,
+    "end": 41.2
   },
   {
-    "word": "gave",
-    "start": 45.8,
-    "end": 45.92
+    "word": "actually",
+    "start": 41.28,
+    "end": 41.68
+  },
+  {
+    "word": "gives",
+    "start": 41.76,
+    "end": 41.92
   },
   {
     "word": "off",
-    "start": 46.0,
-    "end": 46.16
-  },
-  {
-    "word": "a",
-    "start": 46.213,
-    "end": 46.267
-  },
-  {
-    "word": "little",
-    "start": 46.32,
-    "end": 46.48
+    "start": 42.0,
+    "end": 42.16
   },
   {
     "word": "heat.",
+    "start": 42.32,
+    "end": 42.72
+  },
+  {
+    "word": "So",
+    "start": 42.84,
+    "end": 42.96
+  },
+  {
+    "word": "while",
+    "start": 43.12,
+    "end": 43.28
+  },
+  {
+    "word": "the",
+    "start": 43.36,
+    "end": 43.44
+  },
+  {
+    "word": "bitter",
+    "start": 43.52,
+    "end": 43.68
+  },
+  {
+    "word": "air",
+    "start": 43.76,
+    "end": 44.0
+  },
+  {
+    "word": "quietly",
+    "start": 44.08,
+    "end": 44.64
+  },
+  {
+    "word": "killed",
+    "start": 44.72,
+    "end": 44.96
+  },
+  {
+    "word": "his",
+    "start": 45.08,
+    "end": 45.2
+  },
+  {
+    "word": "dry",
+    "start": 45.32,
+    "end": 45.44
+  },
+  {
+    "word": "blossoms,",
+    "start": 45.52,
+    "end": 46.16
+  },
+  {
+    "word": "every",
+    "start": 46.36,
+    "end": 46.56
+  },
+  {
+    "word": "fresh",
     "start": 46.64,
+    "end": 46.88
+  },
+  {
+    "word": "layer",
+    "start": 46.96,
     "end": 47.2
   },
   {
-    "word": "The",
+    "word": "of",
     "start": 47.28,
     "end": 47.36
   },
   {
-    "word": "air",
-    "start": 47.44,
+    "word": "freezing",
+    "start": 47.48,
     "end": 47.76
   },
   {
+    "word": "water",
+    "start": 47.84,
+    "end": 48.16
+  },
+  {
     "word": "kept",
-    "start": 47.88,
-    "end": 48.0
+    "start": 48.24,
+    "end": 48.48
   },
   {
-    "word": "getting",
-    "start": 48.08,
-    "end": 48.32
-  },
-  {
-    "word": "colder.",
-    "start": 48.36,
-    "end": 49.2
-  },
-  {
-    "word": "The",
-    "start": 49.28,
-    "end": 49.36
-  },
-  {
-    "word": "blossoms",
-    "start": 49.44,
-    "end": 49.84
-  },
-  {
-    "word": "under",
-    "start": 49.92,
-    "end": 50.0
-  },
-  {
-    "word": "the",
-    "start": 50.08,
-    "end": 50.16
-  },
-  {
-    "word": "ice",
-    "start": 50.24,
-    "end": 50.48
-  },
-  {
-    "word": "stayed",
-    "start": 50.56,
-    "end": 50.88
+    "word": "hers",
+    "start": 48.52,
+    "end": 48.88
   },
   {
     "word": "just",
-    "start": 50.96,
-    "end": 51.2
+    "start": 48.96,
+    "end": 49.2
   },
   {
     "word": "warm",
+    "start": 49.28,
+    "end": 49.44
+  },
+  {
+    "word": "enough",
+    "start": 49.52,
+    "end": 49.76
+  },
+  {
+    "word": "to",
+    "start": 49.84,
+    "end": 49.92
+  },
+  {
+    "word": "live.",
+    "start": 50.08,
+    "end": 50.4
+  },
+  {
+    "word": "By",
+    "start": 50.48,
+    "end": 50.56
+  },
+  {
+    "word": "July,",
+    "start": 50.64,
+    "end": 51.2
+  },
+  {
+    "word": "that",
     "start": 51.28,
     "end": 51.44
   },
   {
-    "word": "enough",
+    "word": "low",
     "start": 51.52,
-    "end": 51.76
+    "end": 51.68
   },
   {
-    "word": "to",
-    "start": 51.84,
-    "end": 51.92
+    "word": "branch",
+    "start": 51.76,
+    "end": 52.08
   },
   {
-    "word": "live.",
-    "start": 52.08,
-    "end": 52.64
+    "word": "was",
+    "start": 52.2,
+    "end": 52.32
   },
   {
-    "word": "The",
-    "start": 52.72,
+    "word": "brushing",
+    "start": 52.44,
+    "end": 52.72
+  },
+  {
+    "word": "the",
+    "start": 52.76,
     "end": 52.8
   },
   {
-    "word": "next",
-    "start": 52.92,
-    "end": 53.04
+    "word": "grass",
+    "start": 52.96,
+    "end": 53.12
   },
   {
-    "word": "time",
-    "start": 53.12,
-    "end": 53.2
-  },
-  {
-    "word": "a",
-    "start": 53.24,
-    "end": 53.28
-  },
-  {
-    "word": "freeze",
-    "start": 53.36,
-    "end": 53.6
-  },
-  {
-    "word": "came",
-    "start": 53.72,
+    "word": "again\u2014under",
+    "start": 53.28,
     "end": 53.84
   },
   {
-    "word": "through,",
-    "start": 53.96,
+    "word": "the",
+    "start": 53.92,
+    "end": 54.0
+  },
+  {
+    "word": "weight",
+    "start": 54.08,
     "end": 54.32
   },
   {
-    "word": "she",
+    "word": "of",
     "start": 54.4,
     "end": 54.48
   },
   {
-    "word": "heard",
-    "start": 54.6,
-    "end": 54.72
+    "word": "the",
+    "start": 54.56,
+    "end": 54.6
   },
   {
-    "word": "sprinklers",
-    "start": 54.8,
+    "word": "peaches.",
+    "start": 54.64,
     "end": 55.28
   },
   {
-    "word": "before",
+    "word": "And",
+    "start": 55.32,
+    "end": 55.36
+  },
+  {
+    "word": "her",
     "start": 55.44,
-    "end": 55.6
+    "end": 55.52
   },
   {
-    "word": "she",
-    "start": 55.68,
-    "end": 55.84
+    "word": "neighbour\u2019s",
+    "start": 55.6,
+    "end": 55.92
   },
   {
-    "word": "even",
-    "start": 55.96,
-    "end": 56.08
-  },
-  {
-    "word": "got",
-    "start": 56.16,
-    "end": 56.24
-  },
-  {
-    "word": "out",
-    "start": 56.32,
-    "end": 56.4
-  },
-  {
-    "word": "of",
-    "start": 56.48,
+    "word": "trees,",
+    "start": 56.12,
     "end": 56.56
   },
   {
-    "word": "bed.",
-    "start": 56.72,
-    "end": 57.28
+    "word": "basically",
+    "start": 57.43,
+    "end": 57.79
   },
   {
-    "word": "They",
-    "start": 57.32,
-    "end": 57.36
-  },
-  {
-    "word": "were",
-    "start": 57.44,
-    "end": 57.52
-  },
-  {
-    "word": "on",
-    "start": 57.6,
-    "end": 57.68
-  },
-  {
-    "word": "his",
-    "start": 57.76,
-    "end": 57.92
-  },
-  {
-    "word": "side",
-    "start": 58.0,
-    "end": 58.16
-  },
-  {
-    "word": "of",
-    "start": 58.2,
-    "end": 58.24
-  },
-  {
-    "word": "the",
-    "start": 58.28,
-    "end": 58.32
-  },
-  {
-    "word": "fence.",
-    "start": 58.4,
-    "end": 59.04
+    "word": "bare.",
+    "start": 57.87,
+    "end": 58.59
   }
 ]

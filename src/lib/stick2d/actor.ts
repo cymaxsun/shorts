@@ -33,13 +33,20 @@ function getContactBlobTex() {
   return SHARED_BLOB_TEX;
 }
 
+type WorldReach = {side: -1 | 1; target: [number, number, number]; amount?: number; lockTip?: boolean};
+
 export type StickActorPose = StickPoseOpts & {
   at?: [number, number, number];
   /** Optional 3D world point [x, y, z] for a hand to reach toward (projects smoothly onto the 2D card!). */
-  reachWorld?: { side: -1 | 1; target: [number, number, number]; amount?: number; lockTip?: boolean };
+  reachWorld?: WorldReach;
+  offHandWorld?: WorldReach;
   feetWorld?: readonly {ankle: [number, number, number]; toe: [number, number, number]}[];
   /** Override billboard yaw (rad); omit to face camera smoothly. */
   yaw?: number;
+  /** World direction the character faces, as a yaw in radians (Math.atan2(dx, dz), the same convention as `yaw`).
+   *  Converted to the 2D `turn` angle from the real camera every frame, so the drawing swaps between front,
+   *  3/4, profile and back views while the card keeps facing the lens. Overrides `turn`. */
+  heading?: number;
   /** Keep contact blob visible (false when seated in a chair or perched above floor). */
   showContact?: boolean;
 };
@@ -142,34 +149,44 @@ export class StickActor {
     };
 
     // Project optional 3D world point onto the 2D card's 600x1000 design space!
-    let reach = opts.reach;
-    if (opts.reachWorld) {
-      const [tx, ty, tz] = opts.reachWorld.target;
+    const projectReach = (contact: WorldReach): NonNullable<StickPoseOpts["reach"]> => {
+      const [tx, ty, tz] = contact.target;
       const dx = tx - p.x;
       const dy = ty - p.y;
       const dz = tz - p.z;
-      const w = CARD_W * this.cardScale;
-      const h = CARD_H * this.cardScale;
       // Local X on rotated billboard plane: right vector = [cos(yaw), 0, -sin(yaw)]
       const localX = dx * cos - dz * sin;
-      const tipX = 300 + (localX / w) * 600;
-      const tipY = 975 - (dy / h) * 1000;
-      reach = {side: opts.reachWorld.side, amount: opts.reachWorld.amount ?? 1,
-        tip: opts.reachWorld.lockTip ? projectContact(opts.reachWorld.target) : [tipX, tipY],
-        lockTip: opts.reachWorld.lockTip};
-    }
+      return {side: contact.side, amount: contact.amount ?? 1,
+        tip: contact.lockTip ? projectContact(contact.target) : [300 + localX * 600 / width, 975 - dy * 1000 / height],
+        lockTip: contact.lockTip};
+    };
+    const reach = opts.reachWorld ? projectReach(opts.reachWorld) : opts.reach;
+    const offHand = opts.offHandWorld ? projectReach(opts.offHandWorld) : opts.offHand;
 
-    const feet = opts.feetWorld?.map(({ankle, toe}) => ({ankle: projectContact(ankle), toe: projectContact(toe)})) ?? opts.feet;
-    const drawOpts: StickPoseOpts = { ...opts, reach, feet };
+    // The billboard's hips are screen-left and screen-right. As the camera
+    // orbits, world-space contacts can project in the opposite order.
+    const feet = opts.feetWorld?.map(({ankle, toe}) => ({ankle: projectContact(ankle), toe: projectContact(toe)}))
+      .sort((a, b) => a.ankle[0] - b.ankle[0]) ?? opts.feet;
+    let turn = opts.turn;
+    if (opts.heading !== undefined) {
+      // turn = heading relative to the direction from the character to the camera, wrapped to [-180, 180].
+      const toCamera = Math.atan2(cam.position.x - p.x, cam.position.z - p.z);
+      turn = THREE.MathUtils.radToDeg(Math.atan2(Math.sin(opts.heading - toCamera), Math.cos(opts.heading - toCamera)));
+    }
+    const drawOpts: StickPoseOpts = { ...opts, reach, offHand, feet, turn };
     // Redraw cleanly at Retina 750x1250
     const key = JSON.stringify({
       m: drawOpts.mode, ph: Math.round((drawOpts.phase ?? 0) * 60),
       t: Math.round((drawOpts.t ?? 0) * 30), f: drawOpts.facing, lk: Math.round((drawOpts.look ?? 0) * 20),
-      e: drawOpts.expr, tk: drawOpts.talk, bl: drawOpts.blink, sw: drawOpts.sweat,
+      e: drawOpts.expr, fl: drawOpts.faceFlush, tk: drawOpts.talk, bl: drawOpts.blink, sw: drawOpts.sweat,
       tl: drawOpts.tilt, ht: drawOpts.headTilt, gd: drawOpts.lookDown, la: drawOpts.leftArm, ra: drawOpts.rightArm,
       lp: drawOpts.leftProp, rp: drawOpts.rightProp, lt: Math.round((drawOpts.light ?? -2.35) * 10),
-      ec: drawOpts.coverEars,
-      rc: reach ? [reach.side, Math.round(reach.tip[0]), Math.round(reach.tip[1]), Math.round((reach.amount ?? 1) * 20), reach.lockTip] : null,
+      ec: drawOpts.coverEars, rear: drawOpts.rearView, flip: drawOpts.flipX,
+      tn: drawOpts.turn === undefined ? undefined : Math.round(drawOpts.turn * 2) / 2,
+      rc: [reach, offHand].map(contact => contact && [
+        contact.side, Math.round(contact.tip[0]), Math.round(contact.tip[1]),
+        Math.round((contact.amount ?? 1) * 20), contact.lockTip,
+      ]),
       ft: feet?.flatMap(({ankle, toe}) => [...ankle, ...toe].map(Math.round)), hl: drawOpts.hideLegs,
     });
     if (key === this.lastKey) return;

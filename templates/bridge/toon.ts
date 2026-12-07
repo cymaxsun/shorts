@@ -74,8 +74,28 @@ export class Pen {
   ol = 12;
   /** [angle, cx, cy] rotation about (cx, cy), optional post-translation [.., dx, dy] */
   rot: number[] | null = null;
+  /** Optional turn wrap (applied before `rot`): points drawn in front view are treated as lying on an ellipsoid
+   *  (rx, ry around cx, cy; ry = Infinity for a vertical cylinder) and re-projected after turning it by `th`
+   *  radians (+ = toward screen right). Points that would wrap past the silhouette are pinned to it. */
+  wrap: { cx: number; cy: number; rx: number; ry: number; th: number } | null = null;
   constructor(g: CanvasRenderingContext2D) { this.g = g; }
+  /** Cosine of the turned longitude of a front-view point under `wrap` (<= 0 means it faces away). */
+  facingCos(x: number, y: number): number {
+    const w = this.wrap;
+    if (!w) return 1;
+    const sy = Number.isFinite(w.ry) ? Math.max(-0.999, Math.min(0.999, (w.cy - y) / w.ry)) : 0;
+    const rr = Math.max(1e-3, w.rx * Math.sqrt(1 - sy * sy));
+    return Math.cos(Math.asin(Math.max(-1, Math.min(1, (x - w.cx) / rr))) + w.th);
+  }
   P(x: number, y: number): P2 {
+    if (this.wrap) {
+      const w = this.wrap;
+      const sy = Number.isFinite(w.ry) ? Math.max(-0.999, Math.min(0.999, (w.cy - y) / w.ry)) : 0;
+      const rr = Math.max(1e-3, w.rx * Math.sqrt(1 - sy * sy));
+      const lam = Math.asin(Math.max(-1, Math.min(1, (x - w.cx) / rr))) + w.th;
+      const over = Math.abs(x - w.cx) - rr; // keep anything drawn outside the contour (lens rims) outside it
+      x = w.cx + rr * Math.sin(Math.max(-Math.PI / 2, Math.min(Math.PI / 2, lam))) + (over > 0 ? Math.sign(x - w.cx) * over * Math.max(0, Math.cos(lam)) : 0);
+    }
     if (!this.rot) return [x, y];
     const r = this.rot, a = r[0], cx = r[1], cy = r[2], dx = r.length > 3 ? r[3] : 0, dy = r.length > 4 ? r[4] : 0, c = Math.cos(a), s = Math.sin(a);
     return [cx + (x - cx) * c - (y - cy) * s + dx, cy + (x - cx) * s + (y - cy) * c + dy];

@@ -2,9 +2,9 @@
   "sheet_grid": "10x6",
   "sheet_tile_px": "270x480",
   "frame_px": "540x960",
-  "total_videos": 19,
-  "total_sheet_frames": 1140,
-  "total_hires_frames": 152,
+  "total_videos": 21,
+  "total_sheet_frames": 1260,
+  "total_hires_frames": 168,
   "videos": [
     {
       "id": "15_t3OXkhlI6NQ",
@@ -782,6 +782,88 @@
         {
           "file": "frames/33_WbRdDyaPuAU_t49s.jpg",
           "time_s": 48.73
+        }
+      ]
+    },
+    {
+      "id": "34_uvpU0esVoKc",
+      "duration_s": 66.73,
+      "source_resolution": "1080x1920",
+      "sheet": "sheets/34_uvpU0esVoKc_sheet.jpg",
+      "sheet_frames": 60,
+      "frames": [
+        {
+          "file": "frames/34_uvpU0esVoKc_t03s.jpg",
+          "time_s": 2.67
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t11s.jpg",
+          "time_s": 10.68
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t19s.jpg",
+          "time_s": 18.69
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t27s.jpg",
+          "time_s": 26.69
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t35s.jpg",
+          "time_s": 34.7
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t43s.jpg",
+          "time_s": 42.71
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t51s.jpg",
+          "time_s": 50.72
+        },
+        {
+          "file": "frames/34_uvpU0esVoKc_t60s.jpg",
+          "time_s": 60.06
+        }
+      ]
+    },
+    {
+      "id": "35_fRiuArwaa5E",
+      "duration_s": 60.23,
+      "source_resolution": "1080x1920",
+      "sheet": "sheets/35_fRiuArwaa5E_sheet.jpg",
+      "sheet_frames": 60,
+      "frames": [
+        {
+          "file": "frames/35_fRiuArwaa5E_t02s.jpg",
+          "time_s": 2.41
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t10s.jpg",
+          "time_s": 9.64
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t17s.jpg",
+          "time_s": 16.87
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t24s.jpg",
+          "time_s": 24.09
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t31s.jpg",
+          "time_s": 31.32
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t39s.jpg",
+          "time_s": 38.55
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t46s.jpg",
+          "time_s": 45.78
+        },
+        {
+          "file": "frames/35_fRiuArwaa5E_t54s.jpg",
+          "time_s": 54.21
         }
       ]
     }

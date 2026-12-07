@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Generate camera-glide whoosh cues for Frozen Orchard and write them into mix_spec.json.
-
-Each eased glide in direction.ts gets a warm whoosh whose loudest moment lands at mid-glide, scaled by how far
-the camera travels. The window flight gets the long cinematic whoosh. Times are mapped from the authored
-timeline to the recording timeline through VOICE_CUES.
-"""
+"""Place warm whoosh peaks at the center of the major camera glides."""
 import json
 import math
 import re
@@ -12,58 +7,40 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 src = (ROOT / "direction.ts").read_text()
-FPS = 30
-
-cues = [tuple(map(float, m)) for m in re.findall(r"\[(\d+\.\d+), (\d+\.\d+)\]", src.split("VOICE_CUES")[1])]
-
-
-def to_recording(authored: float) -> float:
-    for (a0, r0), (a1, r1) in zip(cues, cues[1:]):
-        if authored <= a1:
-            return r0 + (r1 - r0) * (authored - a0) / (a1 - a0)
-    return cues[-1][1]
-
-
-num = r"(-?\d*\.?\d+)"
-v3 = rf"\[{num}, {num}, {num}\]"
+constants = {name: float(value) for name, value in re.findall(
+    r"export const (\w+) = ([\d.]+);", src
+)}
+num = r"-?\d*\.?\d+"
+xyz = rf"\[{num}, {num}, {num}\]"
+pattern = rf"shot\((\w+|{num}), ({xyz}), ({xyz}), {num}, \{{([^}}]*)\}}\)"
 shots = []
-for m in re.finditer(rf"shot\({num}, {v3}, {v3}, {num}(?:, \{{([^}}]*)\}})?\)", src):
-    at = float(m.group(1))
-    pos = tuple(float(m.group(i)) for i in (2, 3, 4))
-    look = tuple(float(m.group(i)) for i in (5, 6, 7))
-    opts = m.group(9) or ""
-    dur = re.search(r"dur: (\d+)", opts)
-    shots.append({"at": at, "pos": pos, "look": look, "cut": "cut: true" in opts, "dur": int(dur.group(1)) if dur else 33})
+for raw_at, raw_position, raw_look, options in re.findall(pattern, src):
+    at = constants[raw_at] if raw_at in constants else float(raw_at)
+    position = tuple(map(float, re.findall(num, raw_position)))
+    look = tuple(map(float, re.findall(num, raw_look)))
+    duration = re.search(r"dur: (\d+)", options)
+    shots.append((at, position, look, "cut: true" in options, int(duration[1]) if duration else 33))
 
-flight = (float(re.search(r"FLIGHT_START = ([\d.]+)", src).group(1)), float(re.search(r"FLIGHT_END = ([\d.]+)", src).group(1)))
-
-PEAK = {"whoosh_air": 0.28, "whoosh_fast": 0.43, "whoosh_cinematic": 0.61}
+major = {2.41, 4.88, 10.83, 14.64, 16.17, 20.80, 25.89, 39.36, 47.11, 54.29}
 sfx = []
 for prev, cur in zip(shots, shots[1:]):
-    if cur["cut"]:
+    at, pos, look, cut, duration = cur
+    if cut or at not in major:
         continue
-    travel = math.dist(prev["pos"], cur["pos"]) + 0.6 * math.dist(prev["look"], cur["look"])
-    if travel < 0.45:
-        continue
-    mid = to_recording(cur["at"] + cur["dur"] / FPS / 2)
-    big = travel > 2.2
-    sound = "whoosh_fast" if big else "whoosh_air"
-    gain = -24.5 + min(6.0, (travel - 0.45) * 2.2)
-    pan = max(-0.45, min(0.45, (cur["look"][0] - prev["look"][0]) * 0.18))
-    sfx.append({"sound": f"sfx:{sound}", "at_s": round(mid - PEAK[sound], 3), "gain_db": round(gain, 1),
-                "pan": round(pan, 2), "fade_in": 0.05, "fade_out": 0.2, "af": "lowpass=f=3400", "tag": "camera_whoosh"})
-
-start, end = map(to_recording, flight)
-# The window pass is the fastest moment of the flight, a little past its middle.
-sfx.append({"sound": "sfx:whoosh_cinematic", "at_s": round(start + (end - start) * 0.55 - PEAK["whoosh_cinematic"], 3),
-            "trim_s": 2.2, "gain_db": -15.5, "pan": 0.12, "fade_in": 0.05, "fade_out": 0.6, "af": "lowpass=f=4200",
-            "tag": "camera_whoosh"})
+    travel = math.dist(prev[1], pos) + .60 * math.dist(prev[2], look)
+    fast = travel > 2.8
+    sound, peak = ("whoosh_fast", .43) if fast else ("whoosh_air", .28)
+    gain = -23 + min(7, travel * 1.35)
+    pan = max(-.45, min(.45, (look[0] - prev[2][0]) * .18))
+    sfx.append({
+        "sound": f"sfx:{sound}", "at_s": round(at + duration / constants["FPS"] / 2 - peak, 3),
+        "gain_db": round(gain, 1), "pan": round(pan, 2), "fade_in": .05,
+        "fade_out": .20, "af": "lowpass=f=3400", "tag": "camera_whoosh",
+    })
 
 spec_path = ROOT / "mix_spec.json"
 spec = json.loads(spec_path.read_text())
-kept = [c for c in spec["sfx"] if c.get("tag") != "camera_whoosh" and c["sound"] != "sfx:whoosh_air"]
-spec["sfx"] = sorted(kept + sfx, key=lambda c: c["at_s"])
+kept = [cue for cue in spec["sfx"] if cue.get("tag") != "camera_whoosh"]
+spec["sfx"] = sorted(kept + sfx, key=lambda cue: cue["at_s"])
 spec_path.write_text(json.dumps(spec, indent=2) + "\n")
-for c in sfx:
-    print(f'{c["at_s"]:7.3f}  {c["sound"]:22s} {c["gain_db"]:6.1f} dB  pan {c["pan"]:+.2f}')
-print(len(sfx), "camera whooshes")
+print(f"{len(sfx)} camera whooshes")

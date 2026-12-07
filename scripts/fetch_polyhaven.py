@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fetch CC0 Poly Haven HDRIs, PBR texture sets, and 3D glTF models into public/assets/pbr/."""
+import argparse
 import concurrent.futures
 import json
 import os
@@ -11,6 +12,7 @@ UA = {"User-Agent": "shorts-pbr-fetcher/1.0"}
 
 HDRIS = ["citrus_orchard_puresky"]
 TEXTURES = [
+    "asphalt_04",
     "oak_wood_planks",
     "brushed_concrete",
     "bicolour_gravel",
@@ -18,6 +20,10 @@ TEXTURES = [
     "clay_roof_tiles_02",
     "clay_plaster",
     "grass_ground",
+    "rock_boulder_cracked",
+    "snow_field_aerial",
+    "cobblestone_floor_03",
+    "metal_plate",
 ]
 MODELS = [
     "tree_small_02",
@@ -94,14 +100,46 @@ def fetch_model(asset_id: str):
     return f"model/{asset_id}: OK ({1 + len(inc)} files)"
 
 
+def search_assets(asset_type: str, query: str, limit: int = 20):
+    data = fetch_json(f"https://api.polyhaven.com/assets?t={asset_type}")
+    terms = [t.lower() for t in query.split() if t.strip()]
+    hits = []
+    for asset_id, meta in data.items():
+        hay = " ".join(
+            [asset_id, meta.get("name", ""), *meta.get("categories", []), *meta.get("tags", [])]
+        ).lower()
+        if all(term in hay for term in terms):
+            hits.append((asset_id, meta.get("name", ""), meta.get("categories", [])))
+    hits.sort(key=lambda x: x[0])
+    for asset_id, name, cats in hits[:limit]:
+        print(f"  {asset_id:32s}  {name}  [{', '.join(cats)}]")
+    print(f"({min(len(hits), limit)} of {len(hits)} matches)")
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Fetch CC0 Poly Haven HDRIs, PBR textures, and 3D glTF models.")
+    parser.add_argument("--hdri", action="append", default=[], help="Poly Haven HDRI asset ID to fetch (repeatable)")
+    parser.add_argument("--texture", action="append", default=[], help="Poly Haven texture asset ID to fetch (repeatable)")
+    parser.add_argument("--model", action="append", default=[], help="Poly Haven model asset ID to fetch (repeatable)")
+    parser.add_argument("--search", nargs=2, metavar=("TYPE", "QUERY"), help="Search catalog: TYPE in {hdris,textures,models}")
+    args = parser.parse_args()
+
+    if args.search:
+        search_assets(args.search[0], args.search[1])
+        return
+
+    explicit = bool(args.hdri or args.texture or args.model)
+    hdris = args.hdri if explicit else HDRIS
+    textures = args.texture if explicit else TEXTURES
+    models = args.model if explicit else MODELS
+
     tasks = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        for h in HDRIS:
+        for h in hdris:
             tasks.append(ex.submit(fetch_hdri, h))
-        for t in TEXTURES:
+        for t in textures:
             tasks.append(ex.submit(fetch_texture, t))
-        for m in MODELS:
+        for m in models:
             tasks.append(ex.submit(fetch_model, m))
         for fut in concurrent.futures.as_completed(tasks):
             print(fut.result(), flush=True)

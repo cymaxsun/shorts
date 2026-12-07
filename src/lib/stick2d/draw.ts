@@ -97,10 +97,19 @@ function drawHairGloss(p: Pen, cx: number, cy: number, rx: number, ry: number, l
  * Pure crisp white (#fdfbfc) across the main face (zero grayness!), paired with a
  * butter-smooth Gaussian-feathered shadow crescent hugging the far cheek contour — zero hard steps!
  */
-function drawGlossyHeadFill(p: Pen, hp: P2[], _cx: number, _hc: number, H: Blob, baseColor: string, isWhiteHead: boolean, light: number) {
+function drawGlossyHeadFill(p: Pen, hp: P2[], cx: number, hc: number, H: Blob, baseColor: string, isWhiteHead: boolean, light: number, flush: number) {
   const g = p.g;
   p.poly(hp, baseColor, 0);
   p.clip(hp, () => {
+    if (flush > 0) {
+      const edge = hc + H.b * (1.25 - 2.55 * Math.min(flush, 1));
+      const ramp = g.createLinearGradient(...p.P(cx, edge - H.b * 0.14), ...p.P(cx, edge + H.b * 0.20));
+      ramp.addColorStop(0, "rgba(238,73,64,0)");
+      ramp.addColorStop(0.55, "#f17b64");
+      ramp.addColorStop(1, "#df4a40");
+      g.fillStyle = ramp;
+      g.fillRect(cx - H.a * 1.6, hc - H.b * 1.6, 3.2 * H.a, 3.2 * H.b);
+    }
     const c = Math.cos(light), s = Math.sin(light);
     const w = H.a * 0.30;
     const dx = c * w, dy = s * w;
@@ -535,6 +544,7 @@ function drawFace2D(
 
   for (const side of [-1, 1] as const) {
     const x = fx + side * ex;
+    if (p.facingCos(x, ey) < 0.17) continue; // turned past the silhouette
     const lx = x + look * 3.8 * u;
     const kind: EyeKind = blink >= 0.9 ? "dash" : F.eyes[side < 0 ? 0 : 1];
 
@@ -634,7 +644,8 @@ function drawFace2D(
 
   // Mouth (lip-sync viseme override when speaking!)
   const talk = opts.talk && opts.talk !== "none" ? opts.talk : null;
-  const mKey = talk ? ({ closed: "dash", mid: "talkMid", wide: "laugh", o: "o", teeth: "teethGrin" }[talk]) : F.mouth;
+  const mouthHidden = p.facingCos(mx, my) < 0.17;
+  const mKey = mouthHidden ? "none" : talk ? ({ closed: "dash", mid: "talkMid", wide: "laugh", o: "o", teeth: "teethGrin" }[talk]) : F.mouth;
 
   const dmouth = (rx: number, ry: number, y: number, tongue = false) => {
     p.ell(mx, y, rx, ry, MOUTH_DARK, 0, 0, 180);
@@ -750,7 +761,7 @@ function drawFace2D(
       break;
   }
 
-  if (opts.sweat || F.sweat) {
+  if ((opts.sweat || F.sweat) && !p.wrap) {
     const sx = cx + 36 * u * (facing || 1), sy = cy - 19 * u;
     p.poly([
       [sx, sy - 9 * u],
@@ -1042,8 +1053,20 @@ function drawAccessories2D(
         p.stroke([[lx - 5 * u, ey - 3 * u], [lx + 2 * u, ey + 5 * u]], 2.4 * u, "rgba(255,255,255,0.65)");
       }
     } else if (kind === "round_glasses") {
-      p.stroke([[fx - 4 * u, ey], [fx + 4 * u, ey]], 2.6 * u, INK);
-      for (const s of [-1, 1]) {
+      const shown = [-1, 1].filter((s) => p.facingCos(fx + s * 14 * u, ey) > 0.1);
+      if (shown.length === 2) p.stroke([[fx - 4 * u, ey], [fx + 4 * u, ey]], 2.6 * u, INK);
+      const w = p.wrap;
+      if (w && Math.abs(w.th) > 0.5) {
+        // Turned: the near temple arm runs back from the outer rim of the near lens to the ear.
+        const near = w.th > 0 ? -1 : 1;
+        const rr = w.rx * Math.sqrt(Math.max(0, 1 - ((w.cy - ey) / w.ry) ** 2));
+        const g = p.g;
+        g.save();
+        g.globalAlpha *= Math.min(1, (Math.abs(w.th) - 0.5) / 0.2);
+        p.stroke([[fx + near * 25 * u, ey - 1 * u], [w.cx + near * rr * 0.97, ey - 3 * u]], 2.6 * u, INK);
+        g.restore();
+      }
+      for (const s of shown) {
         p.ell(fx + s * 14 * u, ey, 11.5 * u, 11.5 * u, "rgba(220,240,255,0.22)", 2.8 * u);
       }
     } else if (kind === "bowtie" || kind === "bowtie_dots") {
@@ -1210,7 +1233,83 @@ function computeArm(
   };
 }
 
+/** Angles for the continuous 2D turnaround (`turn`, degrees). */
+export type TurnView = {
+  th: number;      // true turn (rad, -PI..PI), + = facing screen right
+  s: number; c: number;
+  back: boolean;   // more than 90 deg away from camera
+  rear: boolean;   // face fully gone: draw the back of the body
+  feat: number;    // face-decal wrap angle (rad): eases out so features stay readable like a 3/4, then slides off
+  body: number;    // torso/arm turn mirrored into -PI/2..PI/2 (back half is drawn as a mirrored front)
+};
+
+export function turnView(turnDeg: number): TurnView {
+  let d = ((turnDeg + 180) % 360 + 360) % 360 - 180;
+  if (d === -180) d = 180;
+  const a = Math.abs(d), sg = Math.sign(d) || 1;
+  const featDeg = a <= 90 ? a * 0.62 : 55.8 + (a - 90) * 1.6;
+  const bodyDeg = a <= 90 ? a : 180 - a;
+  return {
+    th: rad(d), s: Math.sin(rad(d)), c: Math.cos(rad(d)),
+    back: a > 90, rear: a > 112,
+    feat: sg * rad(featDeg), body: sg * rad(bodyDeg) * (a > 90 ? -1 : 1),
+  };
+}
+
+const smooth01 = (e0: number, e1: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Hair as a cap on the head ellipsoid: forehead hairline in front, nape at the back, so it slides round with `turn`. */
+function drawHairTurn(p: Pen, color: string, hp: P2[], hc: number, H: Blob, th: number, light: number, ow: number) {
+  const R = H.a, Ry = H.b;
+  const phiF = Math.asin(0.40), phiN = rad(-58);
+  // Hair falls straight to the nape behind the ear. While the face is toward camera the drop is pushed just
+  // past the visible limb, so the back hair never peeks round the edge as a sideburn.
+  const front = smooth01(0.2, 0.65, Math.cos(th));
+  const dropAt = 1.75 + front * Math.max(0, Math.PI / 2 + Math.abs(th) + 0.08 - 1.75);
+  const phiAt = (lam: number) => {
+    const l = Math.abs(Math.atan2(Math.sin(lam), Math.cos(lam)));
+    return phiF + (phiN - phiF) * smooth01(dropAt, dropAt + 0.3, l);
+  };
+  const n = 96;
+  const pts: P2[] = [];
+  const line: P2[][] = [[]];
+  for (let i = 0; i <= n; i++) {
+    const lv = -Math.PI + (2 * Math.PI * i) / n; // screen longitude
+    const phi = phiAt(lv - th);
+    const vis = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, lv));
+    // Hidden (far-side) parts run well outside the drawn head so the clip removes them; pinning them to the
+    // ellipse limb put them inside the wider-bottomed head blob and cut a diagonal "sideburn" across the cheek.
+    const hidden = Math.abs(lv) > Math.PI / 2;
+    const pt: P2 = [hidden ? 300 + Math.sign(vis) * 1.6 * R : 300 + R * Math.cos(phi) * Math.sin(vis), hc - Ry * Math.sin(phi)];
+    pts.push(pt);
+    if (Math.abs(lv) < Math.PI / 2 - 0.02) line[line.length - 1].push(pt);
+  }
+  pts.push([300 + R * 1.6, hc - Ry * 2.2], [300 - R * 1.6, hc - Ry * 2.2]);
+  p.clip(hp, () => {
+    p.shadedFill(pts, color, mul(color, SH_CLOTH), light, R * 1.1);
+    for (const seg of line) if (seg.length > 1) p.stroke(seg, ow * 0.7, INK);
+  });
+  // soft crown gloss on the hair side
+  const gl = -Math.sin(th) * 0.45 * R;
+  p.clip(hp, () => drawHairGloss(p, 300 + gl, hc - 0.62 * Ry, 0.34 * R, 0.16 * Ry, light, R / 50));
+}
+
 export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: StickPoseOpts = {}) {
+  const TV = opts.turn !== undefined ? turnView(opts.turn) : null;
+  if (TV) {
+    // Back half: mirror the arm assignment so the character's own right arm stays its right arm.
+    const flipSide = (c: StickPoseOpts["reach"]) => (c ? {...c, side: (-c.side) as -1 | 1} : c);
+    opts = {
+      ...opts, facing: 0, rearView: TV.rear, sideView: false,
+      ...(TV.back ? {
+        leftArm: opts.rightArm, rightArm: opts.leftArm, leftProp: opts.rightProp, rightProp: opts.leftProp,
+        reach: flipSide(opts.reach), offHand: flipSide(opts.offHand),
+      } : {}),
+    };
+  }
   const seed = spec.seed ?? 17;
   const B = BUILDS[spec.build ?? "adult"];
   const mode = opts.mode ?? "stand";
@@ -1249,13 +1348,19 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
 
   const blink = opts.blink !== undefined ? opts.blink : stickBlinkAt(t, seed);
 
+  // Turned: hips close up toward profile and both feet point the way the body faces.
+  const hipSpread = TV ? Math.max(0.3, Math.abs(TV.c)) : 1;
+  const toeDir = (side: -1 | 1) => (TV
+    ? side * Math.abs(TV.c) * (TV.back ? 0.6 : 1) + Math.sign(TV.s) * Math.abs(TV.s)
+    : side);
+
   // 1. SLENDER STICK LEGS & THIN BENT-STROKE TICK FEET
   const legW = 5.6 * u;
   const footW = 6.8 * u;
   if (opts.feet && !opts.hideLegs) {
     opts.feet.forEach(({ankle, toe}, i) => {
       const side = i === 0 ? -1 : 1;
-      const hip: P2 = [300 + side * 14 * u, torsoBot - .12 * HH];
+      const hip: P2 = [300 + side * 14 * u * hipSpread, torsoBot - .12 * HH];
       const knee: P2 = [(hip[0] + ankle[0]) * .5 + (toe[0] - ankle[0]) * .26, (hip[1] + ankle[1]) * .50];
       p.stroke(throughCurve(hip, knee, ankle), legW, INK);
       p.stroke([ankle, toe], footW, INK);
@@ -1277,13 +1382,13 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
     const spread = isRage ? 28 : 22;
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const up = isWalk ? Math.max(0, Math.sin(two * (phase + ph))) * lift : isShock ? 14 : 0;
-      const hx = 300 + side * 14 * u;
+      const hx = 300 + side * 14 * u * hipSpread;
       const hy = torsoBot - 0.12 * HH;
-      const fx = 300 + side * spread * u;
+      const fx = 300 + side * spread * u * hipSpread;
       const fy = sole - 4 * u - up;
-      const mid: P2 = [(hx + fx) * 0.5 + side * 2.5 * u, (hy + fy) * 0.5];
+      const mid: P2 = [(hx + fx) * 0.5 + side * 2.5 * u * hipSpread, (hy + fy) * 0.5];
       p.stroke(throughCurve([hx, hy], mid, [fx, fy]), legW, INK);
-      p.stroke([[fx, fy], [fx + side * 15 * u, fy + 0.6 * u]], footW, INK);
+      p.stroke([[fx, fy], [fx + toeDir(side) * 15 * u, fy + 0.6 * u]], footW, INK);
     }
   }
 
@@ -1298,7 +1403,7 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
 
   // Slim vertical bean/pill torso geometry
   const T: Blob = {
-    a: (B.tw * 0.5) * W / 1.04,
+    a: (B.tw * 0.5) * W / 1.04 * (TV ? 1 - 0.2 * Math.abs(TV.s) : 1),
     b: 0.5 * (torsoBot - (chinY - 0.22 * HH)),
     nTop: 2.2,
     nBot: 2.5,
@@ -1317,7 +1422,31 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   const rightPose: ArmPose = opts.rightArm ?? (isRage ? "raise" : isShock ? "shrug" : isSit ? "table" : "rest");
   const earCover = Math.min(1, Math.max(0, opts.coverEars ?? 0));
 
+  // Turned: shoulders slide round the torso cylinder; the far arm tucks behind the pill.
+  const shoulderShift = (side: -1 | 1) => TV
+    ? T.a * Math.sin(Math.max(-Math.PI / 2, Math.min(Math.PI / 2, side * Math.asin(0.85) + TV.body))) - side * 0.85 * T.a
+    : 0;
+  const armDepth = (side: -1 | 1) => (TV ? Math.cos(side * Math.asin(0.85) + TV.body) : 1);
+  const turned = <A extends { pts: P2[]; inFront: boolean; prop?: HandPropKind }>(side: -1 | 1, arm: A, isReach: boolean): A => {
+    if (!TV) return arm;
+    const dx = shoulderShift(side);
+    const pts = isReach
+      ? (() => {
+          const hand = arm.pts[arm.pts.length - 1];
+          const sh: P2 = [arm.pts[0][0] + dx, arm.pts[0][1]];
+          const mid: P2 = [(sh[0] + hand[0]) * 0.5 + side * 10 * u, (sh[1] + hand[1]) * 0.5 + 14 * u];
+          return throughCurve(sh, mid, hand);
+        })()
+      : arm.pts.map(([x, y]): P2 => [x + dx, y]);
+    const front = armDepth(side) > -0.2 && arm.inFront || armDepth(side) > 0.55;
+    return { ...arm, pts, inFront: TV.back ? !front : front };
+  };
+
   const buildArm = (side: -1 | 1, armPose: ArmPose, prop: HandPropKind | undefined) => {
+    const isReach = earCover <= 0 && (opts.reach?.side === side || opts.offHand?.side === side);
+    return turned(side, buildArm0(side, armPose, prop), isReach);
+  };
+  const buildArm0 = (side: -1 | 1, armPose: ArmPose, prop: HandPropKind | undefined) => {
     if (earCover > 0) {
       // Follow the head's independent idle tilt, then express the hand in the torso's pose.
       p.rot = headRotation;
@@ -1336,18 +1465,19 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
         prop,
       };
     }
-    if (opts.reach && opts.reach.side === side) {
+    const reach = opts.reach?.side === side ? opts.reach : opts.offHand?.side === side ? opts.offHand : undefined;
+    if (reach) {
       const sh: P2 = [tcx + side * 0.85 * T.a, chinY + 0.14 * HH];
       const base = computeArm(side, armPose, tcx, T.a, chinY, HH, u, t, side * walkSwing).pts;
-      const amt = opts.reach.amount ?? 1;
-      const tip = opts.reach.lockTip && torsoRotation
+      const amt = reach.amount ?? 1;
+      const tip = reach.lockTip && torsoRotation
         ? (() => {
             p.rot = [-torsoRotation[0], torsoRotation[1], torsoRotation[2]];
-            const contact = p.P(...opts.reach.tip);
+            const contact = p.P(...reach.tip);
             p.rot = torsoRotation;
             return contact;
           })()
-        : opts.reach.tip;
+        : reach.tip;
       const hand: P2 = [
         base[base.length - 1][0] * (1 - amt) + tip[0] * amt,
         base[base.length - 1][1] * (1 - amt) + tip[1] * amt,
@@ -1375,9 +1505,25 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
 
   // 3. SLIM PILL TORSO + CLIPPED OUTFIT + GLOSSY SHEEN + THICK-THIN INK RING
   p.gradFill(tp, spec.outfit.primary, mul(spec.outfit.primary, SH_CLOTH), light, 0.25);
-  p.clip(tp, () => {
-    drawOutfitDetails(p, spec.outfit, tcx, chinY - 0.18 * HH, torsoBot, T.a, u, facing);
-  });
+  if (!opts.rearView) {
+    p.clip(tp, () => {
+      if (TV) p.wrap = { cx: tcx, cy: tcy, rx: T.a, ry: Infinity, th: TV.body * 0.8 };
+      drawOutfitDetails(p, spec.outfit, tcx, chinY - 0.18 * HH, torsoBot, T.a, u, facing);
+      p.wrap = null;
+    });
+  } else if (spec.outfit.style === "overalls") {
+    // Back of the overalls: seat panel plus straps crossing between the shoulder blades.
+    const sec = spec.outfit.secondary ?? "#3f5f8f";
+    const topY = chinY - 0.18 * HH, h = torsoBot - topY, lw = 2.2 * u;
+    p.clip(tp, () => {
+      p.poly([[tcx - T.a * 1.4, topY + h * 0.52], [tcx + T.a * 1.4, topY + h * 0.52],
+        [tcx + T.a * 1.4, torsoBot + 10], [tcx - T.a * 1.4, torsoBot + 10]], sec, lw);
+      for (const s of [-1, 1]) {
+        p.band([[tcx + s * 0.62 * T.a, topY], [tcx - s * 0.22 * T.a, topY + h * 0.53]], sec, 9 * u, 1.1 * u);
+      }
+      p.dot(tcx, topY + h * 0.33, 3.4 * u, spec.outfit.accent ?? "#d5a166");
+    });
+  }
   drawTorsoGloss(p, tp, tcx, tcy, T.a, T.b, light);
   drawTorsoRim(p, tp, mix(spec.outfit.primary, "#ffffff", 0.45), light, 2.2 * u);
   p.inkRing(tp, ow, thick, 0.46, INK);
@@ -1400,19 +1546,67 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
 
   // Head contour + smooth 3D glossy spherical shading + thick-thin plum ink ring
   const hp = blobPts(300, hc, H);
-  drawGlossyHeadFill(p, hp, 300, hc, H, headFill, isWhiteHead, light);
+  const backOfHead = !TV && opts.rearView && hairStyle !== "none";
+  drawGlossyHeadFill(p, hp, 300, hc, H, backOfHead ? hairCol : headFill,
+    !backOfHead && isWhiteHead, light, opts.rearView ? 0 : opts.faceFlush ?? 0);
+  if (TV && hairStyle !== "none") drawHairTurn(p, hairCol, hp, hc, H, TV.th, light, ow);
   p.inkRing(hp, ow, thick, 0.50, INK);
 
+  if (TV) {
+    const headWrap = { cx: 300, cy: hc, rx: H.a, ry: H.b, th: TV.feat };
+    // Front-view hair detail (bangs, part) cross-fades out as the hair cap takes over.
+    const capAlpha = 1 - smooth01(rad(6), rad(24), Math.abs(TV.th));
+    if (hairStyle !== "none" && capAlpha > 0.01) {
+      p.g.save();
+      p.g.globalAlpha *= capAlpha;
+      p.wrap = headWrap;
+      drawHairFront2D(p, hairStyle === "bun" ? "parted" : hairStyle, hairCol, spec.headgear?.hairClip, hp, 300, hc, H, light, ow, 0);
+      p.wrap = null;
+      p.g.restore();
+    }
+    if (hairStyle === "bun") {
+      // Bun rides the back of the skull: peeks over the crown from the front, sits high on the back from behind.
+      const bu = (2 * H.a) / 100, crown = hc - H.b;
+      const bx = 300 - TV.s * 34 * bu, by = crown - 12 * bu + (1 - TV.c) * 0.5 * 22 * bu;
+      const sz = 1 + 0.22 * (1 - TV.c) * 0.5;
+      p.ell(bx, by, 18 * bu * sz, 15 * bu * sz, hairCol, ow * 0.85);
+      drawHairGloss(p, bx, by - 5 * bu, 10 * bu, 6 * bu, light, bu);
+      const tieY = by + bu * (12 + 4 * (1 - TV.c) * 0.5) * sz;
+      p.band([[bx - 13 * bu * sz, tieY], [bx + 13 * bu * sz, tieY]], "#e85a68", 4.5 * bu, 1.6 * bu, "round");
+    }
+    drawHat2D(p, hatStyle, hatCol, hatBand, 300, hc, H, light, ow, TV.s * 1.5);
+    if (!TV.rear) {
+      const hasBrim = ["police_cap", "bowler", "boater", "fedora", "baseball_cap", "hardhat"].includes(hatStyle);
+      p.wrap = headWrap;
+      p.clip(hp, () => drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim));
+      drawAccessories2D(p, spec, 300, hc, chinY, W, 0, ow);
+      p.wrap = null;
+    }
+    if (earCover > 0) {
+      p.rot = torsoRotation;
+      for (const arm of [armL, armR]) p.dot(arm.pts[arm.pts.length - 1][0], arm.pts[arm.pts.length - 1][1], (5.4 + 1.8 * earCover) * u, INK);
+    }
+    p.rot = null;
+    return;
+  }
+
   // Front hair & hats
-  drawHairFront2D(p, hairStyle, hairCol, spec.headgear?.hairClip, hp, 300, hc, H, light, ow, facing);
+  if (!opts.rearView) drawHairFront2D(p, hairStyle, hairCol, spec.headgear?.hairClip, hp, 300, hc, H, light, ow, facing);
+  else if (hairStyle === "bun") {
+    // Back view: the bun sits high on the back of the head, over the hair cap, with its hair tie.
+    const bu = (2 * H.a) / 100, crown = hc - H.b;
+    p.ell(300, crown + 10 * bu, 22 * bu, 19 * bu, hairCol, ow * 0.85);
+    drawHairGloss(p, 300, crown + 5 * bu, 12 * bu, 7 * bu, light, bu);
+    p.band([[300 - 17 * bu, crown + 26 * bu], [300 + 17 * bu, crown + 26 * bu]], "#e85a68", 4.5 * bu, 1.6 * bu, "round");
+  }
   drawHat2D(p, hatStyle, hatCol, hatBand, 300, hc, H, light, ow, facing);
 
   // Face drawn over head (so brows sit crisply even below hat brims!)
-  const hasBrim = ["police_cap", "bowler", "boater", "fedora", "baseball_cap", "hardhat"].includes(hatStyle);
-  drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim);
-
-  // Accessories (aviators, round glasses, bow tie, cigar)
-  drawAccessories2D(p, spec, 300, hc, chinY, W, facing, ow);
+  if (!opts.rearView) {
+    const hasBrim = ["police_cap", "bowler", "boater", "fedora", "baseball_cap", "hardhat"].includes(hatStyle);
+    drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim);
+    drawAccessories2D(p, spec, 300, hc, chinY, W, facing, ow);
+  }
 
   if (earCover > 0) {
     p.rot = torsoRotation;

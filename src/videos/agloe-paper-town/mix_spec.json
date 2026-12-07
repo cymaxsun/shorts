@@ -1,0 +1,248 @@
+{
+  "duration_s": 62.67,
+  "target_lufs": -14.1,
+  "duck_db": -5.0,
+  "voice": {
+    "path": "src/videos/agloe-paper-town/voice/voice.wav",
+    "gain_db": 0,
+    "start_s": 0.0666667
+  },
+  "music": [
+    {
+      "track": "out/agloe-paper-town/score.wav",
+      "start_s": 0.0,
+      "end_s": 39.05,
+      "offset_s": 0.0,
+      "gain_db": -8.2,
+      "fade_in": 0.18,
+      "fade_out": 0.22
+    },
+    {
+      "track": "out/agloe-paper-town/score.wav",
+      "start_s": 41.95,
+      "end_s": 62.62,
+      "offset_s": 41.95,
+      "gain_db": -7.8,
+      "fade_in": 0.35,
+      "fade_out": 0.14
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "sfx:pop_light",
+      "at_s": 0.48,
+      "trim_s": 0.28,
+      "gain_db": -16.5,
+      "pan": -0.04,
+      "af": "highpass=f=320,lowpass=f=3600"
+    },
+    {
+      "sound": "sfx:pop_click",
+      "at_s": 1.65,
+      "trim_s": 0.20,
+      "gain_db": -18.5,
+      "pan": 0.04,
+      "af": "highpass=f=400,lowpass=f=3200"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 8.48,
+      "trim_s": 0.95,
+      "gain_db": -14.5,
+      "pan": 0.14,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=110,lowpass=f=2600"
+    },
+    {
+      "sound": "assets/audio/starter/sfx/mixkit/foley/money_coins.mp3",
+      "at_s": 10.15,
+      "trim_s": 0.75,
+      "gain_db": -17.5,
+      "pan": 0.06,
+      "fade_in": 0.03,
+      "fade_out": 0.18,
+      "af": "highpass=f=420,lowpass=f=5600"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 12.46,
+      "trim_s": 0.85,
+      "gain_db": -15.5,
+      "pan": -0.10,
+      "fade_in": 0.08,
+      "fade_out": 0.24,
+      "af": "highpass=f=110,lowpass=f=2500"
+    },
+    {
+      "sound": "assets/audio/starter/sfx/mixkit/foley/money_coins.mp3",
+      "at_s": 14.35,
+      "trim_s": 0.70,
+      "gain_db": -16.5,
+      "pan": 0.08,
+      "fade_in": 0.03,
+      "fade_out": 0.18,
+      "af": "highpass=f=450,lowpass=f=5800"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 15.30,
+      "trim_s": 0.90,
+      "gain_db": -15.0,
+      "pan": -0.14,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=110,lowpass=f=2500"
+    },
+    {
+      "sound": "sfx:whoosh_cinematic",
+      "at_s": 18.25,
+      "trim_s": 1.15,
+      "gain_db": -14.0,
+      "pan": 0.16,
+      "fade_in": 0.08,
+      "fade_out": 0.32,
+      "af": "highpass=f=100,lowpass=f=2600"
+    },
+    {
+      "sound": "assets/audio/foley/golf/wind_blowing.mp3",
+      "at_s": 18.55,
+      "trim_s": 5.5,
+      "gain_db": -22.0,
+      "pan": 0.0,
+      "fade_in": 0.45,
+      "fade_out": 0.55,
+      "af": "highpass=f=220,lowpass=f=3200"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 24.08,
+      "trim_s": 0.95,
+      "gain_db": -15.0,
+      "pan": -0.14,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=110,lowpass=f=2500"
+    },
+    {
+      "sound": "sfx:pop_click",
+      "at_s": 27.38,
+      "trim_s": 0.30,
+      "gain_db": -11.5,
+      "pan": 0.0,
+      "af": "highpass=f=160,lowpass=f=3400"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 31.65,
+      "trim_s": 0.90,
+      "gain_db": -13.0,
+      "pan": 0.16,
+      "fade_in": 0.06,
+      "fade_out": 0.24,
+      "af": "highpass=f=110,lowpass=f=2800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_stones.mp3",
+      "at_s": 31.85,
+      "trim_s": 1.45,
+      "gain_db": -19.5,
+      "pan": -0.12,
+      "fade_in": 0.08,
+      "fade_out": 0.20,
+      "af": "highpass=f=220,lowpass=f=3400"
+    },
+    {
+      "sound": "sfx:impact_wood",
+      "at_s": 33.58,
+      "trim_s": 0.65,
+      "gain_db": -9.2,
+      "pan": -0.04,
+      "af": "highpass=f=75,lowpass=f=4800"
+    },
+    {
+      "sound": "sfx:punch_hit",
+      "at_s": 33.60,
+      "trim_s": 0.38,
+      "gain_db": -14.5,
+      "pan": -0.04,
+      "af": "highpass=f=85,lowpass=f=2600"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 44.82,
+      "trim_s": 1.00,
+      "gain_db": -14.0,
+      "pan": 0.14,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=110,lowpass=f=2600"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_stones.mp3",
+      "at_s": 46.85,
+      "trim_s": 0.45,
+      "gain_db": -15.5,
+      "pan": -0.10,
+      "fade_in": 0.06,
+      "fade_out": 0.14,
+      "af": "highpass=f=180,lowpass=f=2400"
+    },
+    {
+      "sound": "sfx:door_knock",
+      "at_s": 47.18,
+      "trim_s": 0.24,
+      "gain_db": -13.5,
+      "pan": -0.08,
+      "af": "highpass=f=70,lowpass=f=1400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_stones.mp3",
+      "at_s": 47.38,
+      "trim_s": 1.15,
+      "gain_db": -19.0,
+      "pan": -0.04,
+      "fade_in": 0.08,
+      "fade_out": 0.25,
+      "af": "highpass=f=240,lowpass=f=4000"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 49.05,
+      "trim_s": 1.15,
+      "gain_db": -14.0,
+      "pan": 0.10,
+      "fade_in": 0.10,
+      "fade_out": 0.30,
+      "af": "highpass=f=100,lowpass=f=2400"
+    },
+    {
+      "sound": "sfx:impact_whoosh",
+      "at_s": 51.55,
+      "trim_s": 1.25,
+      "gain_db": -10.5,
+      "pan": 0.0,
+      "fade_out": 0.15,
+      "af": "highpass=f=65,lowpass=f=2600"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 55.32,
+      "trim_s": 0.90,
+      "gain_db": -15.0,
+      "pan": -0.10,
+      "fade_in": 0.08,
+      "fade_out": 0.26,
+      "af": "highpass=f=110,lowpass=f=2500"
+    },
+    {
+      "sound": "sfx:bell_ding",
+      "at_s": 61.28,
+      "trim_s": 1.15,
+      "gain_db": -17.5,
+      "pan": 0.06,
+      "fade_out": 0.15,
+      "af": "highpass=f=500,lowpass=f=5800"
+    }
+  ]
+}

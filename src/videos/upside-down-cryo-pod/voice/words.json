@@ -1,0 +1,1042 @@
+[
+  {
+    "word": "If",
+    "start": 0.0,
+    "end": 0.14
+  },
+  {
+    "word": "you",
+    "start": 0.211,
+    "end": 0.281
+  },
+  {
+    "word": "pay",
+    "start": 0.351,
+    "end": 0.561
+  },
+  {
+    "word": "two",
+    "start": 0.632,
+    "end": 0.702
+  },
+  {
+    "word": "hundred",
+    "start": 0.772,
+    "end": 0.912
+  },
+  {
+    "word": "twenty",
+    "start": 1.053,
+    "end": 1.263
+  },
+  {
+    "word": "thousand",
+    "start": 1.474,
+    "end": 1.825
+  },
+  {
+    "word": "dollars",
+    "start": 1.895,
+    "end": 2.246
+  },
+  {
+    "word": "to",
+    "start": 2.281,
+    "end": 2.316
+  },
+  {
+    "word": "be",
+    "start": 2.386,
+    "end": 2.456
+  },
+  {
+    "word": "frozen",
+    "start": 2.526,
+    "end": 2.807
+  },
+  {
+    "word": "in",
+    "start": 2.877,
+    "end": 2.912
+  },
+  {
+    "word": "a",
+    "start": 2.947,
+    "end": 3.018
+  },
+  {
+    "word": "cryogenic",
+    "start": 3.123,
+    "end": 3.509
+  },
+  {
+    "word": "pod,",
+    "start": 3.579,
+    "end": 4.0
+  },
+  {
+    "word": "they",
+    "start": 4.07,
+    "end": 4.14
+  },
+  {
+    "word": "flip",
+    "start": 4.246,
+    "end": 4.351
+  },
+  {
+    "word": "you",
+    "start": 4.386,
+    "end": 4.421
+  },
+  {
+    "word": "upside",
+    "start": 4.491,
+    "end": 4.702
+  },
+  {
+    "word": "down.",
+    "start": 4.772,
+    "end": 5.193
+  },
+  {
+    "word": "And",
+    "start": 5.228,
+    "end": 5.263
+  },
+  {
+    "word": "it",
+    "start": 5.333,
+    "end": 5.404
+  },
+  {
+    "word": "doesn't",
+    "start": 5.474,
+    "end": 5.684
+  },
+  {
+    "word": "look",
+    "start": 5.754,
+    "end": 5.825
+  },
+  {
+    "word": "like",
+    "start": 5.895,
+    "end": 5.965
+  },
+  {
+    "word": "a",
+    "start": 6.035,
+    "end": 6.105
+  },
+  {
+    "word": "sci-fi",
+    "start": 6.175,
+    "end": 6.526
+  },
+  {
+    "word": "glass",
+    "start": 6.596,
+    "end": 6.877
+  },
+  {
+    "word": "pod.",
+    "start": 6.947,
+    "end": 7.298
+  },
+  {
+    "word": "It's",
+    "start": 7.333,
+    "end": 7.439
+  },
+  {
+    "word": "a",
+    "start": 7.509,
+    "end": 7.579
+  },
+  {
+    "word": "ten-foot",
+    "start": 7.719,
+    "end": 8.07
+  },
+  {
+    "word": "steel",
+    "start": 8.211,
+    "end": 8.491
+  },
+  {
+    "word": "tank",
+    "start": 8.632,
+    "end": 8.912
+  },
+  {
+    "word": "that",
+    "start": 8.982,
+    "end": 9.053
+  },
+  {
+    "word": "works",
+    "start": 9.158,
+    "end": 9.263
+  },
+  {
+    "word": "like",
+    "start": 9.333,
+    "end": 9.404
+  },
+  {
+    "word": "a",
+    "start": 9.474,
+    "end": 9.544
+  },
+  {
+    "word": "giant",
+    "start": 9.614,
+    "end": 9.895
+  },
+  {
+    "word": "thermos.",
+    "start": 10.035,
+    "end": 10.596
+  },
+  {
+    "word": "First,",
+    "start": 10.772,
+    "end": 11.088
+  },
+  {
+    "word": "by",
+    "start": 11.158,
+    "end": 11.228
+  },
+  {
+    "word": "law,",
+    "start": 11.298,
+    "end": 11.719
+  },
+  {
+    "word": "they",
+    "start": 11.789,
+    "end": 11.86
+  },
+  {
+    "word": "can't",
+    "start": 11.93,
+    "end": 12.14
+  },
+  {
+    "word": "put",
+    "start": 12.211,
+    "end": 12.281
+  },
+  {
+    "word": "you",
+    "start": 12.316,
+    "end": 12.351
+  },
+  {
+    "word": "inside",
+    "start": 12.561,
+    "end": 12.772
+  },
+  {
+    "word": "while",
+    "start": 12.842,
+    "end": 12.912
+  },
+  {
+    "word": "you're",
+    "start": 12.982,
+    "end": 13.053
+  },
+  {
+    "word": "alive.",
+    "start": 13.123,
+    "end": 13.544
+  },
+  {
+    "word": "A",
+    "start": 13.614,
+    "end": 13.684
+  },
+  {
+    "word": "standby",
+    "start": 13.754,
+    "end": 14.035
+  },
+  {
+    "word": "team",
+    "start": 14.175,
+    "end": 14.386
+  },
+  {
+    "word": "waits",
+    "start": 14.456,
+    "end": 14.667
+  },
+  {
+    "word": "until",
+    "start": 14.772,
+    "end": 14.877
+  },
+  {
+    "word": "a",
+    "start": 14.912,
+    "end": 14.947
+  },
+  {
+    "word": "doctor",
+    "start": 15.018,
+    "end": 15.228
+  },
+  {
+    "word": "declares",
+    "start": 15.298,
+    "end": 15.649
+  },
+  {
+    "word": "you",
+    "start": 15.754,
+    "end": 15.86
+  },
+  {
+    "word": "legally",
+    "start": 15.93,
+    "end": 16.281
+  },
+  {
+    "word": "dead.",
+    "start": 16.421,
+    "end": 16.772
+  },
+  {
+    "word": "Next,",
+    "start": 16.947,
+    "end": 17.263
+  },
+  {
+    "word": "they",
+    "start": 17.333,
+    "end": 17.404
+  },
+  {
+    "word": "don't",
+    "start": 17.439,
+    "end": 17.614
+  },
+  {
+    "word": "actually",
+    "start": 17.684,
+    "end": 18.035
+  },
+  {
+    "word": "freeze",
+    "start": 18.105,
+    "end": 18.386
+  },
+  {
+    "word": "you.",
+    "start": 18.456,
+    "end": 18.737
+  },
+  {
+    "word": "Freeze",
+    "start": 18.807,
+    "end": 18.947
+  },
+  {
+    "word": "a",
+    "start": 18.982,
+    "end": 19.018
+  },
+  {
+    "word": "strawberry,",
+    "start": 19.088,
+    "end": 19.649
+  },
+  {
+    "word": "and",
+    "start": 19.754,
+    "end": 19.86
+  },
+  {
+    "word": "jagged",
+    "start": 19.93,
+    "end": 20.14
+  },
+  {
+    "word": "ice",
+    "start": 20.281,
+    "end": 20.421
+  },
+  {
+    "word": "crystals",
+    "start": 20.491,
+    "end": 20.842
+  },
+  {
+    "word": "shred",
+    "start": 20.912,
+    "end": 21.193
+  },
+  {
+    "word": "every",
+    "start": 21.263,
+    "end": 21.544
+  },
+  {
+    "word": "cell",
+    "start": 21.614,
+    "end": 21.825
+  },
+  {
+    "word": "into",
+    "start": 21.965,
+    "end": 22.105
+  },
+  {
+    "word": "mush.",
+    "start": 22.199,
+    "end": 22.596
+  },
+  {
+    "word": "So",
+    "start": 22.702,
+    "end": 22.807
+  },
+  {
+    "word": "they",
+    "start": 22.947,
+    "end": 23.088
+  },
+  {
+    "word": "drain",
+    "start": 23.158,
+    "end": 23.368
+  },
+  {
+    "word": "your",
+    "start": 23.439,
+    "end": 23.509
+  },
+  {
+    "word": "blood",
+    "start": 23.649,
+    "end": 23.789
+  },
+  {
+    "word": "and",
+    "start": 23.895,
+    "end": 24.0
+  },
+  {
+    "word": "pump",
+    "start": 24.07,
+    "end": 24.211
+  },
+  {
+    "word": "in",
+    "start": 24.316,
+    "end": 24.421
+  },
+  {
+    "word": "medical",
+    "start": 24.561,
+    "end": 24.702
+  },
+  {
+    "word": "antifreeze,",
+    "start": 24.772,
+    "end": 25.404
+  },
+  {
+    "word": "cooling",
+    "start": 25.474,
+    "end": 25.754
+  },
+  {
+    "word": "you",
+    "start": 25.825,
+    "end": 25.895
+  },
+  {
+    "word": "to",
+    "start": 26.0,
+    "end": 26.105
+  },
+  {
+    "word": "minus",
+    "start": 26.281,
+    "end": 26.456
+  },
+  {
+    "word": "three",
+    "start": 26.526,
+    "end": 26.737
+  },
+  {
+    "word": "hundred",
+    "start": 26.772,
+    "end": 26.947
+  },
+  {
+    "word": "twenty",
+    "start": 27.088,
+    "end": 27.228
+  },
+  {
+    "word": "degrees",
+    "start": 27.298,
+    "end": 27.719
+  },
+  {
+    "word": "like",
+    "start": 27.86,
+    "end": 28.07
+  },
+  {
+    "word": "solid",
+    "start": 28.211,
+    "end": 28.351
+  },
+  {
+    "word": "glass",
+    "start": 28.421,
+    "end": 28.842
+  },
+  {
+    "word": "instead",
+    "start": 28.912,
+    "end": 29.123
+  },
+  {
+    "word": "of",
+    "start": 29.193,
+    "end": 29.263
+  },
+  {
+    "word": "ice.",
+    "start": 29.333,
+    "end": 29.754
+  },
+  {
+    "word": "Then",
+    "start": 29.825,
+    "end": 30.105
+  },
+  {
+    "word": "they",
+    "start": 30.175,
+    "end": 30.316
+  },
+  {
+    "word": "lower",
+    "start": 30.386,
+    "end": 30.596
+  },
+  {
+    "word": "you,",
+    "start": 30.667,
+    "end": 30.912
+  },
+  {
+    "word": "head-first,",
+    "start": 30.947,
+    "end": 31.544
+  },
+  {
+    "word": "into",
+    "start": 31.579,
+    "end": 31.86
+  },
+  {
+    "word": "liquid",
+    "start": 32.0,
+    "end": 32.14
+  },
+  {
+    "word": "nitrogen.",
+    "start": 32.211,
+    "end": 32.842
+  },
+  {
+    "word": "No",
+    "start": 32.912,
+    "end": 32.982
+  },
+  {
+    "word": "wires.",
+    "start": 33.053,
+    "end": 33.544
+  },
+  {
+    "word": "No",
+    "start": 33.614,
+    "end": 33.684
+  },
+  {
+    "word": "plugs.",
+    "start": 33.754,
+    "end": 34.316
+  },
+  {
+    "word": "No",
+    "start": 34.351,
+    "end": 34.386
+  },
+  {
+    "word": "electricity.",
+    "start": 34.456,
+    "end": 35.158
+  },
+  {
+    "word": "Just",
+    "start": 35.298,
+    "end": 35.439
+  },
+  {
+    "word": "thick",
+    "start": 35.509,
+    "end": 35.649
+  },
+  {
+    "word": "vacuum",
+    "start": 35.789,
+    "end": 36.14
+  },
+  {
+    "word": "walls",
+    "start": 36.281,
+    "end": 36.421
+  },
+  {
+    "word": "holding",
+    "start": 36.491,
+    "end": 36.772
+  },
+  {
+    "word": "the",
+    "start": 36.807,
+    "end": 36.842
+  },
+  {
+    "word": "cold.",
+    "start": 36.912,
+    "end": 37.404
+  },
+  {
+    "word": "You",
+    "start": 37.439,
+    "end": 37.474
+  },
+  {
+    "word": "see,",
+    "start": 37.544,
+    "end": 37.825
+  },
+  {
+    "word": "liquid",
+    "start": 37.895,
+    "end": 38.105
+  },
+  {
+    "word": "nitrogen",
+    "start": 38.175,
+    "end": 38.667
+  },
+  {
+    "word": "never",
+    "start": 38.737,
+    "end": 38.947
+  },
+  {
+    "word": "stops",
+    "start": 39.018,
+    "end": 39.298
+  },
+  {
+    "word": "boiling",
+    "start": 39.368,
+    "end": 39.649
+  },
+  {
+    "word": "off",
+    "start": 39.719,
+    "end": 39.86
+  },
+  {
+    "word": "from",
+    "start": 39.895,
+    "end": 39.93
+  },
+  {
+    "word": "the",
+    "start": 40.0,
+    "end": 40.07
+  },
+  {
+    "word": "top",
+    "start": 40.175,
+    "end": 40.281
+  },
+  {
+    "word": "down.",
+    "start": 40.351,
+    "end": 40.702
+  },
+  {
+    "word": "Technicians",
+    "start": 40.807,
+    "end": 41.263
+  },
+  {
+    "word": "top",
+    "start": 41.368,
+    "end": 41.474
+  },
+  {
+    "word": "the",
+    "start": 41.544,
+    "end": 41.614
+  },
+  {
+    "word": "tank",
+    "start": 41.719,
+    "end": 41.825
+  },
+  {
+    "word": "up",
+    "start": 41.93,
+    "end": 42.035
+  },
+  {
+    "word": "every",
+    "start": 42.105,
+    "end": 42.386
+  },
+  {
+    "word": "week.",
+    "start": 42.491,
+    "end": 42.807
+  },
+  {
+    "word": "If",
+    "start": 42.842,
+    "end": 42.877
+  },
+  {
+    "word": "a",
+    "start": 42.947,
+    "end": 43.018
+  },
+  {
+    "word": "refill",
+    "start": 43.123,
+    "end": 43.368
+  },
+  {
+    "word": "ever",
+    "start": 43.439,
+    "end": 43.649
+  },
+  {
+    "word": "stops,",
+    "start": 43.719,
+    "end": 44.14
+  },
+  {
+    "word": "or",
+    "start": 44.211,
+    "end": 44.281
+  },
+  {
+    "word": "the",
+    "start": 44.316,
+    "end": 44.351
+  },
+  {
+    "word": "facility",
+    "start": 44.421,
+    "end": 44.772
+  },
+  {
+    "word": "shuts",
+    "start": 44.842,
+    "end": 45.053
+  },
+  {
+    "word": "down,",
+    "start": 45.123,
+    "end": 45.474
+  },
+  {
+    "word": "the",
+    "start": 45.544,
+    "end": 45.614
+  },
+  {
+    "word": "liquid",
+    "start": 45.754,
+    "end": 45.895
+  },
+  {
+    "word": "drops",
+    "start": 45.965,
+    "end": 46.386
+  },
+  {
+    "word": "inch",
+    "start": 46.456,
+    "end": 46.596
+  },
+  {
+    "word": "by",
+    "start": 46.737,
+    "end": 46.877
+  },
+  {
+    "word": "inch.",
+    "start": 46.947,
+    "end": 47.368
+  },
+  {
+    "word": "Stored",
+    "start": 47.439,
+    "end": 47.649
+  },
+  {
+    "word": "upside",
+    "start": 47.719,
+    "end": 48.0
+  },
+  {
+    "word": "down,",
+    "start": 48.07,
+    "end": 48.421
+  },
+  {
+    "word": "your",
+    "start": 48.526,
+    "end": 48.632
+  },
+  {
+    "word": "feet",
+    "start": 48.667,
+    "end": 48.912
+  },
+  {
+    "word": "thaw",
+    "start": 48.947,
+    "end": 49.193
+  },
+  {
+    "word": "first",
+    "start": 49.368,
+    "end": 49.544
+  },
+  {
+    "word": "while",
+    "start": 49.614,
+    "end": 49.754
+  },
+  {
+    "word": "your",
+    "start": 49.825,
+    "end": 49.895
+  },
+  {
+    "word": "brain",
+    "start": 50.07,
+    "end": 50.246
+  },
+  {
+    "word": "stays",
+    "start": 50.281,
+    "end": 50.456
+  },
+  {
+    "word": "submerged",
+    "start": 50.561,
+    "end": 50.947
+  },
+  {
+    "word": "at",
+    "start": 50.982,
+    "end": 51.018
+  },
+  {
+    "word": "the",
+    "start": 51.088,
+    "end": 51.158
+  },
+  {
+    "word": "bottom,",
+    "start": 51.298,
+    "end": 51.579
+  },
+  {
+    "word": "buying",
+    "start": 51.649,
+    "end": 51.86
+  },
+  {
+    "word": "extra",
+    "start": 51.93,
+    "end": 52.211
+  },
+  {
+    "word": "weeks",
+    "start": 52.281,
+    "end": 52.491
+  },
+  {
+    "word": "to",
+    "start": 52.561,
+    "end": 52.632
+  },
+  {
+    "word": "keep",
+    "start": 52.702,
+    "end": 52.772
+  },
+  {
+    "word": "your",
+    "start": 52.842,
+    "end": 52.912
+  },
+  {
+    "word": "memories",
+    "start": 52.982,
+    "end": 53.263
+  },
+  {
+    "word": "intact.",
+    "start": 53.368,
+    "end": 53.825
+  },
+  {
+    "word": "And",
+    "start": 53.86,
+    "end": 53.895
+  },
+  {
+    "word": "if",
+    "start": 53.965,
+    "end": 54.035
+  },
+  {
+    "word": "that's",
+    "start": 54.105,
+    "end": 54.246
+  },
+  {
+    "word": "too",
+    "start": 54.281,
+    "end": 54.316
+  },
+  {
+    "word": "expensive,",
+    "start": 54.386,
+    "end": 54.947
+  },
+  {
+    "word": "there's",
+    "start": 54.982,
+    "end": 55.088
+  },
+  {
+    "word": "an",
+    "start": 55.193,
+    "end": 55.298
+  },
+  {
+    "word": "eighty-thousand-dollar",
+    "start": 55.368,
+    "end": 56.281
+  },
+  {
+    "word": "tier",
+    "start": 56.351,
+    "end": 56.632
+  },
+  {
+    "word": "stacked",
+    "start": 56.772,
+    "end": 57.053
+  },
+  {
+    "word": "down",
+    "start": 57.123,
+    "end": 57.193
+  },
+  {
+    "word": "the",
+    "start": 57.263,
+    "end": 57.333
+  },
+  {
+    "word": "center",
+    "start": 57.404,
+    "end": 57.544
+  },
+  {
+    "word": "tube",
+    "start": 57.614,
+    "end": 57.825
+  },
+  {
+    "word": "of",
+    "start": 57.895,
+    "end": 57.965
+  },
+  {
+    "word": "the",
+    "start": 58.0,
+    "end": 58.035
+  },
+  {
+    "word": "exact",
+    "start": 58.281,
+    "end": 58.526
+  },
+  {
+    "word": "same",
+    "start": 58.596,
+    "end": 58.737
+  },
+  {
+    "word": "tank.",
+    "start": 58.807,
+    "end": 59.228
+  },
+  {
+    "word": "That",
+    "start": 59.298,
+    "end": 59.439
+  },
+  {
+    "word": "one",
+    "start": 59.509,
+    "end": 59.719
+  },
+  {
+    "word": "only",
+    "start": 59.789,
+    "end": 60.0
+  },
+  {
+    "word": "keeps",
+    "start": 60.07,
+    "end": 60.211
+  },
+  {
+    "word": "your",
+    "start": 60.281,
+    "end": 60.421
+  },
+  {
+    "word": "head.",
+    "start": 60.561,
+    "end": 60.845
+  }
+]

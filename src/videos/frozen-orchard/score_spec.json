@@ -1,57 +1,63 @@
 {
   "soundfont": "generaluser",
   "mix_profile": "minimal",
-  "bpm": 98,
+  "bpm": 100,
   "beats_per_bar": 4,
-  "swing": 0.05,
-  "humanize_ms": 10,
+  "swing": 0.04,
+  "humanize_ms": 8,
   "seed": 8804,
-  "duration_s": 59.13,
-  "fade_out_s": 0.18,
+  "duration_s": 59.1,
+  "fade_out_s": 0.19,
   "synth_gain": 0.77,
   "reverb_room": 0.34,
   "reverb_damp": 0.61,
-  "reverb_level": 0.25,
+  "reverb_level": 0.26,
   "instruments": {
     "bass": {"preset": "upright_bass", "pan": 63, "vol": 90, "reverb": 7},
     "marimba": {"preset": "marimba", "pan": 48, "vol": 82, "reverb": 14},
     "nylon": {"preset": "nylon", "pan": 78, "vol": 85, "reverb": 15},
-    "vibes": {"preset": "vibraphone", "pan": 70, "vol": 80, "reverb": 17},
-    "drums": {"preset": "drums", "pan": 63, "vol": 69, "reverb": 0}
+    "vibes": {"preset": "vibraphone", "pan": 70, "vol": 80, "reverb": 17}
   },
   "sections": [
     {
       "name": "Spring frost",
-      "bars": 6,
-      "chords": ["Dm", "Dm", "Bb", "Dm", "Gm", "A7"],
-      "patterns": {
-        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.85},
-        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.64}
-      },
-      "melodies": {"vibes": [[0.5, "F5", 0.34, 56], [4.5, "E5", 0.38, 54], [5.5, "D5", 0.46, 59], [12, "A4", 0.7, 55], [20.5, "C#5", 0.4, 51]]}
-    },
-    {
-      "name": "Weight of the ice",
       "bars": 8,
-      "chords": ["Dm", "Gm", "Dm", "Bb", "Gm", "Dm", "F", "Am"],
+      "chords": ["Dm", "Dm", "Bb", "Dm", "Gm", "Dm", "Bb", "A7"],
       "patterns": {
-        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.88},
-        "nylon": {"pattern": "nylon_sparse", "octave": 4, "vel": 0.70},
-        "drums": {"pattern": "drums_minimal", "vel": 0.52}
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.87},
+        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.67}
       },
-      "melodies": {"vibes": [[2.5, "F5", 0.4, 56], [8.25, "D5", 0.53, 50], [14.5, "C5", 0.44, 55], [24, "A4", 0.54, 56], [25.5, "C5", 0.56, 51]]}
+      "melodies": {"vibes": [[0.5, "F5", 0.34, 56], [4.5, "E5", 0.38, 54], [5.5, "D5", 0.46, 59], [14, "A4", 0.6, 53], [22.5, "C#5", 0.37, 52], [29.5, "E5", 0.35, 58]]}
     },
     {
-      "name": "Peaches and frost again",
-      "bars": 11,
-      "chords": ["Dm", "F", "Gm", "Dm", "Bb", "Dm", "Gm", "Dm", "Dm", "A7", "Dm"],
+      "name": "The offer",
+      "bars": 5,
+      "chords": ["Dm", "Gm", "Dm", "Bb", "A7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.80},
+        "nylon": {"pattern": "nylon_sparse", "octave": 4, "vel": 0.62}
+      },
+      "melodies": {"vibes": [[3.5, "F5", 0.45, 48], [8.25, "D5", 0.47, 50], [15.5, "E5", 0.44, 55]]}
+    },
+    {
+      "name": "Thaw",
+      "bars": 8,
+      "chords": ["Dm", "Bb", "Gm", "Dm", "Bb", "Dm", "Gm", "Dm"],
+      "patterns": {"bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.70}},
+      "melodies": {
+        "vibes": [[5.5, "D5", 0.53, 48], [12.25, "F5", 0.48, 52], [16.5, "A4", 0.42, 53], [19, "G4", 0.5, 49], [27.75, "D5", 0.56, 53]],
+        "marimba": [[21, "A4", 0.29, 50], [25, "F4", 0.32, 48], [30, "D5", 0.36, 52]]
+      }
+    },
+    {
+      "name": "July",
+      "bars": 4,
+      "chords": ["F", "C", "F", "Dm"],
       "patterns": {
         "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.75},
-        "marimba": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.61}
+        "nylon": {"pattern": "nylon_sparse", "octave": 4, "vel": 0.66}
       },
-      "melodies": {
-        "vibes": [[1, "A4", 0.7, 55], [3, "D5", 0.6, 58], [5, "F5", 0.75, 55], [12, "D5", 0.7, 55], [16.5, "A4", 0.45, 52], [23, "F5", 0.59, 52], [31, "F5", 0.35, 54], [33.5, "E5", 0.36, 52], [38.5, "D5", 0.64, 52]]
-      }
+      "melodies": {"marimba": [[0.5, "A4", 0.34, 55], [2, "C5", 0.36, 59], [4.25, "A4", 0.42, 56], [10.5, "A3", 0.22, 52], [11.4, "F3", 0.20, 53], [12.2, "D3", 0.38, 55]]}
     }
   ]
 }

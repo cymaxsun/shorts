@@ -1,0 +1,236 @@
+{
+  "soundfont": "generaluser",
+  "mix_profile": "minimal",
+  "bpm": 100,
+  "beats_per_bar": 4,
+  "swing": 0.035,
+  "humanize_ms": 7,
+  "seed": 1928,
+  "duration_s": 53.3,
+  "fade_out_s": 0.72,
+  "synth_gain": 0.76,
+  "reverb_room": 0.31,
+  "reverb_damp": 0.66,
+  "reverb_level": 0.27,
+  "instruments": {
+    "bass": {
+      "preset": "upright_bass",
+      "pan": 63,
+      "vol": 87,
+      "reverb": 7
+    },
+    "wood": {
+      "preset": "marimba",
+      "pan": 42,
+      "vol": 79,
+      "reverb": 12
+    },
+    "nylon": {
+      "preset": "nylon",
+      "pan": 74,
+      "vol": 84,
+      "reverb": 12
+    },
+    "vibes": {
+      "preset": "vibraphone",
+      "pan": 77,
+      "vol": 79,
+      "reverb": 16
+    }
+  },
+  "sections": [
+    {
+      "name": "Up the mountain",
+      "bars": 8,
+      "chords": [
+        "Dm",
+        "Dm",
+        "Gm",
+        "Dm",
+        "Bb",
+        "Dm",
+        "Gm",
+        "Dm"
+      ],
+      "patterns": {
+        "bass": {
+          "pattern": "bass_minimal",
+          "octave": 2,
+          "vel": 0.86
+        },
+        "wood": {
+          "pattern": "marimba_pulse",
+          "octave": 4,
+          "vel": 0.63
+        }
+      },
+      "melodies": {
+        "vibes": [
+          [
+            1,
+            "E5",
+            0.4,
+            50
+          ],
+          [
+            2.5,
+            "D5",
+            0.52,
+            58
+          ],
+          [
+            9.25,
+            "F5",
+            0.42,
+            54
+          ],
+          [
+            18.5,
+            "E5",
+            0.31,
+            49
+          ],
+          [
+            22,
+            "D5",
+            0.54,
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "name": "The petition",
+      "bars": 10,
+      "chords": [
+        "Bb",
+        "Dm",
+        "Gm",
+        "Dm",
+        "Gm",
+        "Bb",
+        "Dm",
+        "Dm",
+        "A7",
+        "Dm"
+      ],
+      "patterns": {
+        "bass": {
+          "pattern": "bass_minimal",
+          "octave": 2,
+          "vel": 0.74
+        },
+        "nylon": {
+          "pattern": "nylon_sparse",
+          "octave": 4,
+          "vel": 0.64
+        }
+      },
+      "melodies": {
+        "vibes": [
+          [
+            4,
+            "A4",
+            0.31,
+            51
+          ],
+          [
+            13,
+            "D5",
+            0.38,
+            53
+          ],
+          [
+            24,
+            "Bb4",
+            0.4,
+            47
+          ],
+          [
+            30.5,
+            "A4",
+            0.38,
+            47
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Sun on the square",
+      "bars": 4,
+      "chords": [
+        "Bb",
+        "F",
+        "Gm",
+        "Dm"
+      ],
+      "patterns": {
+        "bass": {
+          "pattern": "bass_minimal",
+          "octave": 2,
+          "vel": 0.68
+        }
+      },
+      "melodies": {
+        "vibes": [
+          [
+            1.25,
+            "F5",
+            0.54,
+            63
+          ],
+          [
+            3,
+            "A5",
+            0.43,
+            56
+          ],
+          [
+            4.25,
+            "G5",
+            0.4,
+            52
+          ],
+          [
+            7,
+            "D5",
+            0.85,
+            51
+          ],
+          [
+            12.25,
+            "D5",
+            0.55,
+            50
+          ]
+        ],
+        "wood": [
+          [
+            2.5,
+            "A4",
+            0.29,
+            53
+          ],
+          [
+            6.5,
+            "C5",
+            0.32,
+            55
+          ],
+          [
+            11,
+            "F4",
+            0.35,
+            53
+          ],
+          [
+            13.5,
+            "D4",
+            0.45,
+            52
+          ]
+        ]
+      }
+    }
+  ]
+}

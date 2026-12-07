@@ -1,0 +1,288 @@
+{
+  "duration_s": 61.033333,
+  "target_lufs": -14.1,
+  "duck_db": -5.0,
+  "voice": {
+    "path": "src/videos/upside-down-cryo-pod/voice/voice.wav",
+    "gain_db": 0.0
+  },
+  "music": [
+    {
+      "track": "out/upside-down-cryo-pod/score.wav",
+      "start_s": 0.0,
+      "end_s": 43.2,
+      "offset_s": 0.0,
+      "gain_db": -8.0,
+      "fade_in": 0.1,
+      "fade_out": 0.32
+    },
+    {
+      "track": "out/upside-down-cryo-pod/score.wav",
+      "start_s": 44.55,
+      "end_s": 61.033333,
+      "offset_s": 44.55,
+      "gain_db": -7.4,
+      "fade_in": 0.42,
+      "fade_out": 0.16
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "out/upside-down-cryo-pod/foley/cryo_lab_bed.wav",
+      "at_s": 0.0,
+      "gain_db": -22.5,
+      "pan": 0.0,
+      "af": "lowpass=f=1800",
+      "tag": "room_bed"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/pod_hum.wav",
+      "at_s": 0.1,
+      "gain_db": -23.5,
+      "pan": -0.05,
+      "tag": "pod_hum"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 3.15,
+      "trim_s": 0.7,
+      "gain_db": -21.5,
+      "pan": -0.15,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/hoist_flip.wav",
+      "at_s": 3.95,
+      "gain_db": -19.5,
+      "pan": -0.08,
+      "tag": "hoist_flip"
+    },
+    {
+      "sound": "sfx:impact_whoosh",
+      "at_s": 4.22,
+      "trim_s": 0.85,
+      "gain_db": -18.5,
+      "pan": -0.08,
+      "af": "lowpass=f=3100",
+      "tag": "flip_impact"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/steel_thermos_clang.wav",
+      "at_s": 7.8,
+      "gain_db": -18.5,
+      "pan": 0.1,
+      "tag": "thermos_clang"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 10.95,
+      "trim_s": 0.85,
+      "gain_db": -20.0,
+      "pan": 0.2,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/ecg_beeps_flatline.wav",
+      "at_s": 11.2,
+      "gain_db": -21.0,
+      "pan": 0.18,
+      "af": "lowpass=f=3600",
+      "tag": "ecg"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/clipboard_step.wav",
+      "at_s": 16.12,
+      "gain_db": -21.0,
+      "pan": -0.15,
+      "tag": "clipboard_step"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 17.45,
+      "trim_s": 0.75,
+      "gain_db": -21.0,
+      "pan": 0.15,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/strawberry_freeze.wav",
+      "at_s": 19.15,
+      "gain_db": -19.0,
+      "pan": -0.14,
+      "tag": "berry_freeze"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/ice_fracture.wav",
+      "at_s": 20.3,
+      "gain_db": -18.5,
+      "pan": -0.12,
+      "tag": "ice_fracture"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/strawberry_thaw_slump.wav",
+      "at_s": 21.4,
+      "gain_db": -18.0,
+      "pan": -0.1,
+      "tag": "strawberry_thaw_slump"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 22.62,
+      "trim_s": 0.8,
+      "gain_db": -19.5,
+      "pan": 0.0,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/vein_interior.wav",
+      "at_s": 22.78,
+      "gain_db": -17.5,
+      "pan": 0.0,
+      "tag": "vein_interior"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/blood_drain.wav",
+      "at_s": 23.35,
+      "gain_db": -20.0,
+      "pan": 0.1,
+      "af": "lowpass=f=2200",
+      "tag": "blood_drain"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/antifreeze_pump.wav",
+      "at_s": 24.25,
+      "gain_db": -20.0,
+      "pan": -0.08,
+      "tag": "antifreeze_pump"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/cold_sweep.wav",
+      "at_s": 25.45,
+      "gain_db": -20.0,
+      "pan": 0.0,
+      "tag": "cold_sweep"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/vitrify_glass_chime.wav",
+      "at_s": 28.3,
+      "gain_db": -18.0,
+      "pan": 0.1,
+      "tag": "vitrify_glass_chime"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 29.75,
+      "trim_s": 0.85,
+      "gain_db": -19.5,
+      "pan": 0.25,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/ln2_cryo_hiss.wav",
+      "at_s": 29.8,
+      "gain_db": -20.5,
+      "pan": 0.08,
+      "af": "lowpass=f=3200",
+      "tag": "ln2_hiss"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/ln2_lower_splash.wav",
+      "at_s": 30.05,
+      "gain_db": -18.5,
+      "pan": 0.08,
+      "tag": "ln2_lower"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 32.6,
+      "trim_s": 0.6,
+      "gain_db": -21.5,
+      "pan": -0.25,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/breaker_clack.wav",
+      "at_s": 33.6,
+      "gain_db": -17.0,
+      "pan": -0.18,
+      "tag": "breaker_clack"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/vacuum_wall_thump.wav",
+      "at_s": 35.6,
+      "gain_db": -19.0,
+      "pan": 0.12,
+      "tag": "vacuum_wall_thump"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 38.1,
+      "trim_s": 0.7,
+      "gain_db": -22.0,
+      "pan": 0.15,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/valve_refill.wav",
+      "at_s": 41.15,
+      "gain_db": -17.8,
+      "pan": 0.22,
+      "tag": "valve_refill"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/thaw_crack.wav",
+      "at_s": 48.7,
+      "gain_db": -21.0,
+      "pan": -0.1,
+      "tag": "thaw_crack"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 54.65,
+      "trim_s": 0.75,
+      "gain_db": -21.0,
+      "pan": 0.12,
+      "fade_in": 0.05,
+      "fade_out": 0.18,
+      "af": "lowpass=f=3400",
+      "tag": "camera_whoosh"
+    },
+    {
+      "sound": "sfx:pop_light",
+      "at_s": 55.35,
+      "trim_s": 0.35,
+      "gain_db": -21.5,
+      "pan": 0.1,
+      "af": "highpass=f=260,lowpass=f=3800",
+      "tag": "tier_pop"
+    },
+    {
+      "sound": "out/upside-down-cryo-pod/foley/iris_frost.wav",
+      "at_s": 59.62,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "tag": "head_reveal_iris"
+    }
+  ]
+}

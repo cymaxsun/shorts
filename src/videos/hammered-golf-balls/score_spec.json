@@ -1,0 +1,150 @@
+{
+  "soundfont": "generaluser",
+  "mix_profile": "minimal",
+  "bpm": 98,
+  "beats_per_bar": 4,
+  "swing": 0.03,
+  "humanize_ms": 7,
+  "seed": 1852,
+  "duration_s": 64.2,
+  "fade_out_s": 0.25,
+  "synth_gain": 0.78,
+  "reverb_room": 0.29,
+  "reverb_damp": 0.68,
+  "reverb_level": 0.26,
+  "instruments": {
+    "bass": {
+      "preset": "upright_bass",
+      "pan": 63,
+      "vol": 89,
+      "reverb": 7
+    },
+    "wood": {
+      "preset": "marimba",
+      "pan": 44,
+      "vol": 80,
+      "reverb": 11
+    },
+    "pizz": {
+      "preset": "pizzicato",
+      "pan": 78,
+      "vol": 82,
+      "reverb": 12
+    },
+    "nylon": {
+      "preset": "nylon",
+      "pan": 52,
+      "vol": 82,
+      "reverb": 13
+    },
+    "vibes": {
+      "preset": "vibraphone",
+      "pan": 74,
+      "vol": 78,
+      "reverb": 15
+    },
+    "drums": {
+      "preset": "drums",
+      "pan": 64,
+      "vol": 62,
+      "reverb": 8
+    }
+  },
+  "sections": [
+    {
+      "name": "Shed and cliff",
+      "bars": 6,
+      "chords": ["Dm", "Dm", "Gm", "Dm", "Bb", "A7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.86},
+        "wood": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.62}
+      },
+      "melodies": {
+        "vibes": [
+          [1.0, "A4", 0.45, 52],
+          [3.5, "F4", 0.50, 56],
+          [9.0, "G4", 0.45, 54],
+          [11.5, "D5", 0.52, 58],
+          [18.0, "C5", 0.44, 52],
+          [21.5, "A4", 0.56, 56]
+        ]
+      }
+    },
+    {
+      "name": "Rival mockery and caddy",
+      "bars": 6,
+      "chords": ["Dm", "Gm", "Bb", "A7", "Dm", "Gm"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.88},
+        "pizz": {"pattern": "pizz_curious", "octave": 4, "vel": 0.64}
+      },
+      "melodies": {
+        "nylon": [
+          [1.5, "D5", 0.40, 58],
+          [2.5, "F5", 0.42, 60],
+          [6.0, "G5", 0.48, 56],
+          [10.5, "E5", 0.42, 55],
+          [14.0, "C#5", 0.50, 58],
+          [17.5, "D5", 0.46, 56],
+          [22.0, "Bb4", 0.52, 54]
+        ]
+      }
+    },
+    {
+      "name": "Dual tee launch and crowd",
+      "bars": 6,
+      "chords": ["Dm", "Dm", "Gm", "Bb", "A7", "Dm"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.92},
+        "wood": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.70},
+        "drums": {"pattern": "drums_tick", "octave": 3, "vel": 0.56}
+      },
+      "melodies": {
+        "pizz": [
+          [2.0, "A4", 0.35, 62],
+          [6.0, "D5", 0.38, 64],
+          [10.0, "F5", 0.40, 66],
+          [14.0, "G5", 0.42, 68],
+          [18.0, "A5", 0.50, 70]
+        ]
+      }
+    },
+    {
+      "name": "Midair physics and green climb",
+      "bars": 6,
+      "chords": ["Gm", "Dm", "Bb", "A7", "Dm", "F"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.88},
+        "wood": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.66},
+        "pizz": {"pattern": "pizz_curious", "octave": 4, "vel": 0.62}
+      },
+      "melodies": {
+        "vibes": [
+          [1.0, "G4", 0.55, 56],
+          [5.0, "A4", 0.50, 58],
+          [9.5, "Bb4", 0.52, 60],
+          [13.5, "E5", 0.48, 62],
+          [17.0, "F5", 0.55, 64],
+          [21.0, "A5", 0.60, 66]
+        ]
+      }
+    },
+    {
+      "name": "Climax sea plunge",
+      "bars": 3,
+      "chords": ["Gm", "A7", "Dm"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.94},
+        "pizz": {"pattern": "pizz_sneak", "octave": 4, "vel": 0.70},
+        "drums": {"pattern": "drums_tick", "octave": 3, "vel": 0.64}
+      },
+      "melodies": {
+        "vibes": [
+          [1.0, "G5", 0.45, 64],
+          [4.5, "E5", 0.45, 66],
+          [8.0, "D5", 0.65, 72]
+        ]
+      }
+    }
+  ]
+}

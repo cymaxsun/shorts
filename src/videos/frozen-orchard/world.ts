@@ -2,46 +2,35 @@ import * as THREE from "three";
 import {NOINK} from "../../../templates/bridge/ink";
 import {CHAR} from "../../../templates/bridge/shade";
 import {addInstancedGrass, createStylizedSky, placePbrModel, SKY_PRESETS, type PbrBundle} from "../../lib/pbr3d";
-import {addLightShaft, rbox} from "../../lib/smooth3d";
+import {rbox} from "../../lib/smooth3d";
 import {StickActor} from "../../lib/stick2d";
 import {evalEase, type V3} from "../../lib/camera";
-import {FPS} from "./direction";
+import {DAWN, DRY_DETAIL, EXPLANATION, FPS, FULL_PRESSURE, HARVEST, REFUSAL, THAW, WET_DETAIL} from "./direction";
 import {footfallTrack} from "./footfalls";
-import {branchHighlights} from "./heat";
-import {BRANCH_TIP, HERO_ORIGIN, makePeachTree, UP, wood} from "./trees";
+import {blossomEffects} from "./heat";
+import {buildKitchenStage} from "./stages";
+import {BRANCH_TIP, brokenLimbs, EXPLAIN_BLOSSOM, HERO_ORIGIN, makeDryBlossom, makePeachTree, PICK_PEACH, UP, wood} from "./trees";
 
 const VALVE: V3 = [.46, .94, 1.42];
 const RIVAL_VALVE: V3 = [3.92, .93, .56];
-const CHECK: V3 = [-.74, .83, -1.58];
 const sprinklers: readonly V3[] = [[.73, 2.38, -.39], [-.76, 2.45, -1.58],
   [-2.74, 2.66, -4.44], [-5.84, 2.67, -5.11], [-1.38, 2.66, -8.12],
   [-5.26, 2.66, -9.45], [-3.14, 2.64, -12.88], [3.44, 2.50, -.59], [5.21, 2.59, -4.14]];
 const wetRows = 7;
-const OPENING_STANCE: V3 = [-.31, 0, 1.43];
-const STEP_STANCE: V3 = [-.22, 0, 1.34];
-const RIVAL_START: V3 = [3.61, 0, -.18];
-const RIVAL_FENCE: V3 = [2.91, 0, .86];
-const ROOM_X = 2.40;
-const ROOM_Z = 9.40;
-const approachSpray = footfallTrack(5.67, OPENING_STANCE, [-.30, 0, .98], [
-  {landAt: 6.25, distance: .81}, {landAt: 6.77, distance: 1}, {landAt: 7.13, distance: 1},
+const OPENING_STANCE: V3 = [-.13, 0, 1.49];
+const RIVAL_FENCE: V3 = [2.87, 0, .83];
+const FARMER_AT_FENCE: V3 = [1.62, 0, .84];
+const inspectDamage = footfallTrack(25.78, [-1.08, 0, 1.12], FARMER_AT_FENCE, [
+  {landAt: 26.22, distance: .24}, {landAt: 26.68, distance: .50},
+  {landAt: 27.14, distance: .77}, {landAt: 27.60, distance: 1}, {landAt: 28.02, distance: 1},
 ]);
-const overBranch = footfallTrack(23.42, STEP_STANCE, [-.16, 0, -1.18], [
-  {landAt: 23.91, distance: .23, clearance: .12},
-  {landAt: 24.43, distance: .53, clearance: .37},
-  {landAt: 24.95, distance: .76, clearance: .32},
-  {landAt: 25.34, distance: 1, clearance: .11},
-  {landAt: 25.74, distance: 1, clearance: .08},
-], .135);
-const approachFence = footfallTrack(6.44, RIVAL_START, RIVAL_FENCE, [
-  {landAt: 6.89, distance: .30}, {landAt: 7.34, distance: .66},
-  {landAt: 7.78, distance: 1}, {landAt: 8.16, distance: 1},
-]);
-const walkDryRow = footfallTrack(26.52, RIVAL_FENCE, [3.15, 0, -.35], [
-  {landAt: 26.94, distance: .33}, {landAt: 27.40, distance: .66},
-  {landAt: 27.87, distance: 1}, {landAt: 28.29, distance: 1},
+const returnToBranch = footfallTrack(32.58, FARMER_AT_FENCE, [.06, 0, 1.04], [
+  {landAt: 33.05, distance: .23}, {landAt: 33.55, distance: .45},
+  {landAt: 34.06, distance: .73}, {landAt: 34.56, distance: 1}, {landAt: 34.95, distance: 1},
 ]);
 
+const FREEZE_START = 8.95;
+const FREEZE_PEAK = 10.45;
 const esm = (color: string, roughness = .62, metalness = 0) => new THREE.MeshStandardMaterial({color, roughness, metalness});
 const ramp = (t: number, a: number, b: number) => evalEase((t - a) / (b - a));
 
@@ -56,15 +45,19 @@ function rod(parent: THREE.Object3D, a: V3, b: V3, radius: number, mat: THREE.Ma
   return m;
 }
 
-function house(world: THREE.Group, pbr: PbrBundle) {
+function house(world: THREE.Group, pbr: PbrBundle, at: V3) {
   const g = new THREE.Group();
-  g.position.set(-6.65, 0, -14.2);
+  g.position.set(...at);
   world.add(g);
-  const trim = wood("#694138");
+  const trim = esm("#fff5e6", .62);
   const paint = pbr.materials.wall;
   const roof = pbr.materials.roof;
-  const luminous = new THREE.MeshStandardMaterial({color: "#f6af65", emissive: "#ef9a4a", emissiveIntensity: .66, roughness: .21});
+  const luminous = new THREE.MeshStandardMaterial({color: "#ffd166", emissive: "#ffae38", emissiveIntensity: 1.05, roughness: .18});
   rbox(g, [5.56, 2.7, 3.4], [0, 1.35, 0], paint, .032);
+  // Crisp white corner trim boards for classic vibrant red-barn contrast
+  for (const sx of [-2.76, 2.76]) {
+    rbox(g, [.16, 2.72, .16], [sx, 1.35, 1.68], trim, .02);
+  }
   for (const sign of [-1, 1]) {
     const slope = rbox(g, [5.96, .17, 2.29], [0, 3.11, sign * .96], roof, .037);
     slope.rotation.x = sign * .49;
@@ -78,15 +71,153 @@ function house(world: THREE.Group, pbr: PbrBundle) {
     g.add(end);
   }
   for (const x of [-1.73, 1.71]) {
-    rbox(g, [.96, 1.02, .11], [x, 1.66, 1.73], trim, .023);
-    rbox(g, [.81, .88, .033], [x, 1.66, 1.80], luminous, .015, 2, false, false);
-    rbox(g, [.038, .88, .04], [x, 1.66, 1.83], trim, .007);
-    rbox(g, [.81, .035, .04], [x, 1.66, 1.83], trim, .007);
+    rbox(g, [1.02, 1.08, .12], [x, 1.66, 1.73], trim, .023);
+    rbox(g, [.84, .90, .035], [x, 1.66, 1.80], luminous, .015, 2, false, false);
+    rbox(g, [.042, .90, .045], [x, 1.66, 1.83], trim, .007);
+    rbox(g, [.84, .040, .045], [x, 1.66, 1.83], trim, .007);
   }
-  rbox(g, [1.0, 2.08, .12], [0, 1.05, 1.75], trim, .035);
+  rbox(g, [1.06, 2.12, .13], [0, 1.06, 1.75], trim, .035);
+  rbox(g, [.88, 1.94, .10], [0, 1.05, 1.78], esm("#2c7c7b", .68), .025);
   rbox(g, [1.42, .19, .48], [0, .10, 1.91], pbr.materials.stone, .026);
   rbox(g, [.59, 1.25, .58], [-1.95, 3.71, -.55], pbr.materials.stone, .023);
   return luminous;
+}
+
+function orchardProps(world: THREE.Group, pbr: PbrBundle) {
+  // 1. Glowing warm lantern posts for rich warm-vs-cool contrast at night & dawn
+  const postMat = wood("#6e4630");
+  const bulbMat = new THREE.MeshStandardMaterial({
+    color: "#ffe49e", emissive: "#ffae38", emissiveIntensity: 1.5, roughness: .2,
+  });
+  const lanternLights: THREE.PointLight[] = [];
+  for (const [x, z] of [[-2.38, .68], [2.16, -1.25]] as readonly [number, number][]) {
+    rbox(world, [.09, 1.78, .09], [x, .89, z], postMat, .015);
+    rbox(world, [.36, .06, .06], [x + (x < 0 ? .16 : -.16), 1.72, z], postMat, .01);
+    const lx = x + (x < 0 ? .28 : -.28);
+    rbox(world, [.16, .22, .16], [lx, 1.54, z], bulbMat, .025, 2, false, false);
+    rbox(world, [.22, .05, .22], [lx, 1.67, z], esm("#2e353b", .4, .5), .01);
+    const pt = new THREE.PointLight("#ffb852", 1.8, 5.5, 1.6);
+    pt.position.set(lx, 1.52, z);
+    world.add(pt);
+    lanternLights.push(pt);
+  }
+
+  // 2. Colorful hand-painted wooden farm sign ("PEACHES") on her side
+  const signCanvas = document.createElement("canvas");
+  signCanvas.width = 384;
+  signCanvas.height = 192;
+  const sctx = signCanvas.getContext("2d")!;
+  sctx.fillStyle = "#fff5df";
+  sctx.fillRect(0, 0, 384, 192);
+  sctx.strokeStyle = "#e85d3f";
+  sctx.lineWidth = 12;
+  sctx.strokeRect(10, 10, 364, 172);
+  sctx.fillStyle = "#e85d3f";
+  sctx.font = "bold 54px Georgia";
+  sctx.textAlign = "center";
+  sctx.fillText("PEACHES", 192, 92);
+  sctx.fillStyle = "#2d8a42";
+  sctx.font = "bold 32px sans-serif";
+  sctx.fillText("SUNNY ORCHARD", 192, 146);
+  const signTex = new THREE.CanvasTexture(signCanvas);
+  signTex.colorSpace = THREE.SRGBColorSpace;
+  const signGroup = new THREE.Group();
+  signGroup.position.set(-3.28, 0, -1.65);
+  signGroup.rotation.y = .34;
+  rbox(signGroup, [.08, 1.25, .08], [-.44, .62, 0], postMat, .012);
+  rbox(signGroup, [.08, 1.25, .08], [.44, .62, 0], postMat, .012);
+  rbox(signGroup, [1.06, .54, .06], [0, 1.02, 0], pbr.materials.fence, .015);
+  const signFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(.98, .48),
+    new THREE.MeshStandardMaterial({map: signTex, roughness: .72}),
+  );
+  signFace.position.z = .034;
+  signFace.position.y = 1.02;
+  signGroup.add(signFace);
+  world.add(signGroup);
+
+  // 3. Vivid red-and-white outdoor thermometer post on the neighbor's right side
+  // (clearly visible on the freeze hit, and 100% clear of the buyout paper at the fence!)
+  const thermo = new THREE.Group();
+  thermo.position.set(3.66, 0, .96);
+  thermo.rotation.y = -.22;
+  rbox(thermo, [.075, 1.38, .075], [0, .69, 0], postMat, .012);
+  rbox(thermo, [.24, .66, .045], [0, 1.18, .04], esm("#fff7ea", .55), .02);
+  // Crisp tick marks on left & right of tube
+  for (let i = 0; i < 6; i++) {
+    rbox(thermo, [.045, .012, .01], [-.062, .99 + i * .078, .068], esm("#313a45", .6), .003);
+    rbox(thermo, [.045, .012, .01], [.062, .99 + i * .078, .068], esm("#313a45", .6), .003);
+  }
+  const mercWarm = new THREE.Color("#f03a30");
+  const mercCold = new THREE.Color("#29c4ff");
+  const mercMat = new THREE.MeshStandardMaterial({
+    color: mercWarm, emissive: mercWarm, emissiveIntensity: .45, roughness: .22,
+  });
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.052, 14, 12), mercMat);
+  bulb.position.set(0, .93, .068);
+  thermo.add(bulb);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .44, 10), mercMat);
+  tube.position.set(0, 1.15, .068);
+  thermo.add(tube);
+  world.add(thermo);
+
+  // 4. Colorful scattered wildflowers across the sunlit meadow
+  const flowerColors = ["#ffe14d", "#ff6b9d", "#5cc8ff", "#ff8c42", "#ffffff"];
+  const flowerCount = 220;
+  const flowerGeo = new THREE.CircleGeometry(.045, 7);
+  flowerGeo.rotateX(-Math.PI / 2);
+  const flowerMat = new THREE.MeshStandardMaterial({roughness: .65, side: THREE.DoubleSide});
+  const wildflowers = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerCount);
+  const dummy = new THREE.Object3D();
+  const cTmp = new THREE.Color();
+  for (let i = 0; i < flowerCount; i++) {
+    const fx = -7.8 + ((i * 1.913) % 16.2);
+    const fz = 2.4 - ((i * 2.371) % 15.8);
+    if (fx > .05 && fx < 1.72) continue;
+    dummy.position.set(fx, .022 + (i % 4) * .005, fz);
+    dummy.rotation.set((i % 5 - 2) * .12, i * 1.4, (i % 3 - 1) * .12);
+    dummy.scale.setScalar(.75 + (i % 4) * .28);
+    dummy.updateMatrix();
+    wildflowers.setMatrixAt(i, dummy.matrix);
+    wildflowers.setColorAt(i, cTmp.set(flowerColors[i % flowerColors.length]));
+  }
+  wildflowers.instanceMatrix.needsUpdate = true;
+  if (wildflowers.instanceColor) wildflowers.instanceColor.needsUpdate = true;
+  world.add(wildflowers);
+
+  // 5. Cheerful red-and-white striped wooden peach harvest stand (visible in July!)
+  const stand = new THREE.Group();
+  stand.position.set(-2.72, 0, -2.05);
+  stand.rotation.y = .34;
+  rbox(stand, [1.85, .86, .88], [0, .43, 0], pbr.materials.fence, .02);
+  rbox(stand, [1.96, .08, .98], [0, .89, 0], esm("#ffe7bd", .65), .02);
+  for (const sx of [-.84, .84]) {
+    rbox(stand, [.09, 1.98, .09], [sx, .99, -.36], postMat, .012);
+    rbox(stand, [.09, 1.78, .09], [sx, .89, .36], postMat, .012);
+  }
+  // Bold red-and-white striped awning slats
+  const redStripe = esm("#e63935", .6);
+  const whiteStripe = esm("#fff7ea", .6);
+  for (let i = 0; i < 8; i++) {
+    const slat = rbox(stand, [.24, .06, 1.12], [-.84 + i * .24, 1.92, 0], i % 2 ? whiteStripe : redStripe, .01);
+    slat.rotation.x = .24;
+  }
+  world.add(stand);
+
+  return (night: boolean, july: boolean, freezeHit: number) => {
+    const lit = night ? 1.8 : july ? 0 : .7;
+    bulbMat.emissiveIntensity = night ? 1.8 : july ? .05 : .8;
+    lanternLights.forEach(l => { l.intensity = lit; });
+    stand.visible = july;
+    // Thermometer mercury drops smoothly from 85% height to 16% height and shifts crimson -> icy cyan on freeze hit
+    const level = july ? .92 : night ? THREE.MathUtils.lerp(.72, .16, freezeHit) : .34;
+    tube.scale.y = level;
+    tube.position.y = .93 + .22 * level;
+    const coldMix = july ? 0 : night ? freezeHit : .55;
+    mercMat.color.copy(mercWarm).lerp(mercCold, coldMix);
+    mercMat.emissive.copy(mercMat.color);
+    mercMat.emissiveIntensity = night ? .65 : .25;
+  };
 }
 
 function fence(world: THREE.Group, pbr: PbrBundle) {
@@ -130,11 +261,10 @@ function waterWorks(world: THREE.Group) {
     return wheel;
   };
   const wheel = createValve(VALVE);
-  const rivalWheel = createValve(RIVAL_VALVE);
+  createValve(RIVAL_VALVE);
   rod(world, [.73, .031, -.39], [VALVE[0], .031, VALVE[2] - .1], .031, black);
   rod(world, [.73, .031, -.39], [-.76, .031, -1.58], .028, black);
   rod(world, [3.44, .031, -.59], [RIVAL_VALVE[0], .031, RIVAL_VALVE[2] - .1], .029, black);
-  rod(world, [CHECK[0], CHECK[1], CHECK[2]], [CHECK[0] + .12, CHECK[1], CHECK[2]], .031, brass);
 
   const frost = new THREE.MeshPhysicalMaterial({color: "#dbe8eb", roughness: .18, clearcoat: .9,
     transparent: true, opacity: .48, depthWrite: false});
@@ -163,34 +293,51 @@ function waterWorks(world: THREE.Group) {
     if (i < wetRows) world.add(frozen);
     return {head, frozen};
   });
-  const count = 106;
+  const count = 192;
   const data = new Float32Array(sprinklers.length * count * 6);
+  const droplets = new Float32Array(sprinklers.length * count * 3);
   const geo = new THREE.BufferGeometry();
   const positions = new THREE.BufferAttribute(data, 3).setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute("position", positions);
   const streams = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
-    color: "#d1ecf3", transparent: true, opacity: .54, depthWrite: false, fog: true,
+    color: "#d8f5ff", transparent: true, opacity: .72, depthWrite: false, fog: true,
   }));
   streams.layers.set(NOINK);
   streams.frustumCulled = false;
   world.add(streams);
+  const sprayGeo = new THREE.BufferGeometry();
+  const sprayPositions = new THREE.BufferAttribute(droplets, 3).setUsage(THREE.DynamicDrawUsage);
+  sprayGeo.setAttribute("position", sprayPositions);
+  const mistCanvas = document.createElement("canvas");
+  mistCanvas.width = mistCanvas.height = 32;
+  const mistCtx = mistCanvas.getContext("2d")!;
+  const gradient = mistCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gradient.addColorStop(0, "#ffffff");
+  gradient.addColorStop(.22, "#c4c4c4");
+  gradient.addColorStop(1, "#000000");
+  mistCtx.fillStyle = gradient;
+  mistCtx.fillRect(0, 0, 32, 32);
+  const spray = new THREE.Points(sprayGeo, new THREE.PointsMaterial({
+    color: "#b5e1ff", size: .093, alphaMap: new THREE.CanvasTexture(mistCanvas),
+    transparent: true, opacity: .60, depthWrite: false,
+  }));
+  spray.layers.set(NOINK);
+  spray.frustumCulled = false;
+  world.add(spray);
 
-  const makeGrip = (wheelObject: THREE.Group): V3 => {
-    const angle = wheelObject.rotation.z + 2.77;
+  const makeGrip = (wheelObject: THREE.Group, phase = 2.77): V3 => {
+    const angle = wheelObject.rotation.z + phase;
     return [wheelObject.position.x + .148 * Math.cos(angle), wheelObject.position.y + .148 * Math.sin(angle),
       wheelObject.position.z + .025];
   };
   return {
-    grip: () => makeGrip(wheel),
-    rivalGrip: () => makeGrip(rivalWheel),
-    update(t: number, first: number, last: number, glaze: number) {
-      wheel.rotation.z = -.9 * ramp(t, .08, 1.72) - 1.17 * ramp(t, 3.01, 4.94);
-      // He opened his valve before she woke, then gives it a last turn as the camera arrives.
-      rivalWheel.rotation.z = -.9 * ramp(t, 53.30, 54.30) - 1.2 * ramp(t, 56.90, 58.40);
-      streams.visible = first > 0 || last > 0;
+    grip: (phase?: number) => makeGrip(wheel, phase),
+    update(t: number, flow: number, glaze: number) {
+      wheel.rotation.z = -.67 * ramp(t, .24, 2.21) - 1.27 * ramp(t, 12.34, FULL_PRESSURE);
+      spray.visible = streams.visible = flow > 0;
       frost.opacity = .48 * glaze;
       sprinklers.forEach(([x, y, z], index) => {
-        const active = index < wetRows ? first : last;
+        const active = index < wetRows ? flow : 0;
         const clock = t * (.99 + index * .095) + index * 2.14;
         const {head, frozen} = heads[index];
         head.rotation.y = -clock;
@@ -199,13 +346,13 @@ function waterWorks(world: THREE.Group) {
         if (!streams.visible) return;
         for (let i = 0; i < count; i++) {
           const age = (t * 1.42 + i * .618034) % 1;
-          const secondary = i >= 70;
-          const spread = Math.sin(i * 23.2) * (secondary ? .46 : .07);
+          const secondary = i >= 92;
+          const spread = Math.sin(i * 23.2) * (secondary ? .60 : .055);
           const a = clock - age * .69 + spread + (secondary ? 2.65 : 0);
           const force = ((secondary ? .61 : .92) + (i % 9) * .057) * active;
           const dx = Math.cos(a) * force;
           const dz = Math.sin(a) * force;
-          const len = secondary ? .013 : .021 + (i % 5) * .008;
+          const len = secondary ? .010 : .024 + (i % 5) * .010;
           const offset = (index * count + i) * 6;
           const fall = (p: number) => y + p * (secondary ? .73 : 1.85) - p * p * (secondary ? 3.6 : 4.45);
           const visible = active > .04 && fall(age) > .016;
@@ -215,9 +362,13 @@ function waterWorks(world: THREE.Group) {
           data[offset + 3] = x + dx * (age + len) * 3.8;
           data[offset + 4] = visible ? Math.max(.01, fall(age + len)) : -1;
           data[offset + 5] = z + dz * (age + len) * 3.8;
+          droplets[offset / 2] = data[offset] + Math.sin(i * 12.7) * (secondary ? .062 : .014);
+          droplets[offset / 2 + 1] = data[offset + 1];
+          droplets[offset / 2 + 2] = data[offset + 2] + Math.cos(i * 8.9) * (secondary ? .062 : .014);
         }
       });
       positions.needsUpdate = true;
+      sprayPositions.needsUpdate = true;
     },
   };
 }
@@ -251,64 +402,32 @@ function waterOnGround(parent: THREE.Group) {
   };
 }
 
-function bedAndWindow(parent: THREE.Group, pbr: PbrBundle) {
-  const g = new THREE.Group();
-  g.position.set(ROOM_X, 0, ROOM_Z);
-  parent.add(g);
-  const linen = esm("#e7d7c3", .92);
-  const green = esm("#617d68", .89);
-  const plank = pbr.materials.fence;
-  rbox(g, [6.8, .12, 6.0], [0, -.06, 0], pbr.materials.floor, .008);
-  const wall = pbr.materials.wall;
-  const back = -1.85;
-  const left = -.01, right = 2.15, bottom = 1.22, top = 2.77;
-  rbox(g, [left + 3.45, 3.8, .17], [(left - 3.45) / 2, 1.90, back], wall, .015);
-  rbox(g, [3.45 - right, 3.8, .17], [(right + 3.45) / 2, 1.90, back], wall, .015);
-  rbox(g, [right - left, bottom, .17], [(left + right) / 2, bottom / 2, back], wall, .015);
-  rbox(g, [right - left, 3.8 - top, .17], [(left + right) / 2, (3.8 + top) / 2, back], wall, .015);
-  rbox(g, [.13, 3.8, 4.2], [3.43, 1.89, .17], wall, .01);
-  rbox(g, [6.9, .12, .1], [0, .08, -1.74], plank, .014);
-  for (const x of [left, right]) {
-    rbox(g, [.077, top - bottom + .12, .25], [x, (top + bottom) / 2, back], plank, .013);
+function landscape(parent: THREE.Group, pbr: PbrBundle) {
+  const heightAt = (x: number, z: number) => {
+    const edge = Math.hypot(x * .83, z + 2);
+    const hills = 2.75 + 1.2 * Math.sin(x * .20 + z * .071) + .92 * Math.sin(x * .095 - z * .22);
+    return -.055 + ramp(edge, 14, 29) * hills;
+  };
+  const land = new THREE.PlaneGeometry(156, 148, 100, 96);
+  land.rotateX(-Math.PI / 2).translate(0, 0, -17);
+  const points = land.getAttribute("position");
+  for (let i = 0; i < points.count; i++) points.setY(i, heightAt(points.getX(i), points.getZ(i)));
+  land.computeVertexNormals();
+  const finish = esm("#47534f", .97);
+  parent.add(new THREE.Mesh(land, finish));
+  for (let i = 0; i < 21; i++) {
+    const x = -32 + i * 3.15;
+    const z = -23.5 - 4.9 * Math.sin(i * .62);
+    placePbrModel(parent, pbr.models, "shrub_01", {at: [x, heightAt(x, z) - .08, z],
+      height: 1.5 + .86 * Math.sin(i * 2.41) ** 2, rotY: i * 2.19, castShadow: false});
   }
-  for (const y of [bottom, top]) {
-    rbox(g, [right - left + .15, .095, .31], [(left + right) / 2, y, back], plank, .018);
+  if (pbr.models.pine_tree_01) {
+    for (const [x, z, h] of [[-18, -22, 6.2], [-11, -24, 5.4], [-3, -25, 6.6], [6, -24, 5.8], [14, -22, 6.4], [21, -25, 5.6]]) {
+      placePbrModel(parent, pbr.models, "pine_tree_01", {at: [x, heightAt(x, z) - .15, z],
+        height: h, rotY: x * 1.1, castShadow: false});
+    }
   }
-  const glass = new THREE.MeshPhysicalMaterial({color: "#b3d0e1", roughness: .10, metalness: .04,
-    transparent: true, opacity: .14, depthWrite: false, side: THREE.DoubleSide, clearcoat: .7});
-  for (const side of [-1, 1]) {
-    const casement = new THREE.Group();
-    const halfWidth = (right - left) / 2 - .035;
-    const height = top - bottom - .086;
-    casement.position.set(side < 0 ? left + .05 : right - .05, (bottom + top) / 2, back - .10);
-    casement.rotation.y = -.99 * side;
-    g.add(casement);
-    const mid = -side * halfWidth / 2;
-    for (const y of [-height * .5, height * .5]) rbox(casement, [halfWidth, .049, .055], [mid, y, 0], plank, .008);
-    for (const x of [0, -side * halfWidth]) rbox(casement, [.050, height, .054], [x, 0, 0], plank, .008);
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(halfWidth - .05, height - .045), glass);
-    pane.position.x = mid;
-    casement.add(pane);
-  }
-
-  rbox(g, [1.48, .35, 2.33], [-.52, .29, -.20], plank, .043);
-  rbox(g, [1.47, .16, 2.29], [-.52, .52, -.20], linen, .067);
-  rbox(g, [1.58, 1.10, .13], [-.52, .57, -1.37], plank, .037);
-  rbox(g, [1.08, .18, .50], [-.53, .65, -1.06], linen, .073, 4);
-  rbox(g, [1.51, .16, 1.39], [-.52, .63, .23], green, .061, 4, false);
-  for (let i = 0; i < 10; i++) {
-    rbox(g, [.022, .013, 1.34], [-1.18 + i * .145, .714, .23], esm(i % 2 ? "#879f83" : "#aec39a"), .004, 1, false);
-  }
-  rbox(g, [.44, .67, .55], [-1.70, .34, -.90], plank, .03);
-  const lampMat = new THREE.MeshStandardMaterial({color: "#f8c87e", emissive: "#f0a456", emissiveIntensity: 1.04});
-  rod(g, [-1.7, .68, -.9], [-1.7, 1.05, -.9], .024, esm("#8d683c", .34, .58));
-  const shade = new THREE.Mesh(new THREE.CylinderGeometry(.125, .24, .25, 30), lampMat);
-  shade.position.set(-1.7, 1.075, -.9);
-  g.add(shade);
-  const lamp = new THREE.PointLight("#ffc487", 4.2, 5.4, 1.45);
-  lamp.position.set(-1.7, 1.01, -.88);
-  g.add(lamp);
-  return {g, lamp};
+  return finish;
 }
 
 function crate(world: THREE.Group, pbr: PbrBundle, at: V3, fruitCount: number) {
@@ -333,10 +452,299 @@ function crate(world: THREE.Group, pbr: PbrBundle, at: V3, fruitCount: number) {
   return g;
 }
 
+type FallingPeach = {
+  startAt: number; hitAt: number; hit: V3; vel: V3; landY: number;
+  driftX: number; size: number; bonkDir?: -1 | 1;
+};
+
+const PEACH_DROPS: readonly FallingPeach[] = [
+  {startAt: 50.56, hitAt: 51.08, hit: [-1.01, 1.45, 1.32], vel: [.95, 1.85, .52], landY: .24, driftX: -.06, size: .19, bonkDir: 1},
+  {startAt: 50.92, hitAt: 51.45, hit: [-1.20, 1.06, 1.32], vel: [-.92, 1.45, .24], landY: .09, driftX: .07, size: .18, bonkDir: -1},
+  {startAt: 51.34, hitAt: 51.88, hit: [-1.03, 1.45, 1.33], vel: [.88, 1.95, .48], landY: .24, driftX: .05, size: .20, bonkDir: 1},
+  {startAt: 51.66, hitAt: 52.24, hit: [-.56, .27, 1.70], vel: [.18, .98, .10], landY: .22, driftX: -.04, size: .18},
+  {startAt: 51.96, hitAt: 52.50, hit: [-.98, 1.43, 1.32], vel: [-.90, 1.85, .36], landY: .09, driftX: -.06, size: .19, bonkDir: -1},
+  {startAt: 52.26, hitAt: 52.86, hit: [-1.42, .10, 1.50], vel: [-.34, 1.22, .20], landY: .09, driftX: .05, size: .18},
+  {startAt: 52.58, hitAt: 53.12, hit: [-.96, 1.42, 1.33], vel: [.92, 1.90, .46], landY: .24, driftX: .06, size: .20, bonkDir: 1},
+  {startAt: 52.90, hitAt: 53.44, hit: [-1.18, 1.05, 1.33], vel: [-.88, 1.40, .32], landY: .09, driftX: -.05, size: .18, bonkDir: -1},
+  {startAt: 53.16, hitAt: 53.70, hit: [-.97, 1.43, 1.34], vel: [.84, 1.92, .48], landY: .24, driftX: .04, size: .19, bonkDir: 1},
+  {startAt: 53.38, hitAt: 53.96, hit: [-.36, .26, 1.62], vel: [.24, 1.05, .18], landY: .20, driftX: -.05, size: .18},
+  {startAt: 53.60, hitAt: 54.14, hit: [-1.00, 1.44, 1.33], vel: [-.86, 1.95, .38], landY: .09, driftX: -.06, size: .20, bonkDir: -1},
+  {startAt: 53.84, hitAt: 54.42, hit: [-.18, .10, 1.48], vel: [.40, 1.18, .22], landY: .09, driftX: .05, size: .18},
+  {startAt: 54.04, hitAt: 54.58, hit: [-1.01, 1.44, 1.33], vel: [.90, 1.85, .46], landY: .24, driftX: .05, size: .19, bonkDir: 1},
+];
+
+function fallingPeaches(world: THREE.Group, pbr: PbrBundle) {
+  const g = 10.5;
+  const v0 = 1.1;
+  const items = PEACH_DROPS.map((drop, i) => ({
+    drop,
+    spin: [(i % 2 ? 1 : -1) * (4.8 + (i % 3) * 1.4), (i % 3 ? -1 : 1) * (3.6 + (i % 4) * 1.1)],
+    mesh: placePbrModel(world, pbr.models, "peach", {
+      height: drop.size, rotY: i * 1.1, ground: false, castShadow: true,
+    }),
+  }));
+  return {
+    update(visible: boolean, t: number) {
+      let headBump = 0;
+      let bodyBump = 0;
+      for (const {drop, spin, mesh} of items) {
+        if (!visible || t < drop.startAt) {
+          mesh.visible = false;
+          continue;
+        }
+        mesh.visible = true;
+        const duration = drop.hitAt - drop.startAt;
+        const dropH = v0 * duration + .5 * g * duration * duration;
+        if (t < drop.hitAt) {
+          const dt = t - drop.startAt;
+          const u = dt / duration;
+          mesh.position.set(
+            drop.hit[0] - drop.driftX * (1 - u),
+            drop.hit[1] + dropH - (v0 * dt + .5 * g * dt * dt),
+            drop.hit[2],
+          );
+          mesh.rotation.set(dt * spin[0] * .45, dt * 1.6, dt * spin[1] * .45);
+          continue;
+        }
+        const s = t - drop.hitAt;
+        if (drop.bonkDir && s < .28) {
+          const env = Math.exp(-11 * s) * Math.sin(s * 24);
+          headBump += -13 * env * drop.bonkDir;
+          bodyBump += 4.2 * env * drop.bonkDir;
+        }
+        const [vx, vy, vz] = drop.vel;
+        const dh = Math.max(0, drop.hit[1] - drop.landY);
+        const s1 = (vy + Math.sqrt(vy * vy + 2 * g * dh)) / g;
+        if (s <= s1) {
+          mesh.position.set(
+            drop.hit[0] + vx * s,
+            drop.hit[1] + vy * s - .5 * g * s * s,
+            drop.hit[2] + vz * s,
+          );
+          mesh.rotation.set(s * spin[0], s * 2.4, s * spin[1]);
+        } else {
+          const vy2 = .26 * Math.sqrt(vy * vy + 2 * g * dh);
+          const s2 = 2 * vy2 / g;
+          const u = Math.min(s - s1, s2);
+          mesh.position.set(
+            drop.hit[0] + vx * s1 + vx * .42 * u,
+            drop.landY + vy2 * u - .5 * g * u * u,
+            drop.hit[2] + vz * s1 + vz * .42 * u,
+          );
+          mesh.rotation.set(s1 * spin[0] + u * spin[0] * .5, (s1 + u) * 2.1, s1 * spin[1] + u * spin[1] * .5);
+        }
+      }
+      return {headBump, bodyBump};
+    },
+  };
+}
+
+function freezeFront(world: THREE.Group) {
+  const puffCanvas = document.createElement("canvas");
+  puffCanvas.width = puffCanvas.height = 64;
+  const ctx = puffCanvas.getContext("2d")!;
+  const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+  grad.addColorStop(0, "rgba(235, 248, 255, 1)");
+  grad.addColorStop(.45, "rgba(210, 238, 255, .62)");
+  grad.addColorStop(1, "rgba(180, 224, 255, 0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  const puffTex = new THREE.CanvasTexture(puffCanvas);
+
+  // Swirling frost crystals & wind-driven flurry across the orchard
+  const flakeCount = 260;
+  const flakePos = new Float32Array(flakeCount * 3);
+  const flakeGeo = new THREE.BufferGeometry();
+  const flakeAttr = new THREE.BufferAttribute(flakePos, 3).setUsage(THREE.DynamicDrawUsage);
+  flakeGeo.setAttribute("position", flakeAttr);
+  const flakeMat = new THREE.PointsMaterial({
+    color: "#e8f7ff", size: .11, map: puffTex,
+    transparent: true, opacity: 0, depthWrite: false,
+  });
+  const flakes = new THREE.Points(flakeGeo, flakeMat);
+  flakes.layers.set(NOINK);
+  flakes.frustumCulled = false;
+  world.add(flakes);
+
+  // Crisp pale ice-blue wind streaks sweeping across frame during the sudden cold snap
+  const streakCount = 62;
+  const streakPos = new Float32Array(streakCount * 6);
+  const streakGeo = new THREE.BufferGeometry();
+  const streakAttr = new THREE.BufferAttribute(streakPos, 3).setUsage(THREE.DynamicDrawUsage);
+  streakGeo.setAttribute("position", streakAttr);
+  const streakMat = new THREE.LineBasicMaterial({
+    color: "#cceeff", transparent: true, opacity: 0, depthWrite: false,
+  });
+  const streaks = new THREE.LineSegments(streakGeo, streakMat);
+  streaks.layers.set(NOINK);
+  streaks.frustumCulled = false;
+  world.add(streaks);
+
+  // Stray pink petals whipped off the blossoms by the freeze gust
+  const petalCount = 26;
+  const petalGeo = new THREE.PlaneGeometry(.055, .036);
+  const petalMat = new THREE.MeshStandardMaterial({color: "#ffcce0", side: THREE.DoubleSide, roughness: .6});
+  const petals = Array.from({length: petalCount}, () => {
+    const m = new THREE.Mesh(petalGeo, petalMat);
+    m.visible = false;
+    world.add(m);
+    return m;
+  });
+
+  // Visible frosty breath puffs from the neighbor (on freeze hit) and farmer (when panning back)
+  type BreathCue = {start: number; dur: number; origin: V3; dir: V3};
+  const breathCues: readonly BreathCue[] = [
+    {start: 9.48, dur: 1.00, origin: [2.64, 1.14, 1.00], dir: [-.38, .12, .14]},
+    {start: 10.22, dur: .90, origin: [2.64, 1.14, 1.00], dir: [-.42, .11, .14]},
+    {start: 11.28, dur: .90, origin: [-.01, 1.15, 1.62], dir: [.36, .14, .14]},
+  ];
+  const breaths = breathCues.map(cue => ({
+    cue,
+    puffs: Array.from({length: 4}, () => {
+      const mat = new THREE.SpriteMaterial({map: puffTex, transparent: true, opacity: 0, depthWrite: false});
+      const sprite = new THREE.Sprite(mat);
+      sprite.layers.set(NOINK);
+      sprite.visible = false;
+      world.add(sprite);
+      return {sprite, mat};
+    }),
+  }));
+
+  const hash = (n: number) => {
+    const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  };
+
+  return (night: boolean, t: number, freezeHit: number, gust: number) => {
+    const active = night && t >= FREEZE_START - .05;
+    flakes.visible = active && freezeHit > .01;
+    streaks.visible = active && gust > .02;
+
+    if (flakes.visible) {
+      flakeMat.opacity = Math.min(.88, .28 * freezeHit + .56 * gust);
+      const speed = 1.45 + 4.4 * gust;
+      for (let i = 0; i < flakeCount; i++) {
+        const s1 = hash(i + 1), s2 = hash(i + 301), s3 = hash(i + 601);
+        const spanX = 11.5;
+        const x = -4.2 + (((s1 * spanX) + (t - FREEZE_START) * speed * (.75 + .55 * s2)) % spanX + spanX) % spanX;
+        const y = .18 + (((s2 * 3.8) - (t - FREEZE_START) * (.48 + .35 * s3) + .16 * Math.sin(t * 5.2 + i)) % 3.8 + 3.8) % 3.8;
+        const z = -2.2 + s3 * 5.4;
+        flakePos[i * 3] = x;
+        flakePos[i * 3 + 1] = y;
+        flakePos[i * 3 + 2] = z;
+      }
+      flakeAttr.needsUpdate = true;
+    }
+
+    if (streaks.visible) {
+      streakMat.opacity = .74 * gust;
+      for (let i = 0; i < streakCount; i++) {
+        const s1 = hash(i + 901), s2 = hash(i + 1201), s3 = hash(i + 1501);
+        const spanX = 10.5;
+        const x = -3.8 + (((s1 * spanX) + (t - FREEZE_START) * (6.2 + 3.2 * s2)) % spanX + spanX) % spanX;
+        const y = .45 + s2 * 2.85 + .14 * Math.sin(t * 6.5 + i);
+        const z = -1.6 + s3 * 4.8;
+        const len = (.48 + .55 * s3) * (.55 + .45 * gust);
+        const dy = -.10 * len;
+        const o = i * 6;
+        streakPos[o] = x - len;
+        streakPos[o + 1] = y - dy;
+        streakPos[o + 2] = z;
+        streakPos[o + 3] = x;
+        streakPos[o + 4] = y;
+        streakPos[o + 5] = z;
+      }
+      streakAttr.needsUpdate = true;
+    }
+
+    const showPetals = active && gust > .05;
+    petals.forEach((m, i) => {
+      m.visible = showPetals;
+      if (!showPetals) return;
+      const s1 = hash(i + 1801), s2 = hash(i + 2101), s3 = hash(i + 2401);
+      const dt = t - FREEZE_START;
+      const spanX = 9.5;
+      const x = -2.5 + (((s1 * spanX) + dt * (2.8 + 2.4 * s2)) % spanX + spanX) % spanX;
+      const y = .35 + (((s2 * 2.6) - dt * (.35 + .25 * s3) + .18 * Math.sin(t * 7 + i * 2.1)) % 2.6 + 2.6) % 2.6;
+      const z = -.8 + s3 * 3.4;
+      m.position.set(x, y, z);
+      m.rotation.set(t * (5 + s1 * 4) + i, t * (4 + s2 * 3), t * 3.5);
+    });
+
+    for (const {cue, puffs} of breaths) {
+      const age = t - cue.start;
+      puffs.forEach(({sprite, mat}, idx) => {
+        const local = age - idx * .09;
+        if (!night || local < 0 || local > cue.dur) {
+          sprite.visible = false;
+          return;
+        }
+        const u = local / cue.dur;
+        sprite.visible = true;
+        const drift = u * (.9 + idx * .12);
+        sprite.position.set(
+          cue.origin[0] + cue.dir[0] * drift + gust * .38 * u * u,
+          cue.origin[1] + cue.dir[1] * drift + .06 * Math.sin(u * 6 + idx),
+          cue.origin[2] + cue.dir[2] * drift,
+        );
+        const s = .065 + .24 * Math.pow(u, .70) + idx * .02;
+        sprite.scale.set(s * 1.3, s, 1);
+        mat.opacity = Math.sin(Math.PI * Math.min(1, u)) * .48 * (1 - u * .35);
+      });
+    }
+  };
+}
+
+function buyoutOffer(parent: THREE.Group) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 400;
+  const paint = canvas.getContext("2d")!;
+  paint.fillStyle = "#f4e7cb";
+  paint.fillRect(0, 0, 512, 400);
+  paint.strokeStyle = "#705949";
+  paint.lineWidth = 5;
+  paint.strokeRect(26, 22, 458, 355);
+  paint.fillStyle = "#35302b";
+  paint.font = "bold 60px Georgia";
+  paint.fillText("BUYOUT", 68, 113);
+  paint.fillText("OFFER", 68, 179);
+  paint.fillStyle = "#8a7566";
+  for (let i = 0; i < 4; i++) paint.fillRect(68, 216 + i * 21, 300 - (i % 2) * 62, 5);
+  paint.fillRect(65, 324, 166, 4);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(.55, .43, 14, 10),
+    new THREE.MeshStandardMaterial({map: texture, side: THREE.DoubleSide, roughness: .92}));
+  paper.castShadow = true;
+  const grip = new THREE.Group();
+  paper.geometry.translate(-.259, .04, 0);
+  grip.add(paper);
+  parent.add(grip);
+  const positions = paper.geometry.getAttribute("position");
+  return (visible: boolean, heldAt: V3, unfolded: number, crumpled: boolean, t: number) => {
+    grip.visible = visible;
+    if (!visible) return;
+    grip.position.set(...heldAt);
+    grip.rotation.set(.04 * Math.sin(t * 20) * unfolded, -.26 + .19 * unfolded,
+      crumpled ? .67 : .49 * (1 - unfolded) + .10 * Math.sin(t * 17) * unfolded);
+    paper.scale.set(crumpled ? .40 : .52 + .48 * unfolded, crumpled ? .72 : .65 + .35 * unfolded, 1);
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i), y = positions.getY(i);
+      const bend = crumpled ? .049 * Math.sin(x * 44 + y * 24) :
+        .044 * (x * x * 4) * Math.sin(t * 18 + x * 7) * unfolded;
+      positions.setZ(i, bend);
+    }
+    positions.needsUpdate = true;
+    paper.geometry.computeVertexNormals();
+  };
+}
+
 export function buildOrchard(pbr: PbrBundle) {
   const root = new THREE.Group();
   const orchard = new THREE.Group();
   root.add(orchard);
+  const distantLand = landscape(orchard, pbr);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(64, 58), pbr.materials.grass);
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, -.015, -9);
@@ -348,23 +756,38 @@ export function buildOrchard(pbr: PbrBundle) {
   path.receiveShadow = true;
   orchard.add(path);
   const grass = addInstancedGrass(orchard, {
-    count: 1850, xRange: [-8.5, 9], zRange: [-14, 3], scaleRange: [.38, .97], seed: 938,
+    count: 3900, xRange: [-8.5, 9], zRange: [-14, 3], scaleRange: [.24, .67], seed: 938,
     exclude: (x, z) => (x > .07 && x < 1.65) || (z > -.7 && Math.abs(x - 2.55) < .48),
   });
-  // Ground the camera crosses after it leaves the bedroom window; only shown in the final scene so the
-  // earlier low cameras keep their clear foreground.
-  const windowGrass = addInstancedGrass(orchard, {
-    count: 520, xRange: [1.75, 6.4], zRange: [2.6, 7.3], scaleRange: [.38, .92], seed: 417,
-    exclude: (x, z) => Math.abs(x - 2.23) < .2 || (z < 3.1 && x < 2.6),
-  });
-  const windowGrassMaterial = windowGrass.material as THREE.MeshStandardMaterial;
-  const palePath = new THREE.Color("#a4aa87");
+  const palePath = new THREE.Color("#68b44e");
+  const frostedGrass = new THREE.Color("#5da6d4");
+  const warmNightKey = new THREE.Color("#bfd4ff");
+  const coldNightKey = new THREE.Color("#6ec2ff");
+  const warmNightFill = new THREE.Color("#cadbff");
+  const coldNightFill = new THREE.Color("#96e2ff");
+  const warmNightHemi = new THREE.Color("#9ab6f5");
+  const coldNightHemi = new THREE.Color("#7ac2ff");
+  const skyTopWarm = new THREE.Color("#071454");
+  const skyTopCold = new THREE.Color("#041454");
+  const skyMidWarm = new THREE.Color("#183cb0");
+  const skyMidCold = new THREE.Color("#0e469e");
+  const skyHorWarm = new THREE.Color("#3c6fe3");
+  const skyHorCold = new THREE.Color("#3ca2e8");
+  const skyTmp = new THREE.Color();
+  const landWarm = new THREE.Color("#2b4f4a");
+  const landCold = new THREE.Color("#1f4868");
   const grassMaterial = grass.material as THREE.MeshStandardMaterial;
-  const summerGrass = new THREE.Color("#d5e8a6");
+  const summerGrass = new THREE.Color("#52cf40");
   fence(orchard, pbr);
-  const houseGlass = house(orchard, pbr);
+  const houseWindows = house(orchard, pbr, [-6.65, 0, -14.2]);
+  const updateProps = orchardProps(orchard, pbr);
   for (const [x, z, h] of [[-7.1,-5,.78],[-3.8,-7.8,.67],[6.9,-8.5,.92],[.1,-9.1,.70],[-5.5,-1.9,.54]]) {
     placePbrModel(orchard, pbr.models, "shrub_01", {at: [x, 0, z], height: h, rotY: x, castShadow: false});
+  }
+  if (pbr.models.fern_02) {
+    for (const [x, z, h] of [[-2.55, 1.35, .52], [2.42, .12, .48], [2.38, -2.6, .54], [-3.1, -.45, .56], [4.6, 1.65, .50]]) {
+      placePbrModel(orchard, pbr.models, "fern_02", {at: [x, 0, z], height: h, rotY: x * 2, castShadow: false});
+    }
   }
   for (const [x, z, h] of [[-2.81, 1.7, .36], [2.34,-1.6,.27], [5.10,1.87,.35],[-3.2,-2.1,.29]]) {
     placePbrModel(orchard, pbr.models, "boulder_01", {at: [x, .006, z], height: h, rotY: x});
@@ -381,7 +804,7 @@ export function buildOrchard(pbr: PbrBundle) {
   const irrigation = waterWorks(orchard);
   const wetGround = waterOnGround(orchard);
   const crates = [crate(orchard, pbr, [-.48, .01, 1.66], 5), crate(orchard, pbr, [-1.88, .01, 1.22], 6),
-    crate(orchard, pbr, [-1.88, .245, 1.22], 5), crate(orchard, pbr, [2.92, .01, .98], 2)];
+    crate(orchard, pbr, [-1.88, .245, 1.22], 5), crate(orchard, pbr, [2.92, .01, .98], 1)];
 
   const farmerSpec = {seed: 32, outfit: {style: "overalls" as const, primary: "#486a79", secondary: "#bd5749"},
     headgear: {hair: "bun" as const, hairColor: "#321e27", hairClip: "#dc884f"}};
@@ -391,10 +814,6 @@ export function buildOrchard(pbr: PbrBundle) {
     headgear: {hair: "tuft", hairColor: "#382a23", hat: "baseball_cap", hatColor: "#9a5437"}, mustache: "stubble",
   }, {scale: 1.05});
   orchard.add(farmer.root, rival.root);
-  const room = bedAndWindow(root, pbr);
-  const inBed = new StickActor({...farmerSpec, outfit: {style: "sweater", primary: "#b75952"}}, {scale: .91});
-  root.add(inBed.root);
-
   const sky = createStylizedSky();
   root.add(sky.mesh);
   const hemi = new THREE.HemisphereLight("#a7c1ec", "#584958", 1);
@@ -409,29 +828,17 @@ export function buildOrchard(pbr: PbrBundle) {
   const fill = new THREE.DirectionalLight("#f2a57c", .7);
   fill.position.set(6, 3, -9);
   root.add(fill);
-  const torch = new THREE.SpotLight("#ffe1b4", 0, 6.1, .40, .72, 1.35);
-  const torchTarget = new THREE.Object3D();
-  torch.target = torchTarget;
-  orchard.add(torch, torchTarget);
-  const beam = addLightShaft(orchard, {from: [0, 0, 0], to: [0, -1, 0], rTop: .022, rBot: .38,
-    color: "#ffe1b4", opacity: .09});
-  const down = new THREE.Vector3(0, -1, 0);
-  const beamDirection = new THREE.Vector3();
+  const coatLightOffset = new THREE.Vector3(.34, .42, .44);
 
   const branchTip = new THREE.Vector3(...BRANCH_TIP);
+  const blossom = new THREE.Vector3();
+  const hangingFruit = new THREE.Vector3();
   const fog = new THREE.Fog("#1b2a43", 6.2, 30);
   const picked = placePbrModel(orchard, pbr.models, "peach", {height: .181, ground: false, castShadow: true});
-  const torchBody = new THREE.Group();
-  const torchMetal = esm("#444656", .36, .6);
-  const torchLens = new THREE.MeshStandardMaterial({color: "#fff0c8", emissive: "#ffd78b", emissiveIntensity: .66});
-  rod(torchBody, [0, 0, -.093], [0, 0, .055], .036, torchMetal, 14);
-  rod(torchBody, [0, 0, .032], [0, 0, .085], .048, torchMetal, 14);
-  rod(torchBody, [0, 0, .084], [0, 0, .092], .039, torchLens, 16);
-  orchard.add(torchBody);
   const focalBranch = new THREE.Vector3(1.03, .202, .27);
   const lightOnCoat = new THREE.PointLight("#ffe1be", 0, 4.7, 1.8);
   orchard.add(lightOnCoat);
-  const showBranchHighlights = branchHighlights(orchard);
+  const showBlossomEffects = blossomEffects(orchard);
   const waterFinish = new THREE.MeshPhysicalMaterial({
     color: "#eff9f6", roughness: .085, clearcoat: .67, transmission: .96,
     ior: 1.33, thickness: .021, envMapIntensity: .94,
@@ -443,162 +850,220 @@ export function buildOrchard(pbr: PbrBundle) {
     return bead;
   });
 
+  const debris = brokenLimbs(orchard, pbr.materials.bark);
+  const dryBlossom = makeDryBlossom(orchard, pbr.materials.bark);
+  const offer = buyoutOffer(orchard);
+  const peachRain = fallingPeaches(orchard, pbr);
+  const updateFreeze = freezeFront(orchard);
+  const kitchenStage = buildKitchenStage(root, pbr);
+
   return {
     root,
     update(cam: THREE.PerspectiveCamera, scene: THREE.Scene, t: number) {
-      const reached = (seconds: number) => t * FPS >= Math.round(seconds * FPS);
-      const july = reached(34.53) && !reached(43.41);
-      const bedroom = reached(53.02);
-      const explanation = reached(43.41) && !reached(53.02);
-      const dawn = reached(30.97) && !reached(34.53);
-      room.g.visible = bedroom;
-      inBed.root.visible = bedroom;
-      key.target.position.set(0, .4, 0);
-      key.position.set(key.target.position.x - 4.8, 7.8, july ? -4.2 : 5.4);
-      key.shadow.autoUpdate = true;
-      hemi.color.set(july ? "#bddeff" : dawn ? "#efc9ad" : "#c1d3ea");
-      hemi.groundColor.set(july ? "#73694d" : "#5e5561");
-      hemi.intensity = july ? 1.82 : dawn ? 1.55 : 1.61;
-      key.color.set(july ? "#ffdfad" : dawn ? "#ffdfbc" : "#c5d9f6");
-      key.intensity = july ? 2.72 : dawn ? 2.72 : 2.29;
-      fill.color.set(july ? "#a1c9ff" : "#f5bd90");
-      fill.intensity = july ? .55 : dawn ? .73 : .77;
-      const skyPreset = july ? SKY_PRESETS.day : dawn ? SKY_PRESETS.dawn : SKY_PRESETS.night;
-      fog.color.copy(sky.update(cam, t, skyPreset));
-      scene.background = fog.color;
-      fog.near = july ? 12 : 7;
-      fog.far = july ? 50 : 38;
-      scene.fog = fog;
-      scene.environmentIntensity = july ? .84 : dawn ? .64 : .54;
-      CHAR.uCharTint.value.set(july ? 1 : .96, .98, 1);
-      CHAR.uCharShade.value = .96;
-      CHAR.uGrad.value = .036;
-      houseGlass.emissiveIntensity = july ? .04 : .96;
-      grassMaterial.color.copy(july ? summerGrass : palePath);
-      windowGrass.visible = bedroom;
-      windowGrassMaterial.color.copy(palePath);
-
-      if (bedroom) {
-        const listening = ramp(t, 54.72, 55.47);
-        inBed.pose(cam, {at: [ROOM_X - .53, .26 + .115 * listening, ROOM_Z - .64 + .12 * listening],
-          mode: "sit", hideLegs: true, t, facing: 1, look: listening * .97,
-          lookDown: .25 * (1 - listening), expr: listening > .5 ? "shock" : "deadpan", headTilt: -15 + 18 * listening,
-          leftArm: "table", rightArm: listening > .40 ? "raise" : "rest", showContact: false});
+      const frame = Math.round(t * FPS);
+      const night = frame < Math.round(DAWN * FPS);
+      const july = frame >= Math.round(HARVEST * FPS);
+      const kitchenView = frame >= Math.round(THAW * FPS) && frame < Math.round(EXPLANATION * FPS);
+      const dawn = !night && !july;
+      const orchardView = !kitchenView;
+      orchard.visible = orchardView;
+      sky.mesh.visible = orchardView;
+      kitchenStage.update(cam, kitchenView, t);
+      if (kitchenView) {
+        scene.fog = null;
+        scene.background = new THREE.Color("#ffbe7a");
+        scene.environmentIntensity = .68;
+        hemi.color.set("#ffe4b8");
+        hemi.groundColor.set("#8c5c38");
+        hemi.intensity = 1.55;
+        key.color.set("#ffd28a");
+        key.intensity = 2.2;
+        key.position.set(3, 6, 40);
+        key.target.position.set(0, 1.4, 42);
+        fill.intensity = .5;
+        CHAR.uCharTint.value.set(1, .98, .95);
+        CHAR.uCharShade.value = .96;
+        CHAR.uGrad.value = .036;
+        return;
       }
 
-      const freeze = explanation ? 1 : ramp(t, 8.61, 15.76) * (1 - ramp(t, 31.26, 34.02));
-      const sag = explanation ? 1 : ramp(t, 15.12, 17.87) * (1 - ramp(t, 31.38, 34.02));
-      const farmerWater = explanation ? .89 : ramp(t, 5.03, 5.89) * (1 - ramp(t, 31.52, 33.94));
-      const rivalWater = ramp(t, 53.55, 54.45);
-      heroTree.season(july, freeze, july ? -1.007 : -.94 * sag);
-      rivalTree.season(july, 0, 0);
+      const explanation = t >= EXPLANATION && dawn;
+      const warmed = dawn ? ramp(t, THAW + 2.6, 49.45) : 0;
+      const dryDetail = dawn ? ramp(t, DRY_DETAIL + .35, WET_DETAIL) : 0;
+      const glazing = july ? 0 : night ? ramp(t, 12.66, 18.93) : .97 - .91 * warmed;
+      const freezeHit = night ? ramp(t, FREEZE_START, FREEZE_PEAK) : 0;
+      const freezeGust = night ? ramp(t, FREEZE_START, 9.75) * (1 - .78 * ramp(t, 10.65, 12.10)) : 0;
+
+      key.target.position.set(0, .4, 0);
+      key.position.set(-4.8, 7.8, july ? -4.2 : dawn ? THREE.MathUtils.lerp(4.5, 2.8, warmed) : -3.4);
+      if (night) {
+        hemi.color.copy(warmNightHemi).lerp(coldNightHemi, freezeHit);
+        key.color.copy(warmNightKey).lerp(coldNightKey, freezeHit);
+        fill.color.copy(warmNightFill).lerp(coldNightFill, freezeHit);
+      } else {
+        hemi.color.set(july ? "#a8dbff" : "#f5b0c8");
+        key.color.set(july ? "#ffe2a3" : "#ffc98a");
+        fill.color.set(july ? "#8ec8ff" : "#ff9d6e");
+      }
+      hemi.groundColor.set(july ? "#4d7832" : dawn ? "#785549" : "#2e4166");
+      hemi.intensity = july ? 1.85 : dawn ? 1.58 : 1.12 + .14 * freezeHit;
+      key.intensity = july ? 2.95 : dawn ? 2.82 : 2.55 + .16 * freezeHit;
+      fill.position.set(6, 3, july || dawn ? -9 : 5);
+      fill.intensity = july ? .62 : dawn ? .82 : .80 + .20 * freezeHit;
+      const skyPreset = july ? {
+        ...SKY_PRESETS.day, top: "#0b5ce6", mid: "#3aa4ff", horizon: "#9be4ff", clouds: .58,
+      } : dawn ? {
+        ...SKY_PRESETS.dawn, top: "#333eb8", mid: "#d66aa3", horizon: "#ff9a59", glow: "#ffcf75", glowAmount: 1.0,
+      } : {
+        ...SKY_PRESETS.night,
+        top: `#${skyTmp.copy(skyTopWarm).lerp(skyTopCold, freezeHit).getHexString()}`,
+        mid: `#${skyTmp.copy(skyMidWarm).lerp(skyMidCold, freezeHit).getHexString()}`,
+        horizon: `#${skyTmp.copy(skyHorWarm).lerp(skyHorCold, freezeHit).getHexString()}`,
+        glowAmount: .30 + .10 * freezeHit,
+      };
+      fog.color.copy(sky.update(cam, t, skyPreset));
+      // Push fog far back so the red barn, hillside pines, and vibrant orchard stay crisp instead of washed out!
+      fog.near = july ? 30 : night ? 22 - 3.5 * freezeHit : 26;
+      fog.far = july ? 105 : night ? 78 - 10 * freezeHit : 92;
+      scene.background = fog.color;
+      scene.fog = fog;
+      scene.environmentIntensity = july ? .88 : dawn ? .74 : .58 + .08 * freezeHit;
+      CHAR.uCharTint.value.set(july ? 1 : .97 - .04 * freezeHit, .98, 1);
+      CHAR.uCharShade.value = .96;
+      CHAR.uGrad.value = .036;
+      houseWindows.emissiveIntensity = july ? .05 : dawn ? .65 : 1.35;
+      updateProps(night, july, freezeHit);
+      if (july) grassMaterial.color.copy(summerGrass);
+      else if (night) grassMaterial.color.copy(palePath).lerp(frostedGrass, freezeHit * .78);
+      else grassMaterial.color.copy(palePath).lerp(frostedGrass, (1 - warmed) * .26);
+      if (night) distantLand.color.copy(landWarm).lerp(landCold, freezeHit);
+      else distantLand.color.set(july ? "#3fa139" : "#4c7544");
+
+      const gustSway = freezeGust * .026 * Math.sin(t * 11.5);
+      heroTree.root.rotation.z = gustSway;
+      rivalTree.root.rotation.z = -gustSway * 1.15;
+      const angle = july ? -.99 : dawn ? -.94 + .44 * warmed : -.08 * glazing;
+      heroTree.season(july, glazing, angle);
+      rivalTree.season(july, 0, 0, dryDetail);
       orchardRows.forEach(({tree, watered, distance}) => {
-        const amount = freeze * Math.min(1, .80 + distance * .09);
-        tree.season(july, watered ? amount : 0, 0);
+        const amount = glazing * Math.min(1, .77 + distance * .10);
+        tree.season(july, watered ? amount : 0, 0, watered ? 0 : dryDetail);
+      });
+      updateFreeze(night, t, freezeHit, freezeGust);
+      const gait = dawn ? (t < 32.58 ? inspectDamage : returnToBranch)(t) : undefined;
+      const farmerAt: V3 = gait?.at ?? (july ? [-1.02, 0, 1.24] : OPENING_STANCE);
+      // During dawn, she collects two distinct snapped branches off the grass into a crossed pair
+      // (a thicker forked bough during the crane-in, then a slender blossom twig on "Snapped limbs")
+      // and carries them smoothly out of frame without ever dropping them on screen.
+      const collecting = dawn && t < 27.1;
+      const lift0 = collecting ? ramp(t, 19.65, 20.65) : 0;
+      const lift1 = collecting ? ramp(t, 22.15, 23.25) : 0;
+      const reach1 = collecting ? ramp(t, 21.35, 22.10) * (1 - ramp(t, 22.25, 23.25)) : 0;
+      const bendDown = collecting
+        ? Math.max(
+            ramp(t, 19.35, 19.70) * (1 - ramp(t, 19.80, 20.65)),
+            reach1,
+          )
+        : 0;
+      const holdingBundle = collecting ? ramp(t, 19.45, 20.15) : 0;
+      const bundleLeft: V3 = [farmerAt[0] - .14, farmerAt[1] + .68, farmerAt[2] + .15];
+      const bundleRight: V3 = [farmerAt[0] + .12, farmerAt[1] + .70, farmerAt[2] + .17];
+      const grab1At: V3 = [-.92, .085, 1.48];
+      const rightCollectTarget: V3 = reach1 > .01
+        ? [
+            THREE.MathUtils.lerp(bundleRight[0], grab1At[0], reach1),
+            THREE.MathUtils.lerp(bundleRight[1], grab1At[1], reach1),
+            THREE.MathUtils.lerp(bundleRight[2], grab1At[2], reach1),
+          ]
+        : bundleRight;
+      dryBlossom(!july, dryDetail, t);
+      debris(dawn, warmed, {
+        farmerAt,
+        lifts: [lift0, lift1],
+        stacked: dawn && t >= 27.1,
       });
       crates.forEach(box => { box.visible = july; });
-      irrigation.update(t, farmerWater, rivalWater, freeze);
-      wetGround(farmerWater + freeze * .22, freeze);
+      const farmerWater = night ? .35 * ramp(t, .63, 1.72) + .65 * ramp(t, 12.52, FULL_PRESSURE) : 0;
+      irrigation.update(t, farmerWater, glazing);
+      wetGround(farmerWater + glazing * .29, glazing);
 
       heroTree.heroPivot.updateWorldMatrix(true, false);
       const bough = heroTree.heroPivot.localToWorld(focalBranch.set(1.03, .202, .27));
       const lowTip = heroTree.heroPivot.localToWorld(branchTip.set(...BRANCH_TIP));
-      const farmReach = 1 - ramp(t, 4.84, 5.32);
-      const checking = ramp(t, 24.94, 25.53) * (1 - ramp(t, 26.52, 27.2));
-      const gait = t < 15.15 ? approachSpray(t) : overBranch(t);
-      const picking = ramp(t, 36.66, 37.48) * (1 - ramp(t, 39.01, 39.38));
-      const lowerFruit = ramp(t, 37.95, 38.94);
-      const examine = ramp(t, 31.2, 31.80) * (1 - ramp(t, 32.76, 33.87));
-      const judgingIce = explanation ? ramp(t, 43.35, 44.32) : 0;
-      const testingBough = ramp(t, 15.93, 16.75) * (1 - ramp(t, 17.42, 18.17));
-      const followDrip = explanation ? ramp(t, 45.82, 47.43) : 0;
-      const strain = Math.sin(t * 5.4);
-      const fruitHand: V3 = [THREE.MathUtils.lerp(lowTip.x + .10, -.45, lowerFruit),
-        lowTip.y + .18 + .41 * Math.sin(Math.PI * lowerFruit) - .04 * lowerFruit,
-        THREE.MathUtils.lerp(lowTip.z + .07, 1.65, lowerFruit)];
+      heroTree.heroPivot.localToWorld(blossom.set(...EXPLAIN_BLOSSOM));
+      heroTree.heroPivot.localToWorld(hangingFruit.set(...PICK_PEACH));
+
+      const valveGrip = night ?
+        1 - .57 * ramp(t, 2.40, 3.10) + .57 * ramp(t, 11.45, 12.31) - ramp(t, 13.95, 14.68) : 0;
+      const refusing = dawn ? ramp(t, 31.12, 31.60) * (1 - ramp(t, 31.80, 32.36)) : 0;
+      const picking = july ? ramp(t, 52.24, 52.97) * (1 - ramp(t, 54.91, 55.17)) : 0;
+      const lowerFruit = ramp(t, 53.12, 54.89);
+      const fruitHand: V3 = [THREE.MathUtils.lerp(hangingFruit.x, -.47, lowerFruit),
+        THREE.MathUtils.lerp(hangingFruit.y - .083, .28, lowerFruit) + .15 * Math.sin(Math.PI * lowerFruit),
+        THREE.MathUtils.lerp(hangingFruit.z + .014, 1.63, lowerFruit)];
+      // Keep the picked peach in the crate after she lets it go.
       picked.visible = july;
-      picked.position.set(...fruitHand);
+      picked.position.set(fruitHand[0], fruitHand[1] - .069, fruitHand[2]);
 
-      let farmerAt: V3 = gait.at;
-      if (july) farmerAt = [-1.11, 0, 1.15];
-      else if (explanation) farmerAt = [-.21, 0, 1.13];
-      else if (dawn) farmerAt = [-1.02, 0, 1.06];
-      const grounded = !july && !explanation && !dawn;
-
-      let reach = farmReach;
-      let target = irrigation.grip();
-      let hand: -1 | 1 = 1;
-      if (july) { reach = picking; target = fruitHand; }
-      else if (explanation || dawn || testingBough > .01) {
-        hand = -1;
-        reach = Math.max(judgingIce, examine, testingBough);
-        target = [bough.x + .03 + .14 * followDrip, bough.y - .14 * followDrip, bough.z + .025 + .066 * followDrip];
-      } else if (checking > 0) { reach = checking; target = CHECK; hand = 1; }
-
-      farmer.root.visible = !bedroom;
+      const turnEffort = (ramp(t, .19, .57) * (1 - ramp(t, 2.18, 2.93)) +
+        ramp(t, 12.22, 12.75) * (1 - ramp(t, 13.93, 14.53))) * 9;
+      const handTarget = july ? fruitHand : dawn ? (holdingBundle > .01 ? rightCollectTarget : [2.15, 1.16, .96] as V3) : irrigation.grip();
+      const reachingAmount = Math.max(picking, refusing, valveGrip, holdingBundle);
+      const offHandReach = valveGrip > .42
+        ? {side: -1 as const, target: irrigation.grip(1.79), amount: (valveGrip - .42) / .58, lockTip: true}
+        : holdingBundle > .01
+          ? {side: -1 as const, target: bundleLeft, amount: holdingBundle, lockTip: true}
+          : undefined;
+      const peachBump = peachRain.update(july, t);
       farmer.pose(cam, {
-        at: farmerAt,
-        t, mode: grounded && gait.walking ? "walk" : "stand",
-        phase: gait.phase, feetWorld: grounded ? gait.feet : undefined,
-        facing: explanation || dawn ? -1 : 1,
-        expr: july ? "smile" : testingBough > .35 ? "nervous" : farmReach > .3 || checking > .4 ? "stern" : "determined",
-        look: explanation ? -.78 : .62,
-        lookDown: .09 + .51 * farmReach + .36 * checking + .49 * Math.max(picking, examine, judgingIce) +
-          .18 * testingBough + .24 * followDrip,
-        headTilt: -2 - 12 * farmReach - 10 * checking - 10 * judgingIce + 5 * followDrip,
-        tilt: 12 * farmReach + 5 * strain * farmReach + 13 * examine + 8 * judgingIce + 7 * testingBough,
-        rightArm: gait.walking ? "rest" : reach < .2 && t > 7 && t < 15 ? "hip" : "rest",
-        leftArm: t < 5.1 && t > .25 ? "hip" : july && picking < .2 ? "hip" : "rest",
-        reachWorld: {side: hand, target, amount: reach, lockTip: true},
+        at: farmerAt, t,
+        mode: gait?.walking ? "walk" : "stand",
+        feetWorld: gait?.feet, phase: gait?.phase,
+        facing: dawn && t > 32.78 ? -1 : 1,
+        expr: july ? "happy" : dawn ? (t > REFUSAL && t < 32.62 ? "smirk" : "smile") :
+          valveGrip > .72 ? "stern" : "determined",
+        look: july ? .57 : dawn && t > 32.78 ? -.62 : dawn && t < 25.8 ? .62 : .83,
+        lookDown: valveGrip * .43 + picking * .58 + (dawn ? (t < 25.8 ? .28 + .42 * bendDown : .21 * (1 - refusing)) : 0),
+        tilt: turnEffort + 7 * valveGrip + 8 * picking + 5 * refusing + 14 * bendDown + peachBump.bodyBump,
+        headTilt: -10 * valveGrip - 6 * refusing - 8 * bendDown + peachBump.headBump,
+        leftArm: july && picking < .2 ? "hip" : "rest", rightArm: "rest",
+        reachWorld: reachingAmount > .01 ? {side: 1, target: handTarget, amount: reachingAmount, lockTip: true} : undefined,
+        offHandWorld: offHandReach,
       });
 
-      const rivalGait = t <= 26.52 ? approachFence(t) : walkDryRow(t);
-      const bearing = t >= 18.5 && t < 23.1;
-      const torchLift = bearing ? ramp(t, 18.45, 19.18) : 0;
-      const rivalAction = bedroom ? ramp(t, 53.02, 53.45) : 0;
-      const dialogue = (t >= 12.22 && t <= 14.40) || (t >= 21.18 && t <= 22.76);
-      const rivalAt: V3 = bedroom ? [3.27, 0, .73] : july ? [3.38, 0, 1.18] : rivalGait.at;
-      const torchGrip: V3 = [rivalAt[0] - .28 - .245 * torchLift, .71 + .43 * torchLift, rivalAt[2] + .09];
-      const rivalReach = bedroom ? rivalAction : torchLift;
-      const jaw = Math.sin(t * 28);
-      rival.root.visible = (t >= 6.30 && t < 30.96 && !explanation) || july || bedroom;
+      const delivery = dawn ? ramp(t, 28.99, 29.61) * (1 - .68 * ramp(t, 31.38, 32.29)) : 0;
+      const paperShowing = night || july || dawn && t >= 28.80;
+      const paperFlutter = Math.max(delivery, freezeGust * .75);
+      const paperAt: V3 = [
+        (july ? 3.15 : 2.62) - delivery * .31 + .03 * freezeGust * Math.sin(29 * t),
+        (july ? .80 : .91) + delivery * .28 + .026 * paperFlutter * Math.sin(23 * t),
+        (july ? 1.24 : .92) + .12 * delivery,
+      ];
+      offer(paperShowing, paperAt, paperFlutter, july, t);
+      const dialogue = t >= 17.35 && t <= 19.19;
+      const laughing = t >= 14.88 && t <= 19.25;
+      const shivering = night && t >= 9.35 && t <= 11.05;
+      const shiverWave = shivering ? Math.sin(t * 46) * (1 - ramp(t, 10.65, 11.05)) : 0;
       rival.pose(cam, {
-        at: rivalAt, t,
-        mode: !july && !bedroom && rivalGait.walking ? "walk" : "stand",
-        phase: rivalGait.phase, feetWorld: july || bedroom ? undefined : rivalGait.feet,
-        facing: bedroom ? 1 : -1, look: bedroom ? .87 : -.82,
-        expr: july ? "awkward" : bedroom ? "determined" : dialogue ? "stern" : "skeptical",
-        talk: dialogue ? (jaw > .37 ? "wide" : jaw > -.43 ? "mid" : "closed") : "none",
-        rightArm: dialogue ? "point" : july ? "hip" : "rest",
-        leftArm: dialogue || t >= 27.61 && t < 31.0 ? "point" : "rest",
-        tilt: bedroom ? 11 : rivalGait.walking ? -4 : -6,
-        lookDown: bearing ? .60 : july ? .62 : bedroom ? .55 : .13,
-        headTilt: bearing ? -10 : bedroom ? -8 : -4,
-        reachWorld: {side: bedroom ? 1 : -1, target: bedroom ? irrigation.rivalGrip() : torchGrip, amount: rivalReach, lockTip: true},
+        at: july ? [3.57, 0, 1.18] : RIVAL_FENCE, t, facing: -1,
+        expr: july ? "deadpan" : laughing ? "teeth_grin" : shivering ? "nervous" : dawn ? "smirk" : "skeptical",
+        talk: dialogue ? (Math.sin(t * 32) > .15 ? "wide" : "mid") : "none",
+        look: july ? -.35 : shivering ? -.15 : -.84,
+        lookDown: july ? .37 : shivering ? -.32 : .12,
+        tilt: laughing ? -8 + 5 * Math.sin(t * 17) : july ? -3 : shivering ? 4.5 + 3.8 * shiverWave : -7 * delivery,
+        headTilt: laughing ? -14 + 4 * Math.sin(t * 15) : shivering ? 9 + 4.5 * shiverWave : -3,
+        leftArm: paperShowing ? "rest" : "cross",
+        rightArm: laughing ? "point" : "rest",
+        reachWorld: paperShowing ? {side: -1, target: paperAt, lockTip: true} : undefined,
       });
 
-      const beamPower = bearing ? ramp(t, 18.87, 19.29) * (1 - ramp(t, 22.68, 23.05)) : 0;
-      torchBody.visible = bearing;
-      torchBody.position.set(...torchGrip);
-      torchTarget.position.copy(lowTip).lerp(bough, .71 - .60 * ramp(t, 19.07, 20.35));
-      torchTarget.position.y += .04 * Math.sin(t * 2.7);
-      torchBody.lookAt(torchTarget.position);
-      torch.position.set(0, 0, .094).applyQuaternion(torchBody.quaternion).add(torchBody.position);
-      torch.intensity = 16 * beamPower;
-      beam.visible = beamPower > 0;
-      beam.position.copy(torch.position).lerp(torchTarget.position, .5);
-      beamDirection.subVectors(torchTarget.position, torch.position);
-      beam.scale.y = beamDirection.length();
-      beam.quaternion.setFromUnitVectors(down, beamDirection.normalize());
-
-      lightOnCoat.position.set(bough.x + .6, bough.y + .72, bough.z + .62);
-      lightOnCoat.intensity = explanation ? 1.35 : 0;
-      showBranchHighlights(t, bough, lowTip, explanation);
-      wetBeads.forEach((bead,i) => {
+      lightOnCoat.position.copy(blossom).add(coatLightOffset);
+      lightOnCoat.intensity = explanation ? .48 : t > 14.60 && t < 17.40 ? .61 : 0;
+      showBlossomEffects(t, blossom);
+      wetBeads.forEach((bead, i) => {
         const life = (t * (1.16 + i * .105) + i * .271) % 1;
-        bead.visible = freeze > .38 && (explanation || dawn) && life < .9;
-        const span = .48 + (i % 3) * .184;
-        bead.position.copy(bough).lerp(lowTip, span);
+        bead.visible = dawn && t >= THAW && glazing > .11 && life < .92;
+        bead.position.copy(bough).lerp(lowTip, .48 + (i % 3) * .184);
         bead.position.x += (i - 2) * .036;
         bead.position.z += .076 * Math.cos(i);
         bead.position.y -= .12 + life * life * .31;

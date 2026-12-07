@@ -18,7 +18,8 @@ Vertical animated story shorts (`1080×1920` / `1440×2560`, `30 fps`) built wit
 | `src/videos/` | Individual short compositions (`FakeFlushV2` and `UpgradeShowcase` are the V2 references) |
 | `scripts/score_synth.py` | FluidSynth MIDI score renderer (`assets/audio/soundfonts/GeneralUser-GS.sf2`) |
 | `scripts/audio_master.py` | Declarative JSON audio mixer, vocal EQ, music ducking, and `-14 LUFS` mastering |
-| `scripts/omnivoice_narration.py` | Local narration generator using OmniVoice |
+| `scripts/elevenlabs_narration.py` | Default narration via ElevenLabs Eleven v4, with aligned word timings |
+| `scripts/omnivoice_narration.py` | Local narration fallback using OmniVoice |
 | `references/` | Private style research (`ANALYSIS.md`, 1,140 contact-sheet frames in `sheets/`, 152 hi-res `540×960` comparison frames in `frames/`, transcripts) |
 
 ## Setup
@@ -39,15 +40,33 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-## Local Narration (OmniVoice)
+## Set authoring
+
+Build and dress original sets in Blender and use EEVEE, Blender’s real-time renderer, to preview framing and materials. Keep the editable `.blend` in the short’s `src/videos/` folder and export the textured `.glb` to its `public/` folder. Light, animate, and render the final shot in Three.js + Remotion. The [workbench test](src/videos/blender-workbench/SCRIPT.md) shows this workflow in use, and the [production skill](.agents/skills/stick-3d-short/SKILL.md) covers the export and review steps.
+
+## Narration
+
+### ElevenLabs (default)
+
+Set `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in the project’s `.env` or your shell environment. With FFmpeg on your `PATH`, run this from the repo root using the short’s narration text and folder.
+
+```sh
+python3 scripts/elevenlabs_narration.py narration.txt src/videos/my-short/voice/voice.wav
+```
+
+The script uses `eleven_v4` and writes `voice.wav` and aligned `words.json` to the same folder.
+
+### OmniVoice (local fallback)
 
 On Apple Silicon, use Python 3.11 and FFmpeg. OmniVoice uses its own venv and caches model files in `.cache/omnivoice/`:
 
 ```sh
 python3.11 -m venv .venv-omnivoice
 .venv-omnivoice/bin/python -m pip install -r requirements-omnivoice.txt
-.venv-omnivoice/bin/python scripts/omnivoice_narration.py narration.txt out/voice.wav
+.venv-omnivoice/bin/python scripts/omnivoice_narration.py narration.txt src/videos/my-short/voice/voice.wav
 ```
+
+Align the generated WAV to create `words.json` before timing shots and captions.
 
 ## Audio & Rendering
 

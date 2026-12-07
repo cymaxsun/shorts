@@ -1,0 +1,1417 @@
+[
+  {
+    "word": "Your",
+    "start": 0.0,
+    "end": 0.16
+  },
+  {
+    "word": "friend",
+    "start": 0.24,
+    "end": 0.48
+  },
+  {
+    "word": "thinks",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "word": "someone",
+    "start": 0.96,
+    "end": 1.12
+  },
+  {
+    "word": "is",
+    "start": 1.2,
+    "end": 1.28
+  },
+  {
+    "word": "going",
+    "start": 1.36,
+    "end": 1.44
+  },
+  {
+    "word": "to",
+    "start": 1.52,
+    "end": 1.6
+  },
+  {
+    "word": "kill",
+    "start": 1.68,
+    "end": 1.84
+  },
+  {
+    "word": "him.",
+    "start": 1.92,
+    "end": 2.24
+  },
+  {
+    "word": "He's",
+    "start": 2.28,
+    "end": 2.48
+  },
+  {
+    "word": "emptied",
+    "start": 2.56,
+    "end": 2.8
+  },
+  {
+    "word": "his",
+    "start": 2.88,
+    "end": 2.96
+  },
+  {
+    "word": "savings",
+    "start": 3.0,
+    "end": 3.44
+  },
+  {
+    "word": "and",
+    "start": 3.52,
+    "end": 3.76
+  },
+  {
+    "word": "his",
+    "start": 3.84,
+    "end": 4.0
+  },
+  {
+    "word": "safe-deposit",
+    "start": 4.12,
+    "end": 4.64
+  },
+  {
+    "word": "box.",
+    "start": 4.72,
+    "end": 5.2
+  },
+  {
+    "word": "Thousands",
+    "start": 5.36,
+    "end": 5.84
+  },
+  {
+    "word": "in",
+    "start": 5.92,
+    "end": 6.0
+  },
+  {
+    "word": "cash.",
+    "start": 6.08,
+    "end": 6.64
+  },
+  {
+    "word": "Gold",
+    "start": 6.76,
+    "end": 6.88
+  },
+  {
+    "word": "bars.",
+    "start": 6.96,
+    "end": 7.52
+  },
+  {
+    "word": "Platinum",
+    "start": 7.6,
+    "end": 8.0
+  },
+  {
+    "word": "coins.",
+    "start": 8.08,
+    "end": 8.8
+  },
+  {
+    "word": "At",
+    "start": 8.84,
+    "end": 8.88
+  },
+  {
+    "word": "the",
+    "start": 8.92,
+    "end": 8.96
+  },
+  {
+    "word": "U.S.",
+    "start": 9.04,
+    "end": 9.28
+  },
+  {
+    "word": "border,",
+    "start": 9.36,
+    "end": 9.76
+  },
+  {
+    "word": "he's",
+    "start": 9.84,
+    "end": 10.0
+  },
+  {
+    "word": "flagged",
+    "start": 10.08,
+    "end": 10.4
+  },
+  {
+    "word": "as",
+    "start": 10.44,
+    "end": 10.48
+  },
+  {
+    "word": "a",
+    "start": 10.56,
+    "end": 10.64
+  },
+  {
+    "word": "possible",
+    "start": 10.72,
+    "end": 11.04
+  },
+  {
+    "word": "drug",
+    "start": 11.2,
+    "end": 11.44
+  },
+  {
+    "word": "courier",
+    "start": 11.52,
+    "end": 11.92
+  },
+  {
+    "word": "and",
+    "start": 12.0,
+    "end": 12.08
+  },
+  {
+    "word": "turned",
+    "start": 12.2,
+    "end": 12.32
+  },
+  {
+    "word": "away.",
+    "start": 12.4,
+    "end": 12.88
+  },
+  {
+    "word": "So",
+    "start": 13.0,
+    "end": 13.12
+  },
+  {
+    "word": "he",
+    "start": 13.28,
+    "end": 13.44
+  },
+  {
+    "word": "buys",
+    "start": 13.48,
+    "end": 13.6
+  },
+  {
+    "word": "a",
+    "start": 13.68,
+    "end": 13.84
+  },
+  {
+    "word": "$1,600",
+    "start": 13.88,
+    "end": 14.4
+  },
+  {
+    "word": "ticket",
+    "start": 14.64,
+    "end": 15.68
+  },
+  {
+    "word": "to",
+    "start": 15.76,
+    "end": 15.92
+  },
+  {
+    "word": "Germany.",
+    "start": 16.12,
+    "end": 16.48
+  },
+  {
+    "word": "Hours",
+    "start": 16.64,
+    "end": 16.8
+  },
+  {
+    "word": "later,",
+    "start": 16.88,
+    "end": 17.28
+  },
+  {
+    "word": "he",
+    "start": 17.36,
+    "end": 17.44
+  },
+  {
+    "word": "turns",
+    "start": 17.56,
+    "end": 17.72
+  },
+  {
+    "word": "it",
+    "start": 17.76,
+    "end": 17.84
+  },
+  {
+    "word": "in.",
+    "start": 17.92,
+    "end": 18.16
+  },
+  {
+    "word": "He",
+    "start": 18.24,
+    "end": 18.32
+  },
+  {
+    "word": "ditches",
+    "start": 18.36,
+    "end": 18.64
+  },
+  {
+    "word": "his",
+    "start": 18.72,
+    "end": 18.8
+  },
+  {
+    "word": "car",
+    "start": 18.88,
+    "end": 19.04
+  },
+  {
+    "word": "at",
+    "start": 19.08,
+    "end": 19.12
+  },
+  {
+    "word": "the",
+    "start": 19.2,
+    "end": 19.24
+  },
+  {
+    "word": "airport,",
+    "start": 19.28,
+    "end": 19.92
+  },
+  {
+    "word": "crosses",
+    "start": 20.04,
+    "end": 20.32
+  },
+  {
+    "word": "the",
+    "start": 20.36,
+    "end": 20.4
+  },
+  {
+    "word": "border",
+    "start": 20.48,
+    "end": 20.72
+  },
+  {
+    "word": "in",
+    "start": 20.8,
+    "end": 20.84
+  },
+  {
+    "word": "a",
+    "start": 20.88,
+    "end": 20.96
+  },
+  {
+    "word": "rental,",
+    "start": 21.04,
+    "end": 21.52
+  },
+  {
+    "word": "leaves",
+    "start": 21.56,
+    "end": 21.84
+  },
+  {
+    "word": "that",
+    "start": 21.92,
+    "end": 22.08
+  },
+  {
+    "word": "car",
+    "start": 22.16,
+    "end": 22.4
+  },
+  {
+    "word": "at",
+    "start": 22.44,
+    "end": 22.48
+  },
+  {
+    "word": "another",
+    "start": 22.56,
+    "end": 22.96
+  },
+  {
+    "word": "airport,",
+    "start": 23.2,
+    "end": 23.52
+  },
+  {
+    "word": "and",
+    "start": 23.6,
+    "end": 23.68
+  },
+  {
+    "word": "flies",
+    "start": 23.88,
+    "end": 24.08
+  },
+  {
+    "word": "one",
+    "start": 24.16,
+    "end": 24.24
+  },
+  {
+    "word": "way",
+    "start": 24.32,
+    "end": 24.56
+  },
+  {
+    "word": "to",
+    "start": 24.64,
+    "end": 24.72
+  },
+  {
+    "word": "Washington,",
+    "start": 24.8,
+    "end": 25.28
+  },
+  {
+    "word": "D.C.,",
+    "start": 25.32,
+    "end": 25.84
+  },
+  {
+    "word": "paying",
+    "start": 25.92,
+    "end": 26.16
+  },
+  {
+    "word": "twice",
+    "start": 26.24,
+    "end": 26.64
+  },
+  {
+    "word": "the",
+    "start": 26.72,
+    "end": 26.76
+  },
+  {
+    "word": "round-trip",
+    "start": 26.8,
+    "end": 27.28
+  },
+  {
+    "word": "fare.",
+    "start": 27.36,
+    "end": 27.76
+  },
+  {
+    "word": "From",
+    "start": 27.88,
+    "end": 28.0
+  },
+  {
+    "word": "there,",
+    "start": 28.12,
+    "end": 28.4
+  },
+  {
+    "word": "he",
+    "start": 28.48,
+    "end": 28.56
+  },
+  {
+    "word": "rents",
+    "start": 28.64,
+    "end": 28.8
+  },
+  {
+    "word": "another",
+    "start": 29.0,
+    "end": 29.2
+  },
+  {
+    "word": "car",
+    "start": 29.28,
+    "end": 29.52
+  },
+  {
+    "word": "and",
+    "start": 29.6,
+    "end": 29.68
+  },
+  {
+    "word": "drives",
+    "start": 29.72,
+    "end": 30.0
+  },
+  {
+    "word": "more",
+    "start": 30.08,
+    "end": 30.16
+  },
+  {
+    "word": "than",
+    "start": 30.28,
+    "end": 30.4
+  },
+  {
+    "word": "500",
+    "start": 30.48,
+    "end": 30.64
+  },
+  {
+    "word": "miles",
+    "start": 30.72,
+    "end": 31.36
+  },
+  {
+    "word": "to",
+    "start": 31.44,
+    "end": 31.52
+  },
+  {
+    "word": "Tennessee,",
+    "start": 31.6,
+    "end": 32.24
+  },
+  {
+    "word": "where",
+    "start": 32.28,
+    "end": 32.32
+  },
+  {
+    "word": "investigators",
+    "start": 32.52,
+    "end": 33.04
+  },
+  {
+    "word": "say",
+    "start": 33.12,
+    "end": 33.28
+  },
+  {
+    "word": "he",
+    "start": 33.36,
+    "end": 33.6
+  },
+  {
+    "word": "knew",
+    "start": 33.68,
+    "end": 33.84
+  },
+  {
+    "word": "nobody.",
+    "start": 33.92,
+    "end": 34.48
+  },
+  {
+    "word": "At",
+    "start": 34.52,
+    "end": 34.56
+  },
+  {
+    "word": "a",
+    "start": 34.64,
+    "end": 34.72
+  },
+  {
+    "word": "gas",
+    "start": 34.84,
+    "end": 34.96
+  },
+  {
+    "word": "station,",
+    "start": 35.16,
+    "end": 35.52
+  },
+  {
+    "word": "his",
+    "start": 35.64,
+    "end": 35.76
+  },
+  {
+    "word": "key",
+    "start": 35.84,
+    "end": 36.0
+  },
+  {
+    "word": "won't",
+    "start": 36.04,
+    "end": 36.16
+  },
+  {
+    "word": "work.",
+    "start": 36.24,
+    "end": 36.64
+  },
+  {
+    "word": "A",
+    "start": 36.72,
+    "end": 36.8
+  },
+  {
+    "word": "tow",
+    "start": 36.853,
+    "end": 36.96
+  },
+  {
+    "word": "driver",
+    "start": 37.04,
+    "end": 37.36
+  },
+  {
+    "word": "says",
+    "start": 37.52,
+    "end": 37.68
+  },
+  {
+    "word": "it's",
+    "start": 37.76,
+    "end": 37.88
+  },
+  {
+    "word": "the",
+    "start": 37.92,
+    "end": 38.0
+  },
+  {
+    "word": "key",
+    "start": 38.08,
+    "end": 38.24
+  },
+  {
+    "word": "to",
+    "start": 38.28,
+    "end": 38.32
+  },
+  {
+    "word": "a",
+    "start": 38.4,
+    "end": 38.44
+  },
+  {
+    "word": "Nissan.",
+    "start": 38.48,
+    "end": 39.12
+  },
+  {
+    "word": "He's",
+    "start": 39.2,
+    "end": 39.36
+  },
+  {
+    "word": "driving",
+    "start": 39.44,
+    "end": 39.68
+  },
+  {
+    "word": "a",
+    "start": 39.76,
+    "end": 39.84
+  },
+  {
+    "word": "Toyota.",
+    "start": 40.12,
+    "end": 40.56
+  },
+  {
+    "word": "The",
+    "start": 40.6,
+    "end": 40.64
+  },
+  {
+    "word": "driver",
+    "start": 40.84,
+    "end": 41.04
+  },
+  {
+    "word": "drops",
+    "start": 41.2,
+    "end": 41.36
+  },
+  {
+    "word": "him",
+    "start": 41.4,
+    "end": 41.44
+  },
+  {
+    "word": "at",
+    "start": 41.48,
+    "end": 41.52
+  },
+  {
+    "word": "a",
+    "start": 41.56,
+    "end": 41.6
+  },
+  {
+    "word": "motel,",
+    "start": 41.64,
+    "end": 42.24
+  },
+  {
+    "word": "then",
+    "start": 42.36,
+    "end": 42.48
+  },
+  {
+    "word": "has",
+    "start": 42.56,
+    "end": 42.72
+  },
+  {
+    "word": "to",
+    "start": 42.8,
+    "end": 42.88
+  },
+  {
+    "word": "bring",
+    "start": 43.0,
+    "end": 43.12
+  },
+  {
+    "word": "back",
+    "start": 43.2,
+    "end": 43.28
+  },
+  {
+    "word": "the",
+    "start": 43.36,
+    "end": 43.52
+  },
+  {
+    "word": "bag",
+    "start": 43.64,
+    "end": 43.76
+  },
+  {
+    "word": "he",
+    "start": 43.84,
+    "end": 43.92
+  },
+  {
+    "word": "left",
+    "start": 44.0,
+    "end": 44.16
+  },
+  {
+    "word": "behind.",
+    "start": 44.28,
+    "end": 44.8
+  },
+  {
+    "word": "The",
+    "start": 44.84,
+    "end": 44.88
+  },
+  {
+    "word": "lobby",
+    "start": 44.96,
+    "end": 45.2
+  },
+  {
+    "word": "camera",
+    "start": 45.28,
+    "end": 45.6
+  },
+  {
+    "word": "catches",
+    "start": 45.68,
+    "end": 45.92
+  },
+  {
+    "word": "him",
+    "start": 46.04,
+    "end": 46.16
+  },
+  {
+    "word": "coming",
+    "start": 46.32,
+    "end": 46.48
+  },
+  {
+    "word": "and",
+    "start": 46.56,
+    "end": 46.64
+  },
+  {
+    "word": "going",
+    "start": 46.72,
+    "end": 47.12
+  },
+  {
+    "word": "five",
+    "start": 47.2,
+    "end": 47.52
+  },
+  {
+    "word": "times",
+    "start": 47.72,
+    "end": 47.92
+  },
+  {
+    "word": "in",
+    "start": 48.04,
+    "end": 48.16
+  },
+  {
+    "word": "forty",
+    "start": 48.24,
+    "end": 48.48
+  },
+  {
+    "word": "minutes.",
+    "start": 48.56,
+    "end": 49.04
+  },
+  {
+    "word": "The",
+    "start": 49.12,
+    "end": 49.2
+  },
+  {
+    "word": "clerk",
+    "start": 49.24,
+    "end": 49.52
+  },
+  {
+    "word": "calls",
+    "start": 49.64,
+    "end": 49.76
+  },
+  {
+    "word": "him",
+    "start": 49.84,
+    "end": 49.92
+  },
+  {
+    "word": "paranoid,",
+    "start": 50.04,
+    "end": 50.64
+  },
+  {
+    "word": "like",
+    "start": 50.72,
+    "end": 50.8
+  },
+  {
+    "word": "he's",
+    "start": 50.84,
+    "end": 51.04
+  },
+  {
+    "word": "waiting",
+    "start": 51.2,
+    "end": 51.36
+  },
+  {
+    "word": "for",
+    "start": 51.44,
+    "end": 51.52
+  },
+  {
+    "word": "someone.",
+    "start": 51.72,
+    "end": 52.08
+  },
+  {
+    "word": "He",
+    "start": 52.16,
+    "end": 52.24
+  },
+  {
+    "word": "pays",
+    "start": 52.32,
+    "end": 52.48
+  },
+  {
+    "word": "with",
+    "start": 52.56,
+    "end": 52.64
+  },
+  {
+    "word": "a",
+    "start": 52.72,
+    "end": 52.8
+  },
+  {
+    "word": "hundred-dollar",
+    "start": 52.84,
+    "end": 53.28
+  },
+  {
+    "word": "bill,",
+    "start": 53.44,
+    "end": 53.84
+  },
+  {
+    "word": "takes",
+    "start": 53.96,
+    "end": 54.08
+  },
+  {
+    "word": "the",
+    "start": 54.12,
+    "end": 54.16
+  },
+  {
+    "word": "room",
+    "start": 54.28,
+    "end": 54.4
+  },
+  {
+    "word": "key,",
+    "start": 54.48,
+    "end": 54.8
+  },
+  {
+    "word": "and",
+    "start": 54.88,
+    "end": 54.96
+  },
+  {
+    "word": "walks",
+    "start": 55.08,
+    "end": 55.28
+  },
+  {
+    "word": "out",
+    "start": 55.36,
+    "end": 55.52
+  },
+  {
+    "word": "without",
+    "start": 55.6,
+    "end": 55.92
+  },
+  {
+    "word": "his",
+    "start": 56.0,
+    "end": 56.16
+  },
+  {
+    "word": "change.",
+    "start": 56.24,
+    "end": 56.8
+  },
+  {
+    "word": "He",
+    "start": 56.92,
+    "end": 57.04
+  },
+  {
+    "word": "never",
+    "start": 57.16,
+    "end": 57.28
+  },
+  {
+    "word": "goes",
+    "start": 57.36,
+    "end": 57.6
+  },
+  {
+    "word": "to",
+    "start": 57.64,
+    "end": 57.68
+  },
+  {
+    "word": "the",
+    "start": 57.76,
+    "end": 57.8
+  },
+  {
+    "word": "room.",
+    "start": 57.84,
+    "end": 58.32
+  },
+  {
+    "word": "Around",
+    "start": 58.48,
+    "end": 58.64
+  },
+  {
+    "word": "3:30",
+    "start": 58.72,
+    "end": 59.12
+  },
+  {
+    "word": "in",
+    "start": 59.2,
+    "end": 59.28
+  },
+  {
+    "word": "the",
+    "start": 59.32,
+    "end": 59.36
+  },
+  {
+    "word": "morning,",
+    "start": 59.44,
+    "end": 59.84
+  },
+  {
+    "word": "a",
+    "start": 59.92,
+    "end": 59.96
+  },
+  {
+    "word": "security",
+    "start": 60.0,
+    "end": 60.4
+  },
+  {
+    "word": "guard",
+    "start": 60.48,
+    "end": 60.72
+  },
+  {
+    "word": "hears",
+    "start": 60.8,
+    "end": 60.96
+  },
+  {
+    "word": "a",
+    "start": 61.0,
+    "end": 61.04
+  },
+  {
+    "word": "woman",
+    "start": 61.12,
+    "end": 61.44
+  },
+  {
+    "word": "scream.",
+    "start": 61.48,
+    "end": 62.16
+  },
+  {
+    "word": "At",
+    "start": 62.24,
+    "end": 62.32
+  },
+  {
+    "word": "seven,",
+    "start": 62.4,
+    "end": 62.88
+  },
+  {
+    "word": "workers",
+    "start": 63.08,
+    "end": 63.28
+  },
+  {
+    "word": "find",
+    "start": 63.4,
+    "end": 63.52
+  },
+  {
+    "word": "him",
+    "start": 63.64,
+    "end": 63.76
+  },
+  {
+    "word": "dead",
+    "start": 63.92,
+    "end": 64.08
+  },
+  {
+    "word": "outside",
+    "start": 64.28,
+    "end": 64.48
+  },
+  {
+    "word": "another",
+    "start": 64.68,
+    "end": 64.88
+  },
+  {
+    "word": "motel,",
+    "start": 64.96,
+    "end": 65.52
+  },
+  {
+    "word": "still",
+    "start": 65.68,
+    "end": 65.84
+  },
+  {
+    "word": "under",
+    "start": 65.92,
+    "end": 66.0
+  },
+  {
+    "word": "construction,",
+    "start": 66.08,
+    "end": 66.88
+  },
+  {
+    "word": "right",
+    "start": 66.96,
+    "end": 67.04
+  },
+  {
+    "word": "across",
+    "start": 67.12,
+    "end": 67.44
+  },
+  {
+    "word": "the",
+    "start": 67.48,
+    "end": 67.52
+  },
+  {
+    "word": "interstate.",
+    "start": 67.6,
+    "end": 68.24
+  },
+  {
+    "word": "He's",
+    "start": 68.28,
+    "end": 68.4
+  },
+  {
+    "word": "been",
+    "start": 68.52,
+    "end": 68.64
+  },
+  {
+    "word": "beaten.",
+    "start": 68.72,
+    "end": 69.28
+  },
+  {
+    "word": "One",
+    "start": 69.36,
+    "end": 69.52
+  },
+  {
+    "word": "blow",
+    "start": 69.6,
+    "end": 70.0
+  },
+  {
+    "word": "ruptured",
+    "start": 70.08,
+    "end": 70.48
+  },
+  {
+    "word": "his",
+    "start": 70.56,
+    "end": 70.64
+  },
+  {
+    "word": "stomach.",
+    "start": 70.72,
+    "end": 71.28
+  },
+  {
+    "word": "His",
+    "start": 71.36,
+    "end": 71.44
+  },
+  {
+    "word": "shoes",
+    "start": 71.52,
+    "end": 71.76
+  },
+  {
+    "word": "are",
+    "start": 71.8,
+    "end": 71.84
+  },
+  {
+    "word": "off.",
+    "start": 71.92,
+    "end": 72.24
+  },
+  {
+    "word": "His",
+    "start": 72.32,
+    "end": 72.4
+  },
+  {
+    "word": "socks",
+    "start": 72.48,
+    "end": 72.88
+  },
+  {
+    "word": "are",
+    "start": 72.92,
+    "end": 72.96
+  },
+  {
+    "word": "inside",
+    "start": 73.04,
+    "end": 73.44
+  },
+  {
+    "word": "out.",
+    "start": 73.52,
+    "end": 73.92
+  },
+  {
+    "word": "About",
+    "start": 74.08,
+    "end": 74.24
+  },
+  {
+    "word": "four",
+    "start": 74.32,
+    "end": 74.4
+  },
+  {
+    "word": "thousand",
+    "start": 74.64,
+    "end": 74.88
+  },
+  {
+    "word": "dollars",
+    "start": 75.04,
+    "end": 75.36
+  },
+  {
+    "word": "in",
+    "start": 75.44,
+    "end": 75.6
+  },
+  {
+    "word": "three",
+    "start": 75.68,
+    "end": 75.92
+  },
+  {
+    "word": "currencies",
+    "start": 76.0,
+    "end": 76.56
+  },
+  {
+    "word": "lies",
+    "start": 76.72,
+    "end": 76.88
+  },
+  {
+    "word": "scattered",
+    "start": 76.96,
+    "end": 77.28
+  },
+  {
+    "word": "around",
+    "start": 77.44,
+    "end": 77.6
+  },
+  {
+    "word": "him.",
+    "start": 77.68,
+    "end": 78.0
+  },
+  {
+    "word": "His",
+    "start": 78.08,
+    "end": 78.16
+  },
+  {
+    "word": "fanny",
+    "start": 78.24,
+    "end": 78.48
+  },
+  {
+    "word": "pack",
+    "start": 78.6,
+    "end": 78.72
+  },
+  {
+    "word": "is",
+    "start": 78.8,
+    "end": 78.88
+  },
+  {
+    "word": "unzipped,",
+    "start": 78.96,
+    "end": 79.52
+  },
+  {
+    "word": "but",
+    "start": 79.6,
+    "end": 79.68
+  },
+  {
+    "word": "the",
+    "start": 79.76,
+    "end": 79.84
+  },
+  {
+    "word": "gold",
+    "start": 80.0,
+    "end": 80.16
+  },
+  {
+    "word": "is",
+    "start": 80.24,
+    "end": 80.32
+  },
+  {
+    "word": "still",
+    "start": 80.4,
+    "end": 80.56
+  },
+  {
+    "word": "inside.",
+    "start": 80.64,
+    "end": 81.28
+  },
+  {
+    "word": "Near",
+    "start": 81.36,
+    "end": 81.52
+  },
+  {
+    "word": "his",
+    "start": 81.64,
+    "end": 81.76
+  },
+  {
+    "word": "body",
+    "start": 81.96,
+    "end": 82.16
+  },
+  {
+    "word": "lies",
+    "start": 82.28,
+    "end": 82.4
+  },
+  {
+    "word": "the",
+    "start": 82.44,
+    "end": 82.48
+  },
+  {
+    "word": "Toyota",
+    "start": 82.56,
+    "end": 82.96
+  },
+  {
+    "word": "key",
+    "start": 83.04,
+    "end": 83.2
+  },
+  {
+    "word": "he",
+    "start": 83.28,
+    "end": 83.44
+  },
+  {
+    "word": "couldn't",
+    "start": 83.52,
+    "end": 83.76
+  },
+  {
+    "word": "find.",
+    "start": 83.96,
+    "end": 84.24
+  },
+  {
+    "word": "And",
+    "start": 84.32,
+    "end": 84.4
+  },
+  {
+    "word": "in",
+    "start": 84.44,
+    "end": 84.48
+  },
+  {
+    "word": "his",
+    "start": 84.56,
+    "end": 84.64
+  },
+  {
+    "word": "hand",
+    "start": 84.72,
+    "end": 85.12
+  },
+  {
+    "word": "is",
+    "start": 85.2,
+    "end": 85.28
+  },
+  {
+    "word": "a",
+    "start": 85.36,
+    "end": 85.44
+  },
+  {
+    "word": "long",
+    "start": 85.56,
+    "end": 85.68
+  },
+  {
+    "word": "strand",
+    "start": 85.84,
+    "end": 86.24
+  },
+  {
+    "word": "of",
+    "start": 86.36,
+    "end": 86.48
+  },
+  {
+    "word": "someone",
+    "start": 86.64,
+    "end": 86.8
+  },
+  {
+    "word": "else's",
+    "start": 86.92,
+    "end": 87.2
+  },
+  {
+    "word": "hair.",
+    "start": 87.36,
+    "end": 87.76
+  },
+  {
+    "word": "Decades",
+    "start": 87.88,
+    "end": 88.24
+  },
+  {
+    "word": "later,",
+    "start": 88.32,
+    "end": 88.72
+  },
+  {
+    "word": "the",
+    "start": 88.8,
+    "end": 88.88
+  },
+  {
+    "word": "case",
+    "start": 88.96,
+    "end": 89.28
+  },
+  {
+    "word": "is",
+    "start": 89.36,
+    "end": 89.52
+  },
+  {
+    "word": "still",
+    "start": 89.72,
+    "end": 89.92
+  },
+  {
+    "word": "unsolved.",
+    "start": 90.08,
+    "end": 90.8
+  }
+]

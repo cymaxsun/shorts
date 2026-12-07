@@ -3,7 +3,7 @@ import {evalEase, type V3} from "../../lib/camera";
 type Step = {landAt: number; distance: number; clearance?: number};
 type Contact = {ankle: V3; toe: V3};
 
-export function footfallTrack(start: number, from: V3, to: V3, steps: readonly Step[], stance = .15) {
+export function footfallTrack(start: number, from: V3, to: V3, steps: readonly Step[], stance = .095) {
   const dx = to[0] - from[0];
   const dz = to[2] - from[2];
   const length = Math.hypot(dx, dz);
@@ -39,7 +39,7 @@ export function footfallTrack(start: number, from: V3, to: V3, steps: readonly S
     }
 
     const center = (positions[0] + positions[1]) * .5;
-    const at: V3 = [from[0] + dx * center, Math.min(.022, lift * .10), from[2] + dz * center];
+    const at: V3 = [from[0] + dx * center, Math.min(.03, lift * .13), from[2] + dz * center];
     return {at, feet, phase, walking: t > start && t < steps[steps.length - 1].landAt};
   };
 }

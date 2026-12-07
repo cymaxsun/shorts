@@ -1,3 +1,11 @@
+import { BlenderWorkbench } from "./videos/blender-workbench/BlenderWorkbench";
+import { BlenderEeveeWorkbench } from "./videos/blender-workbench/BlenderEeveeWorkbench";
+import { calculateStickCardMetadata, StickCardSequence } from "./lib/blender";
+import { FPS as WORKBENCH_FPS, FRAMES as WORKBENCH_FRAMES } from "./videos/blender-workbench/direction";
+import { UpsideDownCryoPod } from "./videos/upside-down-cryo-pod/UpsideDownCryoPod";
+import { UpsideDownCryoPodEevee } from "./videos/upside-down-cryo-pod/UpsideDownCryoPodEevee";
+import { calculateCryoScreenMetadata, CryoScreenSequence } from "./videos/upside-down-cryo-pod/CryoScreens";
+import { CRYO_FPS, CRYO_FRAMES } from "./videos/upside-down-cryo-pod/direction";
 import { FrozenOrchard, FRAMES as ORCHARD_FRAMES } from "./videos/frozen-orchard/FrozenOrchard";
 import { HoldingHands } from "./videos/holding-hands-add-on/HoldingHands";
 import { FPS as HANDS_FPS, FRAMES as HANDS_FRAMES } from "./videos/holding-hands-add-on/story";
@@ -30,9 +38,152 @@ import { SHOWCASE_FPS, SHOWCASE_FRAMES, UpgradeShowcase } from "./videos/upgrade
 import { BulletTrainBeak } from "./videos/bullet-train-beak/BulletTrainBeak";
 import { BulletTrainPbrTest } from "./videos/bullet-train-beak/PbrTest";
 import { FPS as BULLET_TRAIN_FPS, FRAMES as BULLET_TRAIN_FRAMES } from "./videos/bullet-train-beak/story";
+import { TaipeiDamper } from "./videos/taipei-101-damper/TaipeiDamper";
+import { FRAMES as DAMPER_FRAMES } from "./videos/taipei-101-damper/storyDirection";
+import { TaipeiDamperOpening } from "./videos/taipei-101-damper/TaipeiDamperOpening";
+import { OPENING_FPS as DAMPER_FPS, OPENING_FRAMES as DAMPER_OPENING_FRAMES } from "./videos/taipei-101-damper/openingDirection";
+import { RjukanSunMirrors } from "./videos/rjukan-sun-mirrors/RjukanSunMirrors";
+import { FPS as RJUKAN_FPS, FRAMES as RJUKAN_FRAMES } from "./videos/rjukan-sun-mirrors/direction";
+import { HammeredGolfBalls } from "./videos/hammered-golf-balls/HammeredGolfBalls";
+import { FPS as GOLF_FPS, FRAMES as GOLF_FRAMES } from "./videos/hammered-golf-balls/direction";
+import { AgloePaperTown } from "./videos/agloe-paper-town/AgloePaperTown";
+import { FPS as AGLOE_FPS, FRAMES as AGLOE_FRAMES } from "./videos/agloe-paper-town/direction";
+import {
+  MotelDraft, MOTEL_DRAFT_FPS, MOTEL_DRAFT_FRAMES, MOTEL_POV_FRAMES,
+} from "./videos/motel-room-he-never-entered/MotelDraft";
+import { MotelDoorway } from "./videos/motel-room-he-never-entered/MotelDoorway";
+import { DOORWAY_FPS, DOORWAY_FRAMES } from "./videos/motel-room-he-never-entered/direction";
 
 const Root = () => (
   <>
+    <Composition
+      id="UpsideDownCryoPod"
+      component={UpsideDownCryoPodEevee}
+      durationInFrames={CRYO_FRAMES}
+      fps={CRYO_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="UpsideDownCryoPodWebGL"
+      component={UpsideDownCryoPod}
+      durationInFrames={CRYO_FRAMES}
+      fps={CRYO_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="CryoCard"
+      component={StickCardSequence}
+      durationInFrames={1}
+      fps={CRYO_FPS}
+      width={750}
+      height={1250}
+      defaultProps={{ trackSrc: "upside-down-cryo-pod/cards/visitor.json" }}
+      calculateMetadata={calculateStickCardMetadata}
+    />
+    <Composition
+      id="CryoScreen"
+      component={CryoScreenSequence}
+      durationInFrames={1}
+      fps={CRYO_FPS}
+      width={512}
+      height={340}
+      defaultProps={{ kind: "ecg" as const, from: 0, count: 1 }}
+      calculateMetadata={calculateCryoScreenMetadata}
+    />
+    <Composition
+      id="BlenderWorkbench"
+      component={BlenderWorkbench}
+      durationInFrames={WORKBENCH_FRAMES}
+      fps={WORKBENCH_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BlenderEeveeWorkbench"
+      component={BlenderEeveeWorkbench}
+      durationInFrames={WORKBENCH_FRAMES}
+      fps={WORKBENCH_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BlenderWorkbenchCard"
+      component={StickCardSequence}
+      durationInFrames={WORKBENCH_FRAMES}
+      fps={WORKBENCH_FPS}
+      width={750}
+      height={1250}
+      defaultProps={{ trackSrc: "blender-workbench/card_track.json" }}
+      calculateMetadata={calculateStickCardMetadata}
+    />
+    <Composition
+      id="MotelDoorway"
+      component={MotelDoorway}
+      durationInFrames={DOORWAY_FRAMES}
+      fps={DOORWAY_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="MotelFirstDraft"
+      component={MotelDraft}
+      defaultProps={{variant: "motel" as const}}
+      durationInFrames={MOTEL_DRAFT_FRAMES}
+      fps={MOTEL_DRAFT_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="MotelDoorwayDraft"
+      component={MotelDraft}
+      defaultProps={{variant: "pov" as const}}
+      durationInFrames={MOTEL_POV_FRAMES}
+      fps={MOTEL_DRAFT_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="AgloePaperTown"
+      component={AgloePaperTown}
+      durationInFrames={AGLOE_FRAMES}
+      fps={AGLOE_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="HammeredGolfBalls"
+      component={HammeredGolfBalls}
+      durationInFrames={GOLF_FRAMES}
+      fps={GOLF_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="RjukanSunMirrors"
+      component={RjukanSunMirrors}
+      durationInFrames={RJUKAN_FRAMES}
+      fps={RJUKAN_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TaipeiDamper"
+      component={TaipeiDamper}
+      durationInFrames={DAMPER_FRAMES}
+      fps={DAMPER_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TaipeiDamperOpening"
+      component={TaipeiDamperOpening}
+      durationInFrames={DAMPER_OPENING_FRAMES}
+      fps={DAMPER_FPS}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="FrozenOrchard"
       component={FrozenOrchard}

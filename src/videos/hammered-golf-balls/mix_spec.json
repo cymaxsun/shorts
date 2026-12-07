@@ -1,0 +1,423 @@
+{
+  "duration_s": 63.50,
+  "target_lufs": -14.1,
+  "duck_db": -5.0,
+  "voice": {
+    "path": "src/videos/hammered-golf-balls/voice/voice.wav",
+    "gain_db": 0,
+    "start_s": 0.0666667
+  },
+  "music": [
+    {
+      "track": "out/hammered-golf-balls/score.wav",
+      "start_s": 0.0,
+      "end_s": 42.15,
+      "offset_s": 0.0,
+      "gain_db": -8.4,
+      "fade_in": 0.2,
+      "fade_out": 0.32
+    },
+    {
+      "track": "out/hammered-golf-balls/score.wav",
+      "start_s": 43.55,
+      "end_s": 63.36,
+      "offset_s": 43.55,
+      "gain_db": -8.0,
+      "fade_in": 0.45,
+      "fade_out": 0.14
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "assets/audio/foley/golf/hammer_hit_wood.wav",
+      "at_s": 0.625,
+      "gain_db": -9.5,
+      "pan": -0.04,
+      "af": "highpass=f=85,lowpass=f=8500"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_bench_thud.wav",
+      "at_s": 0.625,
+      "gain_db": -13.5,
+      "pan": -0.04,
+      "af": "highpass=f=70,lowpass=f=4200"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_steel_1.wav",
+      "at_s": 0.625,
+      "gain_db": -14.0,
+      "pan": -0.02,
+      "af": "highpass=f=650,lowpass=f=9200"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_hit_wood.wav",
+      "at_s": 1.625,
+      "gain_db": -10.2,
+      "pan": -0.03,
+      "af": "highpass=f=85,lowpass=f=8200"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_bench_thud.wav",
+      "at_s": 1.625,
+      "gain_db": -14.2,
+      "pan": -0.03,
+      "af": "highpass=f=70,lowpass=f=4000"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_steel_2.wav",
+      "at_s": 1.625,
+      "gain_db": -14.8,
+      "pan": -0.01,
+      "af": "highpass=f=650,lowpass=f=9000"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_hit_wood.wav",
+      "at_s": 2.655,
+      "gain_db": -10.8,
+      "pan": -0.02,
+      "af": "highpass=f=85,lowpass=f=8000"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_bench_thud.wav",
+      "at_s": 2.655,
+      "gain_db": -14.8,
+      "pan": -0.02,
+      "af": "highpass=f=70,lowpass=f=3800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_steel_3.wav",
+      "at_s": 2.655,
+      "gain_db": -15.5,
+      "pan": 0.0,
+      "af": "highpass=f=650,lowpass=f=8800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/wind_swoosh.mp3",
+      "at_s": 4.15,
+      "trim_s": 1.45,
+      "gain_db": -14.5,
+      "pan": 0.14,
+      "fade_in": 0.12,
+      "fade_out": 0.35,
+      "af": "highpass=f=100,lowpass=f=2600"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 6.20,
+      "trim_s": 1.0,
+      "gain_db": -15.5,
+      "pan": 0.18,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=120,lowpass=f=2400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/sea_waves_birds.mp3",
+      "at_s": 4.6,
+      "trim_s": 6.6,
+      "gain_db": -22.5,
+      "pan": 0.0,
+      "fade_in": 0.65,
+      "fade_out": 0.85,
+      "af": "highpass=f=240,lowpass=f=4400"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 10.25,
+      "trim_s": 1.25,
+      "gain_db": -14.0,
+      "pan": -0.18,
+      "fade_in": 0.10,
+      "fade_out": 0.30,
+      "af": "highpass=f=110,lowpass=f=2500"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_stones.mp3",
+      "at_s": 10.9,
+      "trim_s": 5.1,
+      "gain_db": -20.5,
+      "pan": -0.08,
+      "fade_in": 0.3,
+      "fade_out": 0.45,
+      "af": "highpass=f=260,lowpass=f=4200"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 14.10,
+      "trim_s": 1.0,
+      "gain_db": -15.5,
+      "pan": -0.14,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=120,lowpass=f=2400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_hit_wood.wav",
+      "at_s": 14.825,
+      "gain_db": -13.5,
+      "pan": -0.10,
+      "af": "highpass=f=110,lowpass=f=5800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_bench_thud.wav",
+      "at_s": 14.825,
+      "gain_db": -17.5,
+      "pan": -0.10,
+      "af": "highpass=f=90,lowpass=f=3200"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_steel_4.wav",
+      "at_s": 14.825,
+      "gain_db": -18.0,
+      "pan": -0.08,
+      "af": "highpass=f=650,lowpass=f=6200"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_hit_wood.wav",
+      "at_s": 15.825,
+      "gain_db": -14.2,
+      "pan": -0.10,
+      "af": "highpass=f=110,lowpass=f=5600"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_bench_thud.wav",
+      "at_s": 15.825,
+      "gain_db": -18.2,
+      "pan": -0.10,
+      "af": "highpass=f=90,lowpass=f=3000"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_steel_5.wav",
+      "at_s": 15.825,
+      "gain_db": -18.8,
+      "pan": -0.08,
+      "af": "highpass=f=650,lowpass=f=6000"
+    },
+    {
+      "sound": "sfx:crowd_laugh",
+      "at_s": 16.55,
+      "trim_s": 2.1,
+      "gain_db": -24.5,
+      "pan": 0.22,
+      "fade_in": 0.18,
+      "fade_out": 0.45,
+      "af": "lowpass=f=3100"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 22.20,
+      "trim_s": 1.0,
+      "gain_db": -16.0,
+      "pan": 0.12,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=120,lowpass=f=2400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_stones.mp3",
+      "at_s": 22.1,
+      "trim_s": 2.4,
+      "gain_db": -22.0,
+      "pan": -0.05,
+      "fade_in": 0.2,
+      "fade_out": 0.3,
+      "af": "highpass=f=260,lowpass=f=3800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_grass.mp3",
+      "at_s": 25.55,
+      "trim_s": 2.65,
+      "gain_db": -19.5,
+      "pan": 0.05,
+      "fade_in": 0.2,
+      "fade_out": 0.35,
+      "af": "highpass=f=240,lowpass=f=4400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/wind_swoosh.mp3",
+      "at_s": 26.90,
+      "trim_s": 1.15,
+      "gain_db": -16.5,
+      "pan": 0.10,
+      "fade_in": 0.12,
+      "fade_out": 0.30,
+      "af": "highpass=f=110,lowpass=f=2400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/golf_shot_air.mp3",
+      "at_s": 29.86,
+      "trim_s": 0.56,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "af": "highpass=f=140,lowpass=f=6800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/golf_sharp_hit.mp3",
+      "at_s": 29.87,
+      "trim_s": 0.45,
+      "gain_db": -14.0,
+      "pan": 0.02,
+      "af": "highpass=f=280,lowpass=f=6400"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 30.75,
+      "trim_s": 0.95,
+      "gain_db": -14.5,
+      "pan": 0.18,
+      "fade_in": 0.06,
+      "fade_out": 0.25,
+      "af": "highpass=f=120,lowpass=f=2600"
+    },
+    {
+      "sound": "assets/audio/foley/golf/golf_powerful.mp3",
+      "at_s": 36.64,
+      "trim_s": 0.66,
+      "gain_db": -8.5,
+      "pan": 0.04,
+      "af": "highpass=f=120,lowpass=f=7200"
+    },
+    {
+      "sound": "assets/audio/foley/golf/golf_whistle.mp3",
+      "at_s": 36.61,
+      "trim_s": 0.65,
+      "gain_db": -13.0,
+      "pan": 0.12,
+      "af": "highpass=f=280,lowpass=f=6000"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 37.35,
+      "trim_s": 1.15,
+      "gain_db": -13.5,
+      "pan": 0.20,
+      "fade_in": 0.08,
+      "fade_out": 0.30,
+      "af": "highpass=f=110,lowpass=f=2700"
+    },
+    {
+      "sound": "sfx:crowd_cheer",
+      "at_s": 40.35,
+      "trim_s": 2.35,
+      "gain_db": -17.5,
+      "pan": 0.0,
+      "fade_in": 0.25,
+      "fade_out": 0.45,
+      "af": "lowpass=f=3800"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 42.28,
+      "trim_s": 0.85,
+      "gain_db": -15.0,
+      "pan": 0.10,
+      "fade_in": 0.06,
+      "fade_out": 0.22,
+      "af": "highpass=f=120,lowpass=f=2500"
+    },
+    {
+      "sound": "assets/audio/foley/golf/wind_blowing.mp3",
+      "at_s": 42.35,
+      "trim_s": 3.2,
+      "gain_db": -19.5,
+      "pan": 0.0,
+      "fade_in": 0.25,
+      "fade_out": 0.35,
+      "af": "highpass=f=180,lowpass=f=3400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/wind_blowing.mp3",
+      "at_s": 45.3,
+      "trim_s": 3.2,
+      "gain_db": -19.5,
+      "pan": -0.05,
+      "fade_in": 0.3,
+      "fade_out": 0.35,
+      "af": "highpass=f=180,lowpass=f=3400"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 48.48,
+      "trim_s": 0.95,
+      "gain_db": -14.5,
+      "pan": 0.16,
+      "fade_in": 0.06,
+      "fade_out": 0.25,
+      "af": "highpass=f=120,lowpass=f=2500"
+    },
+    {
+      "sound": "assets/audio/foley/golf/wind_blowing.mp3",
+      "at_s": 48.75,
+      "trim_s": 3.2,
+      "gain_db": -22.5,
+      "pan": 0.05,
+      "fade_in": 0.3,
+      "fade_out": 0.45,
+      "af": "highpass=f=340,lowpass=f=4200"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 53.20,
+      "trim_s": 1.05,
+      "gain_db": -14.5,
+      "pan": -0.12,
+      "fade_in": 0.08,
+      "fade_out": 0.28,
+      "af": "highpass=f=110,lowpass=f=2500"
+    },
+    {
+      "sound": "assets/audio/foley/golf/golf_bounce.mp3",
+      "at_s": 55.47,
+      "trim_s": 0.65,
+      "gain_db": -12.5,
+      "pan": 0.06,
+      "af": "highpass=f=150,lowpass=f=4800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/golf_bounce.mp3",
+      "at_s": 56.02,
+      "trim_s": 0.60,
+      "gain_db": -16.5,
+      "pan": 0.08,
+      "af": "highpass=f=180,lowpass=f=4200"
+    },
+    {
+      "sound": "sfx:whoosh_fast",
+      "at_s": 58.22,
+      "trim_s": 0.95,
+      "gain_db": -13.5,
+      "pan": -0.10,
+      "fade_in": 0.06,
+      "fade_out": 0.24,
+      "af": "highpass=f=110,lowpass=f=2600"
+    },
+    {
+      "sound": "assets/audio/foley/golf/sea_waves_birds.mp3",
+      "at_s": 58.35,
+      "trim_s": 5.1,
+      "gain_db": -21.5,
+      "pan": 0.0,
+      "fade_in": 0.35,
+      "fade_out": 0.12,
+      "af": "highpass=f=200,lowpass=f=4600"
+    },
+    {
+      "sound": "assets/audio/foley/golf/water_plunge.mp3",
+      "at_s": 62.87,
+      "trim_s": 0.62,
+      "gain_db": -9.0,
+      "pan": 0.0,
+      "fade_out": 0.08,
+      "af": "highpass=f=120,lowpass=f=6000"
+    },
+    {
+      "sound": "assets/audio/foley/golf/sea_splash.mp3",
+      "at_s": 62.91,
+      "trim_s": 0.58,
+      "gain_db": -10.5,
+      "pan": 0.0,
+      "fade_out": 0.08,
+      "af": "highpass=f=200,lowpass=f=6800"
+    }
+  ]
+}

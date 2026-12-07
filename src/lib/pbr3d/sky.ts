@@ -71,11 +71,12 @@ void main() {
     float r = hash3(cell);
     if (r > 0.86) {
       vec3 centre = cell + 0.3 + 0.4 * vec3(hash3(cell + 3.1), hash3(cell + 7.7), hash3(cell + 1.9));
-      float size = 0.13 + 0.12 * hash3(cell + 5.3);
+      float brightness = hash3(cell + 5.3);
+      float size = 0.055 + 0.12 * brightness * brightness;
       float dist = length(p - centre);
-      float twinkle = 0.75 + 0.25 * sin(uTime * (2.0 + 3.0 * r) + r * 40.0);
-      float star = smoothstep(size, size * 0.35, dist) * twinkle;
-      col += vec3(1.0, 0.97, 0.92) * star * 3.2 * uStars * smoothstep(0.02, 0.22, h);
+      float twinkle = 0.92 + 0.08 * sin(uTime * (2.0 + 3.0 * r) + r * 40.0);
+      float star = (1.0 - smoothstep(size * 0.22, size, dist)) * twinkle * mix(0.22, 1.65, brightness);
+      col += vec3(1.0, 0.97, 0.92) * star * uStars * smoothstep(0.07, 0.27, h);
     }
   }
 
@@ -96,7 +97,7 @@ void main() {
     col = mix(col, cloud, cover * smoothstep(0.0, 0.12, h) * 0.92);
   }
 
-  if (h < 0.0) col = uHorizon;
+  col = mix(uHorizon, col, smoothstep(-0.025, 0.045, h));
   gl_FragColor = vec4(col * uExposure, 1.0);
 }`;
 

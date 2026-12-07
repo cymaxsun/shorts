@@ -14,6 +14,12 @@ This guide covers all 33 animated shorts in the local archive. Each short is ass
 6. **Read the hook in one breath over the first visual beat.** Aim for about 3–5 seconds to establish the premise. The roller coaster opening takes about 2.3 seconds and the emperor-and-jar opening takes about 5.2. The blacksmith takes about 6.3 seconds because both objects are needed to understand the contradiction.
 7. **Scope the claim and keep the delivery plain.** Ground the surprise in the documented fact, the actual test, or the stated fictional premise. Let the receipt, test result, or changed behavior do the work. Read for unsupported superlatives, invented personal stakes, vague promises, and unnatural line readings. Use a spoken question when it sharpens a puzzle the audience can already see.
 
+## Rules for endings (retention & impact)
+
+1. **Cut at the peak of the climax, not after it.** Hold the final outcome in suspense while the brief `"You see,"` mechanism lands (typically 1–2 plain sentences), then resolve the hero and cut on the exact moment the rival's approach fails or the consequence lands (e.g., *"...just as the rival's cart hits the bottom of that perfect circle"* / *"...right as a train rolls onto it"* / *"...drops straight onto the pirate's deck"*).
+2. **Never add a summary moral or epilogue.** Skip wrap-up lines (*"And that's why..."*) and *"the next morning..."* epilogues — the moment viewers sense the conflict is already resolved, they swipe before the final beat.
+3. **Zero trailing hold (`0.0–0.25 s` tail).** Across the top-performing archive clips, the cut lands right on the final spoken syllable (0.00–0.20 s tail). Never pad 1–2 seconds of silence after the last word.
+
 ## Rules by archetype
 
 ### 1. Unlikely fix

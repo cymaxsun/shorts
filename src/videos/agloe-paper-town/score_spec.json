@@ -1,0 +1,149 @@
+{
+  "soundfont": "generaluser",
+  "mix_profile": "minimal",
+  "bpm": 98,
+  "beats_per_bar": 4,
+  "swing": 0.03,
+  "humanize_ms": 7,
+  "seed": 1938,
+  "duration_s": 63.2,
+  "fade_out_s": 0.18,
+  "synth_gain": 0.78,
+  "reverb_room": 0.28,
+  "reverb_damp": 0.68,
+  "reverb_level": 0.26,
+  "instruments": {
+    "bass": {
+      "preset": "upright_bass",
+      "pan": 63,
+      "vol": 89,
+      "reverb": 7
+    },
+    "wood": {
+      "preset": "marimba",
+      "pan": 44,
+      "vol": 80,
+      "reverb": 11
+    },
+    "pizz": {
+      "preset": "pizzicato",
+      "pan": 78,
+      "vol": 82,
+      "reverb": 12
+    },
+    "nylon": {
+      "preset": "nylon",
+      "pan": 52,
+      "vol": 80,
+      "reverb": 13
+    },
+    "vibes": {
+      "preset": "vibraphone",
+      "pan": 74,
+      "vol": 78,
+      "reverb": 14
+    },
+    "drums": {
+      "preset": "drums",
+      "pan": 64,
+      "vol": 60,
+      "reverb": 8
+    }
+  },
+  "sections": [
+    {
+      "name": "Hook fake dot and assistant question",
+      "bars": 4,
+      "chords": ["Am", "Am", "Dm", "E7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.86},
+        "wood": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.62}
+      },
+      "melodies": {
+        "vibes": [
+          [1.0, "E5", 0.45, 52],
+          [3.5, "C5", 0.50, 56],
+          [9.0, "D5", 0.45, 54],
+          [13.5, "G#4", 0.52, 58]
+        ]
+      }
+    },
+    {
+      "name": "Rival copying and empty crossroads trap",
+      "bars": 7,
+      "chords": ["Am", "Dm", "F", "E7", "Am", "G", "E7"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.86},
+        "pizz": {"pattern": "pizz_curious", "octave": 4, "vel": 0.64}
+      },
+      "melodies": {
+        "nylon": [
+          [1.5, "A4", 0.42, 56],
+          [5.5, "D5", 0.48, 56],
+          [9.5, "C5", 0.44, 58],
+          [13.5, "B4", 0.50, 56],
+          [17.5, "E5", 0.45, 58],
+          [21.5, "D5", 0.45, 56],
+          [25.5, "G#4", 0.52, 58]
+        ]
+      }
+    },
+    {
+      "name": "Freezes on rival map and Gotcha slam",
+      "bars": 6,
+      "chords": ["Am", "Am", "Dm", "F", "E7", "Am"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.92},
+        "wood": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.70},
+        "drums": {"pattern": "drums_tick", "octave": 3, "vel": 0.58}
+      },
+      "melodies": {
+        "pizz": [
+          [2.0, "E5", 0.35, 62],
+          [6.0, "A5", 0.38, 66],
+          [10.0, "F5", 0.40, 64],
+          [14.0, "E5", 0.42, 66],
+          [18.0, "B4", 0.48, 68],
+          [22.0, "A4", 0.46, 66]
+        ]
+      }
+    },
+    {
+      "name": "Prove it drive out and store reveal",
+      "bars": 6,
+      "chords": ["Dm", "Am", "F", "E7", "Am", "G"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.90},
+        "wood": {"pattern": "marimba_pulse", "octave": 4, "vel": 0.66},
+        "pizz": {"pattern": "pizz_curious", "octave": 4, "vel": 0.66}
+      },
+      "melodies": {
+        "vibes": [
+          [1.0, "D5", 0.50, 58],
+          [5.0, "E5", 0.48, 60],
+          [9.5, "F5", 0.50, 62],
+          [13.5, "G#5", 0.48, 64],
+          [17.5, "A5", 0.54, 68],
+          [21.5, "G5", 0.52, 66]
+        ]
+      }
+    },
+    {
+      "name": "Welcome to town button",
+      "bars": 3,
+      "chords": ["Dm", "E7", "Am"],
+      "patterns": {
+        "bass": {"pattern": "bass_minimal", "octave": 2, "vel": 0.94},
+        "pizz": {"pattern": "pizz_sneak", "octave": 4, "vel": 0.72},
+        "drums": {"pattern": "drums_tick", "octave": 3, "vel": 0.64}
+      },
+      "melodies": {
+        "vibes": [
+          [1.0, "F5", 0.45, 64],
+          [4.5, "E5", 0.45, 66],
+          [8.0, "A5", 0.70, 74]
+        ]
+      }
+    }
+  ]
+}

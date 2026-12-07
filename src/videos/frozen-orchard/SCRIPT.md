@@ -1,4 +1,4 @@
-# She froze the orchard to save it
+# She froze her entire orchard
 
 ## Facts and sources
 
@@ -13,16 +13,18 @@
 
 ## Narration
 
-She froze the orchard to save it.
+She froze her entire orchard.
 
-On the coldest night of spring, she opened the valve and the sprinklers came on. Across the fence, her competitor watched the water freeze right on the peach blossoms. “You're gonna break every branch you've got.”
+You see, everything she owned rode on this peach crop, and her neighbor was waiting for one bad year to buy her out. When a freak spring freeze hit, she didn’t cover her trees—she turned the sprinklers on full blast.
 
-By midnight, one branch was bent so low it brushed the ground. He shone his flashlight through the ice. “You can still shut it off.”
+He laughed as ice sealed every bloom. “You just handed me your farm!”
 
-She stepped over the branch and checked the next sprinkler. Across the fence, his trees were dry. Every branch was still standing straight.
+By sunrise, her orchard looked wrecked. Snapped limbs littered the grass, and one heavy branch bent all the way to the dirt. His trees stood dry and spotless—and he waved a buyout offer over the fence.
 
-When the ice melted, that low branch lifted off the ground. By July, it was brushing the grass again, this time under the weight of the peaches. Across the fence, her competitor barely had enough to fill a basket.
+She didn’t sign. All morning, she calmly watched the sun hit the ice—already sure her crop would be better than his.
 
-Every time fresh water froze around her blossoms, it gave off a little heat. The air kept getting colder. The blossoms under the ice stayed just warm enough to live.
+What her neighbor didn’t know is that when water turns to ice, it actually gives off heat. So while the bitter air quietly killed his dry blossoms, every fresh layer of freezing water kept hers just warm enough to live.
 
-The next time a freeze came through, she heard sprinklers before she even got out of bed. They were on his side of the fence.
+By July, that low branch was brushing the grass again—under the weight of the peaches.
+
+And her neighbour’s trees, basically bare.

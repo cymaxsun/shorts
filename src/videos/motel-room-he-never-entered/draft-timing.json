@@ -1,0 +1,1587 @@
+{
+  "motel": {
+    "seconds": 55.08658333333333,
+    "cuts": [
+      {
+        "shot": "lobby",
+        "start": 0.0
+      },
+      {
+        "shot": "site",
+        "start": 1.668125
+      },
+      {
+        "shot": "door",
+        "start": 5.348416666666667
+      },
+      {
+        "shot": "ticket",
+        "start": 10.534791666666667
+      },
+      {
+        "shot": "drive",
+        "start": 15.453708333333333
+      },
+      {
+        "shot": "gas",
+        "start": 20.003166666666665
+      },
+      {
+        "shot": "lobby",
+        "start": 26.09958333333333
+      },
+      {
+        "shot": "counter",
+        "start": 30.882791666666666
+      },
+      {
+        "shot": "site",
+        "start": 35.23308333333333
+      },
+      {
+        "shot": "cash",
+        "start": 38.50358333333333
+      },
+      {
+        "shot": "key",
+        "start": 48.03820833333333
+      }
+    ],
+    "words": [
+      {
+        "word": "He",
+        "start": 0.0,
+        "end": 0.19
+      },
+      {
+        "word": "checked",
+        "start": 0.19,
+        "end": 0.597
+      },
+      {
+        "word": "into",
+        "start": 0.597,
+        "end": 0.865
+      },
+      {
+        "word": "one",
+        "start": 0.865,
+        "end": 1.081
+      },
+      {
+        "word": "motel.",
+        "start": 1.081,
+        "end": 1.398
+      },
+      {
+        "word": "He",
+        "start": 1.668,
+        "end": 1.82
+      },
+      {
+        "word": "was",
+        "start": 1.82,
+        "end": 1.993
+      },
+      {
+        "word": "found",
+        "start": 1.993,
+        "end": 2.246
+      },
+      {
+        "word": "dead",
+        "start": 2.246,
+        "end": 2.461
+      },
+      {
+        "word": "at",
+        "start": 2.461,
+        "end": 2.612
+      },
+      {
+        "word": "another.",
+        "start": 2.612,
+        "end": 2.939
+      },
+      {
+        "word": "That",
+        "start": 3.209,
+        "end": 3.466
+      },
+      {
+        "word": "one",
+        "start": 3.466,
+        "end": 3.674
+      },
+      {
+        "word": "was",
+        "start": 3.674,
+        "end": 3.882
+      },
+      {
+        "word": "still",
+        "start": 3.882,
+        "end": 4.186
+      },
+      {
+        "word": "under",
+        "start": 4.186,
+        "end": 4.491
+      },
+      {
+        "word": "construction.",
+        "start": 4.491,
+        "end": 5.078
+      },
+      {
+        "word": "Days",
+        "start": 5.348,
+        "end": 5.595
+      },
+      {
+        "word": "earlier,",
+        "start": 5.595,
+        "end": 5.969
+      },
+      {
+        "word": "he\u2019d",
+        "start": 5.969,
+        "end": 6.167
+      },
+      {
+        "word": "pulled",
+        "start": 6.167,
+        "end": 6.501
+      },
+      {
+        "word": "money",
+        "start": 6.501,
+        "end": 6.792
+      },
+      {
+        "word": "from",
+        "start": 6.792,
+        "end": 7.038
+      },
+      {
+        "word": "his",
+        "start": 7.038,
+        "end": 7.237
+      },
+      {
+        "word": "savings",
+        "start": 7.237,
+        "end": 7.611
+      },
+      {
+        "word": "and",
+        "start": 7.611,
+        "end": 7.81
+      },
+      {
+        "word": "told",
+        "start": 7.81,
+        "end": 8.056
+      },
+      {
+        "word": "a",
+        "start": 8.056,
+        "end": 8.23
+      },
+      {
+        "word": "friend",
+        "start": 8.23,
+        "end": 8.563
+      },
+      {
+        "word": "he",
+        "start": 8.563,
+        "end": 8.738
+      },
+      {
+        "word": "thought",
+        "start": 8.738,
+        "end": 9.112
+      },
+      {
+        "word": "someone",
+        "start": 9.112,
+        "end": 9.487
+      },
+      {
+        "word": "wanted",
+        "start": 9.487,
+        "end": 9.82
+      },
+      {
+        "word": "him",
+        "start": 9.82,
+        "end": 10.019
+      },
+      {
+        "word": "dead.",
+        "start": 10.019,
+        "end": 10.265
+      },
+      {
+        "word": "He",
+        "start": 10.535,
+        "end": 10.761
+      },
+      {
+        "word": "bought",
+        "start": 10.761,
+        "end": 11.195
+      },
+      {
+        "word": "a",
+        "start": 11.195,
+        "end": 11.421
+      },
+      {
+        "word": "ticket",
+        "start": 11.421,
+        "end": 11.855
+      },
+      {
+        "word": "to",
+        "start": 11.855,
+        "end": 12.081
+      },
+      {
+        "word": "Germany,",
+        "start": 12.081,
+        "end": 12.568
+      },
+      {
+        "word": "turned",
+        "start": 12.568,
+        "end": 13.002
+      },
+      {
+        "word": "it",
+        "start": 13.002,
+        "end": 13.228
+      },
+      {
+        "word": "in,",
+        "start": 13.228,
+        "end": 13.455
+      },
+      {
+        "word": "then",
+        "start": 13.455,
+        "end": 13.775
+      },
+      {
+        "word": "flew",
+        "start": 13.775,
+        "end": 14.095
+      },
+      {
+        "word": "to",
+        "start": 14.095,
+        "end": 14.321
+      },
+      {
+        "word": "Washington,",
+        "start": 14.321,
+        "end": 14.957
+      },
+      {
+        "word": "D.C.",
+        "start": 14.957,
+        "end": 15.184
+      },
+      {
+        "word": "From",
+        "start": 15.454,
+        "end": 15.728
+      },
+      {
+        "word": "there",
+        "start": 15.728,
+        "end": 16.052
+      },
+      {
+        "word": "he",
+        "start": 16.052,
+        "end": 16.245
+      },
+      {
+        "word": "drove",
+        "start": 16.245,
+        "end": 16.569
+      },
+      {
+        "word": "to",
+        "start": 16.569,
+        "end": 16.763
+      },
+      {
+        "word": "Tennessee,",
+        "start": 16.763,
+        "end": 17.266
+      },
+      {
+        "word": "where",
+        "start": 17.266,
+        "end": 17.59
+      },
+      {
+        "word": "investigators",
+        "start": 17.59,
+        "end": 18.253
+      },
+      {
+        "word": "could",
+        "start": 18.253,
+        "end": 18.577
+      },
+      {
+        "word": "find",
+        "start": 18.577,
+        "end": 18.851
+      },
+      {
+        "word": "no",
+        "start": 18.851,
+        "end": 19.045
+      },
+      {
+        "word": "one",
+        "start": 19.045,
+        "end": 19.265
+      },
+      {
+        "word": "he",
+        "start": 19.265,
+        "end": 19.459
+      },
+      {
+        "word": "knew.",
+        "start": 19.459,
+        "end": 19.733
+      },
+      {
+        "word": "At",
+        "start": 20.003,
+        "end": 20.225
+      },
+      {
+        "word": "a",
+        "start": 20.225,
+        "end": 20.447
+      },
+      {
+        "word": "gas",
+        "start": 20.447,
+        "end": 20.7
+      },
+      {
+        "word": "station,",
+        "start": 20.7,
+        "end": 21.177
+      },
+      {
+        "word": "his",
+        "start": 21.177,
+        "end": 21.43
+      },
+      {
+        "word": "rental-car",
+        "start": 21.43,
+        "end": 22.007
+      },
+      {
+        "word": "key",
+        "start": 22.007,
+        "end": 22.26
+      },
+      {
+        "word": "wouldn\u2019t",
+        "start": 22.26,
+        "end": 22.737
+      },
+      {
+        "word": "work.",
+        "start": 22.737,
+        "end": 23.051
+      },
+      {
+        "word": "The",
+        "start": 23.321,
+        "end": 23.506
+      },
+      {
+        "word": "tow",
+        "start": 23.506,
+        "end": 23.69
+      },
+      {
+        "word": "driver",
+        "start": 23.69,
+        "end": 24.0
+      },
+      {
+        "word": "said",
+        "start": 24.0,
+        "end": 24.229
+      },
+      {
+        "word": "it",
+        "start": 24.229,
+        "end": 24.391
+      },
+      {
+        "word": "belonged",
+        "start": 24.391,
+        "end": 24.776
+      },
+      {
+        "word": "to",
+        "start": 24.776,
+        "end": 24.937
+      },
+      {
+        "word": "a",
+        "start": 24.937,
+        "end": 25.099
+      },
+      {
+        "word": "different",
+        "start": 25.099,
+        "end": 25.519
+      },
+      {
+        "word": "rental.",
+        "start": 25.519,
+        "end": 25.83
+      },
+      {
+        "word": "He",
+        "start": 26.1,
+        "end": 26.253
+      },
+      {
+        "word": "dropped",
+        "start": 26.253,
+        "end": 26.584
+      },
+      {
+        "word": "him",
+        "start": 26.584,
+        "end": 26.759
+      },
+      {
+        "word": "off",
+        "start": 26.759,
+        "end": 26.934
+      },
+      {
+        "word": "at",
+        "start": 26.934,
+        "end": 27.087
+      },
+      {
+        "word": "a",
+        "start": 27.087,
+        "end": 27.241
+      },
+      {
+        "word": "motel.",
+        "start": 27.241,
+        "end": 27.498
+      },
+      {
+        "word": "The",
+        "start": 27.768,
+        "end": 27.973
+      },
+      {
+        "word": "lobby",
+        "start": 27.973,
+        "end": 28.273
+      },
+      {
+        "word": "camera",
+        "start": 28.273,
+        "end": 28.618
+      },
+      {
+        "word": "caught",
+        "start": 28.618,
+        "end": 28.963
+      },
+      {
+        "word": "him",
+        "start": 28.963,
+        "end": 29.168
+      },
+      {
+        "word": "going",
+        "start": 29.168,
+        "end": 29.468
+      },
+      {
+        "word": "in",
+        "start": 29.468,
+        "end": 29.648
+      },
+      {
+        "word": "and",
+        "start": 29.648,
+        "end": 29.853
+      },
+      {
+        "word": "out",
+        "start": 29.853,
+        "end": 30.058
+      },
+      {
+        "word": "five",
+        "start": 30.058,
+        "end": 30.312
+      },
+      {
+        "word": "times.",
+        "start": 30.312,
+        "end": 30.613
+      },
+      {
+        "word": "When",
+        "start": 30.883,
+        "end": 31.151
+      },
+      {
+        "word": "he",
+        "start": 31.151,
+        "end": 31.341
+      },
+      {
+        "word": "finally",
+        "start": 31.341,
+        "end": 31.75
+      },
+      {
+        "word": "paid,",
+        "start": 31.75,
+        "end": 32.018
+      },
+      {
+        "word": "he",
+        "start": 32.018,
+        "end": 32.208
+      },
+      {
+        "word": "took",
+        "start": 32.208,
+        "end": 32.476
+      },
+      {
+        "word": "the",
+        "start": 32.476,
+        "end": 32.693
+      },
+      {
+        "word": "room",
+        "start": 32.693,
+        "end": 32.961
+      },
+      {
+        "word": "key",
+        "start": 32.961,
+        "end": 33.178
+      },
+      {
+        "word": "and",
+        "start": 33.178,
+        "end": 33.394
+      },
+      {
+        "word": "walked",
+        "start": 33.394,
+        "end": 33.758
+      },
+      {
+        "word": "out",
+        "start": 33.758,
+        "end": 33.974
+      },
+      {
+        "word": "without",
+        "start": 33.974,
+        "end": 34.383
+      },
+      {
+        "word": "his",
+        "start": 34.383,
+        "end": 34.599
+      },
+      {
+        "word": "change.",
+        "start": 34.599,
+        "end": 34.963
+      },
+      {
+        "word": "By",
+        "start": 35.233,
+        "end": 35.437
+      },
+      {
+        "word": "morning,",
+        "start": 35.437,
+        "end": 35.875
+      },
+      {
+        "word": "workers",
+        "start": 35.875,
+        "end": 36.313
+      },
+      {
+        "word": "found",
+        "start": 36.313,
+        "end": 36.653
+      },
+      {
+        "word": "him",
+        "start": 36.653,
+        "end": 36.885
+      },
+      {
+        "word": "at",
+        "start": 36.885,
+        "end": 37.089
+      },
+      {
+        "word": "the",
+        "start": 37.089,
+        "end": 37.321
+      },
+      {
+        "word": "unfinished",
+        "start": 37.321,
+        "end": 37.893
+      },
+      {
+        "word": "motel.",
+        "start": 37.893,
+        "end": 38.234
+      },
+      {
+        "word": "About",
+        "start": 38.504,
+        "end": 38.816
+      },
+      {
+        "word": "four",
+        "start": 38.816,
+        "end": 39.081
+      },
+      {
+        "word": "thousand",
+        "start": 39.081,
+        "end": 39.525
+      },
+      {
+        "word": "dollars",
+        "start": 39.525,
+        "end": 39.928
+      },
+      {
+        "word": "in",
+        "start": 39.928,
+        "end": 40.114
+      },
+      {
+        "word": "three",
+        "start": 40.114,
+        "end": 40.427
+      },
+      {
+        "word": "currencies",
+        "start": 40.427,
+        "end": 40.953
+      },
+      {
+        "word": "lay",
+        "start": 40.953,
+        "end": 41.166
+      },
+      {
+        "word": "around",
+        "start": 41.166,
+        "end": 41.524
+      },
+      {
+        "word": "him.",
+        "start": 41.524,
+        "end": 41.737
+      },
+      {
+        "word": "His",
+        "start": 42.007,
+        "end": 42.195
+      },
+      {
+        "word": "gold",
+        "start": 42.195,
+        "end": 42.428
+      },
+      {
+        "word": "and",
+        "start": 42.428,
+        "end": 42.616
+      },
+      {
+        "word": "jewelry",
+        "start": 42.616,
+        "end": 42.97
+      },
+      {
+        "word": "were",
+        "start": 42.97,
+        "end": 43.203
+      },
+      {
+        "word": "still",
+        "start": 43.203,
+        "end": 43.478
+      },
+      {
+        "word": "there.",
+        "start": 43.478,
+        "end": 43.754
+      },
+      {
+        "word": "Investigators",
+        "start": 44.024,
+        "end": 44.691
+      },
+      {
+        "word": "found",
+        "start": 44.691,
+        "end": 45.016
+      },
+      {
+        "word": "a",
+        "start": 45.016,
+        "end": 45.211
+      },
+      {
+        "word": "long",
+        "start": 45.211,
+        "end": 45.487
+      },
+      {
+        "word": "strand",
+        "start": 45.487,
+        "end": 45.86
+      },
+      {
+        "word": "of",
+        "start": 45.86,
+        "end": 46.055
+      },
+      {
+        "word": "someone",
+        "start": 46.055,
+        "end": 46.474
+      },
+      {
+        "word": "else\u2019s",
+        "start": 46.474,
+        "end": 46.8
+      },
+      {
+        "word": "hair",
+        "start": 46.8,
+        "end": 47.076
+      },
+      {
+        "word": "in",
+        "start": 47.076,
+        "end": 47.271
+      },
+      {
+        "word": "his",
+        "start": 47.271,
+        "end": 47.493
+      },
+      {
+        "word": "hand.",
+        "start": 47.493,
+        "end": 47.768
+      },
+      {
+        "word": "And",
+        "start": 48.038,
+        "end": 48.254
+      },
+      {
+        "word": "according",
+        "start": 48.254,
+        "end": 48.745
+      },
+      {
+        "word": "to",
+        "start": 48.745,
+        "end": 48.934
+      },
+      {
+        "word": "later",
+        "start": 48.934,
+        "end": 49.25
+      },
+      {
+        "word": "reporting,",
+        "start": 49.25,
+        "end": 49.742
+      },
+      {
+        "word": "the",
+        "start": 49.742,
+        "end": 49.957
+      },
+      {
+        "word": "rental-car",
+        "start": 49.957,
+        "end": 50.448
+      },
+      {
+        "word": "key",
+        "start": 50.448,
+        "end": 50.664
+      },
+      {
+        "word": "he\u2019d",
+        "start": 50.664,
+        "end": 50.88
+      },
+      {
+        "word": "been",
+        "start": 50.88,
+        "end": 51.147
+      },
+      {
+        "word": "looking",
+        "start": 51.147,
+        "end": 51.554
+      },
+      {
+        "word": "for",
+        "start": 51.554,
+        "end": 51.769
+      },
+      {
+        "word": "turned",
+        "start": 51.769,
+        "end": 52.132
+      },
+      {
+        "word": "up",
+        "start": 52.132,
+        "end": 52.321
+      },
+      {
+        "word": "near",
+        "start": 52.321,
+        "end": 52.588
+      },
+      {
+        "word": "his",
+        "start": 52.588,
+        "end": 52.804
+      },
+      {
+        "word": "body.",
+        "start": 52.804,
+        "end": 53.071
+      },
+      {
+        "word": "The",
+        "start": 53.341,
+        "end": 53.556
+      },
+      {
+        "word": "killing",
+        "start": 53.556,
+        "end": 53.962
+      },
+      {
+        "word": "remains",
+        "start": 53.962,
+        "end": 54.368
+      },
+      {
+        "word": "unsolved.",
+        "start": 54.368,
+        "end": 54.817
+      }
+    ]
+  },
+  "pov": {
+    "seconds": 40.541291666666666,
+    "cuts": [
+      {
+        "shot": "door",
+        "start": 0.0
+      },
+      {
+        "shot": "ticket",
+        "start": 2.64375
+      },
+      {
+        "shot": "drive",
+        "start": 9.200083333333334
+      },
+      {
+        "shot": "gas",
+        "start": 14.5155
+      },
+      {
+        "shot": "lobby",
+        "start": 21.209458333333334
+      },
+      {
+        "shot": "counter",
+        "start": 24.463875
+      },
+      {
+        "shot": "site",
+        "start": 29.197041666666667
+      },
+      {
+        "shot": "cash",
+        "start": 34.52075
+      }
+    ],
+    "words": [
+      {
+        "word": "Your",
+        "start": 0.0,
+        "end": 0.246
+      },
+      {
+        "word": "friend",
+        "start": 0.246,
+        "end": 0.58
+      },
+      {
+        "word": "thinks",
+        "start": 0.58,
+        "end": 0.914
+      },
+      {
+        "word": "someone",
+        "start": 0.914,
+        "end": 1.289
+      },
+      {
+        "word": "is",
+        "start": 1.289,
+        "end": 1.463
+      },
+      {
+        "word": "going",
+        "start": 1.463,
+        "end": 1.755
+      },
+      {
+        "word": "to",
+        "start": 1.755,
+        "end": 1.929
+      },
+      {
+        "word": "kill",
+        "start": 1.929,
+        "end": 2.175
+      },
+      {
+        "word": "him.",
+        "start": 2.175,
+        "end": 2.374
+      },
+      {
+        "word": "To",
+        "start": 2.644,
+        "end": 2.873
+      },
+      {
+        "word": "escape,",
+        "start": 2.873,
+        "end": 3.313
+      },
+      {
+        "word": "he",
+        "start": 3.313,
+        "end": 3.542
+      },
+      {
+        "word": "buys",
+        "start": 3.542,
+        "end": 3.866
+      },
+      {
+        "word": "a",
+        "start": 3.866,
+        "end": 4.096
+      },
+      {
+        "word": "plane",
+        "start": 4.096,
+        "end": 4.479
+      },
+      {
+        "word": "ticket",
+        "start": 4.479,
+        "end": 4.919
+      },
+      {
+        "word": "to",
+        "start": 4.919,
+        "end": 5.148
+      },
+      {
+        "word": "Germany,",
+        "start": 5.148,
+        "end": 5.641
+      },
+      {
+        "word": "then",
+        "start": 5.641,
+        "end": 5.966
+      },
+      {
+        "word": "ditches",
+        "start": 5.966,
+        "end": 6.459
+      },
+      {
+        "word": "it",
+        "start": 6.459,
+        "end": 6.688
+      },
+      {
+        "word": "and",
+        "start": 6.688,
+        "end": 6.95
+      },
+      {
+        "word": "flies",
+        "start": 6.95,
+        "end": 7.333
+      },
+      {
+        "word": "to",
+        "start": 7.333,
+        "end": 7.563
+      },
+      {
+        "word": "Washington,",
+        "start": 7.563,
+        "end": 8.207
+      },
+      {
+        "word": "D.C.,",
+        "start": 8.207,
+        "end": 8.437
+      },
+      {
+        "word": "instead.",
+        "start": 8.437,
+        "end": 8.93
+      },
+      {
+        "word": "From",
+        "start": 9.2,
+        "end": 9.491
+      },
+      {
+        "word": "there,",
+        "start": 9.491,
+        "end": 9.836
+      },
+      {
+        "word": "he",
+        "start": 9.836,
+        "end": 10.042
+      },
+      {
+        "word": "drives",
+        "start": 10.042,
+        "end": 10.436
+      },
+      {
+        "word": "a",
+        "start": 10.436,
+        "end": 10.642
+      },
+      {
+        "word": "rental",
+        "start": 10.642,
+        "end": 11.037
+      },
+      {
+        "word": "car",
+        "start": 11.037,
+        "end": 11.272
+      },
+      {
+        "word": "to",
+        "start": 11.272,
+        "end": 11.478
+      },
+      {
+        "word": "Tennessee,",
+        "start": 11.478,
+        "end": 12.013
+      },
+      {
+        "word": "where",
+        "start": 12.013,
+        "end": 12.357
+      },
+      {
+        "word": "investigators",
+        "start": 12.357,
+        "end": 13.062
+      },
+      {
+        "word": "said",
+        "start": 13.062,
+        "end": 13.354
+      },
+      {
+        "word": "he",
+        "start": 13.354,
+        "end": 13.559
+      },
+      {
+        "word": "knew",
+        "start": 13.559,
+        "end": 13.851
+      },
+      {
+        "word": "nobody.",
+        "start": 13.851,
+        "end": 14.245
+      },
+      {
+        "word": "At",
+        "start": 14.515,
+        "end": 14.719
+      },
+      {
+        "word": "a",
+        "start": 14.719,
+        "end": 14.922
+      },
+      {
+        "word": "gas",
+        "start": 14.922,
+        "end": 15.154
+      },
+      {
+        "word": "station,",
+        "start": 15.154,
+        "end": 15.591
+      },
+      {
+        "word": "the",
+        "start": 15.591,
+        "end": 15.823
+      },
+      {
+        "word": "rental",
+        "start": 15.823,
+        "end": 16.212
+      },
+      {
+        "word": "key",
+        "start": 16.212,
+        "end": 16.444
+      },
+      {
+        "word": "wouldn\u2019t",
+        "start": 16.444,
+        "end": 16.881
+      },
+      {
+        "word": "work.",
+        "start": 16.881,
+        "end": 17.169
+      },
+      {
+        "word": "A",
+        "start": 17.439,
+        "end": 17.601
+      },
+      {
+        "word": "tow",
+        "start": 17.601,
+        "end": 17.786
+      },
+      {
+        "word": "driver",
+        "start": 17.786,
+        "end": 18.096
+      },
+      {
+        "word": "said",
+        "start": 18.096,
+        "end": 18.326
+      },
+      {
+        "word": "it",
+        "start": 18.326,
+        "end": 18.488
+      },
+      {
+        "word": "was",
+        "start": 18.488,
+        "end": 18.673
+      },
+      {
+        "word": "for",
+        "start": 18.673,
+        "end": 18.857
+      },
+      {
+        "word": "a",
+        "start": 18.857,
+        "end": 19.02
+      },
+      {
+        "word": "different",
+        "start": 19.02,
+        "end": 19.441
+      },
+      {
+        "word": "car",
+        "start": 19.441,
+        "end": 19.626
+      },
+      {
+        "word": "and",
+        "start": 19.626,
+        "end": 19.81
+      },
+      {
+        "word": "dropped",
+        "start": 19.81,
+        "end": 20.159
+      },
+      {
+        "word": "him",
+        "start": 20.159,
+        "end": 20.344
+      },
+      {
+        "word": "at",
+        "start": 20.344,
+        "end": 20.506
+      },
+      {
+        "word": "a",
+        "start": 20.506,
+        "end": 20.668
+      },
+      {
+        "word": "motel.",
+        "start": 20.668,
+        "end": 20.939
+      },
+      {
+        "word": "The",
+        "start": 21.209,
+        "end": 21.428
+      },
+      {
+        "word": "lobby",
+        "start": 21.428,
+        "end": 21.747
+      },
+      {
+        "word": "camera",
+        "start": 21.747,
+        "end": 22.114
+      },
+      {
+        "word": "caught",
+        "start": 22.114,
+        "end": 22.481
+      },
+      {
+        "word": "him",
+        "start": 22.481,
+        "end": 22.699
+      },
+      {
+        "word": "coming",
+        "start": 22.699,
+        "end": 23.066
+      },
+      {
+        "word": "and",
+        "start": 23.066,
+        "end": 23.284
+      },
+      {
+        "word": "going",
+        "start": 23.284,
+        "end": 23.603
+      },
+      {
+        "word": "five",
+        "start": 23.603,
+        "end": 23.874
+      },
+      {
+        "word": "times.",
+        "start": 23.874,
+        "end": 24.194
+      },
+      {
+        "word": "He",
+        "start": 24.464,
+        "end": 24.674
+      },
+      {
+        "word": "finally",
+        "start": 24.674,
+        "end": 25.127
+      },
+      {
+        "word": "paid",
+        "start": 25.127,
+        "end": 25.424
+      },
+      {
+        "word": "for",
+        "start": 25.424,
+        "end": 25.664
+      },
+      {
+        "word": "a",
+        "start": 25.664,
+        "end": 25.874
+      },
+      {
+        "word": "room,",
+        "start": 25.874,
+        "end": 26.172
+      },
+      {
+        "word": "took",
+        "start": 26.172,
+        "end": 26.469
+      },
+      {
+        "word": "the",
+        "start": 26.469,
+        "end": 26.709
+      },
+      {
+        "word": "key,",
+        "start": 26.709,
+        "end": 26.949
+      },
+      {
+        "word": "and",
+        "start": 26.949,
+        "end": 27.189
+      },
+      {
+        "word": "walked",
+        "start": 27.189,
+        "end": 27.592
+      },
+      {
+        "word": "out",
+        "start": 27.592,
+        "end": 27.831
+      },
+      {
+        "word": "without",
+        "start": 27.831,
+        "end": 28.284
+      },
+      {
+        "word": "his",
+        "start": 28.284,
+        "end": 28.524
+      },
+      {
+        "word": "change.",
+        "start": 28.524,
+        "end": 28.927
+      },
+      {
+        "word": "The",
+        "start": 29.197,
+        "end": 29.441
+      },
+      {
+        "word": "next",
+        "start": 29.441,
+        "end": 29.743
+      },
+      {
+        "word": "morning,",
+        "start": 29.743,
+        "end": 30.204
+      },
+      {
+        "word": "workers",
+        "start": 30.204,
+        "end": 30.664
+      },
+      {
+        "word": "found",
+        "start": 30.664,
+        "end": 31.021
+      },
+      {
+        "word": "him",
+        "start": 31.021,
+        "end": 31.265
+      },
+      {
+        "word": "dead",
+        "start": 31.265,
+        "end": 31.568
+      },
+      {
+        "word": "outside",
+        "start": 31.568,
+        "end": 32.028
+      },
+      {
+        "word": "another",
+        "start": 32.028,
+        "end": 32.488
+      },
+      {
+        "word": "motel,",
+        "start": 32.488,
+        "end": 32.846
+      },
+      {
+        "word": "still",
+        "start": 32.846,
+        "end": 33.204
+      },
+      {
+        "word": "under",
+        "start": 33.204,
+        "end": 33.561
+      },
+      {
+        "word": "construction.",
+        "start": 33.561,
+        "end": 34.251
+      },
+      {
+        "word": "About",
+        "start": 34.521,
+        "end": 34.824
+      },
+      {
+        "word": "four",
+        "start": 34.824,
+        "end": 35.08
+      },
+      {
+        "word": "thousand",
+        "start": 35.08,
+        "end": 35.511
+      },
+      {
+        "word": "dollars",
+        "start": 35.511,
+        "end": 35.9
+      },
+      {
+        "word": "in",
+        "start": 35.9,
+        "end": 36.082
+      },
+      {
+        "word": "cash",
+        "start": 36.082,
+        "end": 36.338
+      },
+      {
+        "word": "lay",
+        "start": 36.338,
+        "end": 36.544
+      },
+      {
+        "word": "scattered",
+        "start": 36.544,
+        "end": 37.015
+      },
+      {
+        "word": "around",
+        "start": 37.015,
+        "end": 37.362
+      },
+      {
+        "word": "him.",
+        "start": 37.362,
+        "end": 37.569
+      },
+      {
+        "word": "In",
+        "start": 37.839,
+        "end": 38.014
+      },
+      {
+        "word": "his",
+        "start": 38.014,
+        "end": 38.215
+      },
+      {
+        "word": "hand",
+        "start": 38.215,
+        "end": 38.463
+      },
+      {
+        "word": "was",
+        "start": 38.463,
+        "end": 38.663
+      },
+      {
+        "word": "a",
+        "start": 38.663,
+        "end": 38.839
+      },
+      {
+        "word": "strand",
+        "start": 38.839,
+        "end": 39.176
+      },
+      {
+        "word": "of",
+        "start": 39.176,
+        "end": 39.351
+      },
+      {
+        "word": "someone",
+        "start": 39.351,
+        "end": 39.729
+      },
+      {
+        "word": "else\u2019s",
+        "start": 39.729,
+        "end": 40.023
+      },
+      {
+        "word": "hair.",
+        "start": 40.023,
+        "end": 40.271
+      }
+    ]
+  }
+}

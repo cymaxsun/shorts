@@ -1,0 +1,421 @@
+{
+  "duration_s": 91.6,
+  "target_lufs": -14.1,
+  "duck_db": -4.8,
+  "voice": {
+    "path": "src/videos/motel-room-he-never-entered/voice/voice.wav",
+    "gain_db": 0
+  },
+  "music": [
+    {
+      "start_s": 0.0,
+      "end_s": 34.45,
+      "track": "out/motel-doorway/v2/audio/score.wav",
+      "offset_s": 0.0,
+      "gain_db": -8.2,
+      "fade_in": 0.08,
+      "fade_out": 0.36
+    },
+    {
+      "start_s": 35.55,
+      "end_s": 56.75,
+      "track": "out/motel-doorway/v2/audio/score.wav",
+      "offset_s": 35.55,
+      "gain_db": -8.4,
+      "fade_in": 0.3,
+      "fade_out": 0.4
+    },
+    {
+      "start_s": 57.95,
+      "end_s": 61.35,
+      "track": "out/motel-doorway/v2/audio/score.wav",
+      "offset_s": 57.95,
+      "gain_db": -9.0,
+      "fade_in": 0.4,
+      "fade_out": 0.2
+    },
+    {
+      "start_s": 62.6,
+      "end_s": 91.6,
+      "track": "out/motel-doorway/v2/audio/score.wav",
+      "offset_s": 62.6,
+      "gain_db": -7.8,
+      "fade_in": 0.45,
+      "fade_out": 1.2
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "out/motel-doorway/flight/ambience-porch-room.wav",
+      "at_s": 0.0,
+      "gain_db": -25.5,
+      "fade_in": 0.05,
+      "fade_out": 0.3,
+      "af": "lowpass=f=2400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-porch-room.wav",
+      "at_s": 5.4,
+      "gain_db": -26.5,
+      "fade_in": 0.4,
+      "fade_out": 0.3,
+      "offset_s": 1.2,
+      "trim_s": 3.5,
+      "af": "lowpass=f=2200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-porch-door.wav",
+      "at_s": 0.0,
+      "gain_db": -18.5,
+      "fade_in": 0.01,
+      "fade_out": 0.1,
+      "af": "lowpass=f=4200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-road-gas.wav",
+      "at_s": 8.55,
+      "gain_db": -21.0,
+      "fade_in": 0.25,
+      "fade_out": 0.3,
+      "offset_s": 4.0,
+      "trim_s": 4.5,
+      "af": "lowpass=f=2000"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-road-gas.wav",
+      "at_s": 18.0,
+      "gain_db": -21.5,
+      "fade_in": 0.2,
+      "fade_out": 0.3,
+      "offset_s": 1.0,
+      "trim_s": 4.0,
+      "af": "lowpass=f=2000"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-road-gas.wav",
+      "at_s": 27.65,
+      "gain_db": -19.5,
+      "fade_in": 0.1,
+      "fade_out": 0.4,
+      "af": "lowpass=f=2400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-road-gas.wav",
+      "at_s": 38.9,
+      "gain_db": -20.0,
+      "fade_in": 0.5,
+      "fade_out": 0.25,
+      "offset_s": 3.0,
+      "trim_s": 3.6,
+      "af": "lowpass=f=2400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-lobby.wav",
+      "at_s": 42.2,
+      "gain_db": -23.5,
+      "fade_in": 0.1,
+      "fade_out": 0.6,
+      "af": "lowpass=f=2600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-lobby.wav",
+      "at_s": 49.7,
+      "gain_db": -24.0,
+      "fade_in": 0.6,
+      "fade_out": 0.3,
+      "offset_s": 0.6,
+      "trim_s": 7.1,
+      "af": "lowpass=f=2600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-porch-room.wav",
+      "at_s": 56.6,
+      "gain_db": -28.0,
+      "fade_in": 0.1,
+      "fade_out": 0.2,
+      "offset_s": 2.0,
+      "trim_s": 2.1,
+      "af": "lowpass=f=1100"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-morning-site.wav",
+      "at_s": 58.45,
+      "gain_db": -27.0,
+      "fade_in": 0.15,
+      "fade_out": 0.2,
+      "offset_s": 0.5,
+      "trim_s": 4.0,
+      "af": "lowpass=f=900"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-morning-site.wav",
+      "at_s": 62.1,
+      "gain_db": -23.0,
+      "fade_in": 0.12,
+      "fade_out": 0.5,
+      "af": "lowpass=f=2200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-morning-site.wav",
+      "at_s": 73.4,
+      "gain_db": -23.5,
+      "fade_in": 0.5,
+      "fade_out": 0.5,
+      "offset_s": 0.5,
+      "trim_s": 11.0,
+      "af": "lowpass=f=2200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/ambience-morning-site.wav",
+      "at_s": 84.0,
+      "gain_db": -24.0,
+      "fade_in": 0.5,
+      "fade_out": 1.0,
+      "offset_s": 0.5,
+      "trim_s": 7.6,
+      "af": "lowpass=f=2000"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-ticket-slide.wav",
+      "at_s": 5.3,
+      "gain_db": -24.0,
+      "fade_in": 0.02,
+      "fade_out": 0.12,
+      "af": "lowpass=f=4200"
+    },
+    {
+      "sound": "assets/audio/starter/sfx/mixkit/foley/money_coins.mp3",
+      "at_s": 7.55,
+      "gain_db": -27.0,
+      "fade_in": 0.02,
+      "fade_out": 0.3,
+      "trim_s": 1.0,
+      "af": "lowpass=f=5200"
+    },
+    {
+      "sound": "assets/audio/starter/sfx/mixkit/foley/door_heavy_sliding.mp3",
+      "at_s": 18.45,
+      "gain_db": -27.0,
+      "fade_in": 0.02,
+      "fade_out": 0.3,
+      "trim_s": 1.0,
+      "af": "lowpass=f=1800,highpass=f=120"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-ticket-slide.wav",
+      "at_s": 17.048,
+      "gain_db": -21.5,
+      "fade_in": 0.02,
+      "fade_out": 0.12,
+      "af": "lowpass=f=4600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/cabin-rumble.wav",
+      "at_s": 21.6,
+      "gain_db": -16.5,
+      "fade_in": 0.08,
+      "fade_out": 0.2,
+      "af": "lowpass=f=2200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/cabin-rumble.wav",
+      "at_s": 23.5,
+      "gain_db": -18.0,
+      "fade_in": 0.2,
+      "fade_out": 0.3,
+      "offset_s": 0.3,
+      "trim_s": 1.0,
+      "af": "lowpass=f=2000"
+    },
+    {
+      "sound": "out/motel-doorway/flight/runway-pass.wav",
+      "at_s": 24.05,
+      "gain_db": -15.5,
+      "fade_in": 0.08,
+      "fade_out": 0.4,
+      "af": "lowpass=f=2600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-ignition-key.wav",
+      "at_s": 34.228,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "trim_s": 0.6,
+      "af": "lowpass=f=6200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-ignition-key.wav",
+      "at_s": 35.183,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 0.6,
+      "trim_s": 1.15,
+      "af": "lowpass=f=6200"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-forecourt.wav",
+      "at_s": 36.359,
+      "gain_db": -19.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "trim_s": 1.0,
+      "af": "lowpass=f=4600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-forecourt.wav",
+      "at_s": 37.376,
+      "gain_db": -19.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 1.0,
+      "trim_s": 0.4,
+      "af": "lowpass=f=4600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-forecourt.wav",
+      "at_s": 39.864,
+      "gain_db": -19.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 2.4,
+      "trim_s": 1.4,
+      "af": "lowpass=f=4600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-lobby-counter.wav",
+      "at_s": 48.95,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "trim_s": 0.9,
+      "af": "lowpass=f=5400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-lobby-counter.wav",
+      "at_s": 52.385,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 0.9,
+      "trim_s": 0.6,
+      "af": "lowpass=f=5400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-lobby-counter.wav",
+      "at_s": 53.395,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 1.5,
+      "trim_s": 0.35,
+      "af": "lowpass=f=5400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-lobby-counter.wav",
+      "at_s": 53.992,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 1.85,
+      "trim_s": 0.45,
+      "af": "lowpass=f=5400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-lobby-counter.wav",
+      "at_s": 54.735,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 2.3,
+      "trim_s": 1.55,
+      "af": "lowpass=f=5400"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-lobby-counter.wav",
+      "at_s": 56.476,
+      "gain_db": -16.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 3.85,
+      "trim_s": 0.8,
+      "af": "lowpass=f=5400"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_grass.mp3",
+      "at_s": 42.35,
+      "gain_db": -24.0,
+      "fade_in": 0.02,
+      "fade_out": 0.2,
+      "offset_s": 2.6,
+      "trim_s": 1.0,
+      "af": "lowpass=f=2800"
+    },
+    {
+      "sound": "assets/audio/foley/golf/hammer_bench_thud.wav",
+      "at_s": 43.8,
+      "gain_db": -24.0,
+      "fade_in": 0.02,
+      "fade_out": 0.2,
+      "trim_s": 0.5,
+      "af": "lowpass=f=700"
+    },
+    {
+      "sound": "assets/audio/foley/golf/steps_grass.mp3",
+      "at_s": 44.1,
+      "gain_db": -26.0,
+      "fade_in": 0.02,
+      "fade_out": 0.2,
+      "offset_s": 2.6,
+      "trim_s": 0.85,
+      "af": "lowpass=f=2400"
+    },
+    {
+      "sound": "assets/audio/starter/sfx/mixkit/impacts/impact_whoosh_deep.mp3",
+      "at_s": 61.35,
+      "gain_db": -21.0,
+      "fade_in": 0.02,
+      "fade_out": 0.6,
+      "trim_s": 1.6,
+      "af": "lowpass=f=1600"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-site-discovery.wav",
+      "at_s": 62.247,
+      "gain_db": -18.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "trim_s": 2.0,
+      "af": "lowpass=f=4800"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-site-discovery.wav",
+      "at_s": 66.278,
+      "gain_db": -18.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 2.9,
+      "trim_s": 1.6,
+      "af": "lowpass=f=4800"
+    },
+    {
+      "sound": "out/motel-doorway/flight/foley-site-discovery.wav",
+      "at_s": 73.847,
+      "gain_db": -18.5,
+      "fade_in": 0.01,
+      "fade_out": 0.06,
+      "offset_s": 5.5,
+      "trim_s": 3.0,
+      "af": "lowpass=f=4800"
+    },
+    {
+      "sound": "out/motel-doorway/flight/evidence-tone.wav",
+      "at_s": 84.35,
+      "gain_db": -22.0,
+      "fade_in": 0.02,
+      "fade_out": 0.4,
+      "af": "lowpass=f=3000"
+    }
+  ]
+}

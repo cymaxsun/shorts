@@ -1,0 +1,137 @@
+{
+  "duration_s": 53.3,
+  "target_lufs": -14.1,
+  "duck_db": -4.7,
+  "voice": {
+    "path": "src/videos/rjukan-sun-mirrors/voice/voice.wav",
+    "gain_db": 0,
+    "start_s": 0.0666667
+  },
+  "music": [
+    {
+      "track": "out/rjukan-sun-mirrors/score.wav",
+      "start_s": 0,
+      "end_s": 42.32,
+      "offset_s": 0,
+      "gain_db": -8,
+      "fade_in": 0.24,
+      "fade_out": 0.34
+    },
+    {
+      "track": "out/rjukan-sun-mirrors/score.wav",
+      "start_s": 44.23,
+      "end_s": 53.3,
+      "offset_s": 43.73,
+      "gain_db": -7.5,
+      "fade_in": 0.65,
+      "fade_out": 0.55
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "sfx:impact_wood",
+      "at_s": 0.38,
+      "trim_s": 0.5,
+      "gain_db": -19,
+      "pan": -0.16,
+      "af": "lowpass=f=3300"
+    },
+    {
+      "sound": "sfx:whoosh_cinematic",
+      "at_s": 1.17,
+      "trim_s": 1.48,
+      "gain_db": -21,
+      "pan": 0.12,
+      "af": "lowpass=f=3100"
+    },
+    {
+      "sound": "sfx:punch_hit",
+      "at_s": 20.40,
+      "trim_s": 0.24,
+      "gain_db": -23,
+      "pan": 0.24,
+      "af": "lowpass=f=1250"
+    },
+    {
+      "sound": "sfx:money_coins",
+      "at_s": 21.25,
+      "trim_s": 0.47,
+      "gain_db": -21,
+      "pan": 0.18,
+      "af": "lowpass=f=4700"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 4.4,
+      "trim_s": 0.83,
+      "gain_db": -23,
+      "pan": -0.23,
+      "af": "lowpass=f=2870"
+    },
+    {
+      "sound": "sfx:door_knock",
+      "at_s": 16.89,
+      "trim_s": 0.43,
+      "gain_db": -24,
+      "pan": -0.23,
+      "af": "lowpass=f=2900"
+    },
+    {
+      "sound": "sfx:punch_hit",
+      "at_s": 21.75,
+      "trim_s": 0.26,
+      "gain_db": -22,
+      "pan": 0.06,
+      "af": "lowpass=f=1250"
+    },
+    {
+      "sound": "sfx:pop_click",
+      "at_s": 27.56,
+      "trim_s": 0.22,
+      "gain_db": -25,
+      "pan": 0.1,
+      "af": "lowpass=f=2600"
+    },
+    {
+      "sound": "sfx:whoosh_air",
+      "at_s": 42.36,
+      "trim_s": 1.64,
+      "gain_db": -27,
+      "pan": 0,
+      "af": "lowpass=f=1800"
+    },
+    {
+      "sound": "sfx:whoosh_cinematic",
+      "at_s": 44.49,
+      "trim_s": 1.32,
+      "gain_db": -23,
+      "pan": -0.14,
+      "af": "lowpass=f=3000"
+    },
+    {
+      "sound": "sfx:crowd_cheer",
+      "at_s": 47.88,
+      "trim_s": 4.6,
+      "gain_db": -24,
+      "pan": 0.08,
+      "fade_in": 0.64,
+      "fade_out": 0.82,
+      "af": "lowpass=f=3200"
+    },
+    {
+      "sound": "sfx:pop_light",
+      "at_s": 46.09,
+      "trim_s": 0.33,
+      "gain_db": -29,
+      "pan": 0.18,
+      "af": "highpass=f=300,lowpass=f=4100"
+    },
+    {
+      "sound": "assets/audio/generated/mountain_wind_bed.wav",
+      "at_s": 41.6,
+      "gain_db": -14,
+      "pan": 0,
+      "af": "lowpass=f=900"
+    }
+  ]
+}
