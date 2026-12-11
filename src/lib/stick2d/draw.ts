@@ -5,7 +5,10 @@
 import { Pen, blobPts, headBlob, mul, mix, INK, type Blob } from "../../../templates/bridge/toon";
 import {
   ArmPose,
+  FaceState,
   HandPropKind,
+  HandShape,
+  StickBody,
   StickBuild,
   StickCharacterSpec,
   StickExpr,
@@ -26,13 +29,59 @@ const TONGUE = "#eb6c78";
 const rad = (d: number) => (d * Math.PI) / 180;
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 
-const BUILDS: Record<StickBuild, { a: number; torso: number; legs: number; tw: number }> = {
-  // Sleek Rick's Clips stick-figure proportions (~3.7 HH tall, crisp slightly smaller head & slim pill torso)
-  adult: { a: 104, torso: 1.16, legs: 1.48, tw: 0.68 },
-  stout: { a: 106, torso: 1.18, legs: 1.42, tw: 0.78 },
-  tall:  { a: 102, torso: 1.22, legs: 1.58, tw: 0.64 },
-  kid:   { a: 100, torso: 0.90, legs: 1.06, tw: 0.66 },
+type BodyDims = {
+  a: number; torso: number; legs: number; tw: number; // head size, torso/leg length (HH), torso width (x head width)
+  shape: number; round: number; limbs: number; hips: number; vary: number;
 };
+const LEGACY_BODY = { shape: 0, round: 0, limbs: 1, hips: 1, vary: 0 };
+const BODY_PRESETS: Record<StickBuild, BodyDims> = {
+  // Original builds (sleek ~3.7 HH pill people). Unchanged so existing cards redraw pixel-identical.
+  adult: { a: 104, torso: 1.16, legs: 1.48, tw: 0.68, ...LEGACY_BODY },
+  stout: { a: 106, torso: 1.18, legs: 1.42, tw: 0.78, ...LEGACY_BODY },
+  tall:  { a: 102, torso: 1.22, legs: 1.58, tw: 0.64, ...LEGACY_BODY },
+  kid:   { a: 100, torso: 0.90, legs: 1.06, tw: 0.66, ...LEGACY_BODY },
+  // Silhouette range measured on Rick's casts: barrels wider than the head, pears, long beans, big-headed kids.
+  slim:      { a: 102, torso: 1.18, legs: 1.52, tw: 0.54, shape: 0,     round: 0,    limbs: 0.9,  hips: 0.9,  vary: 1 },
+  big:       { a: 108, torso: 1.26, legs: 1.14, tw: 1.44, shape: 0.25,  round: 0.55, limbs: 1.25, hips: 1.55, vary: 1 },
+  pear:      { a: 102, torso: 1.24, legs: 1.32, tw: 0.96, shape: 1.05,  round: 0.2,  limbs: 1.05, hips: 1.3,  vary: 1 },
+  broad:     { a: 104, torso: 1.20, legs: 1.42, tw: 1.16, shape: -1,    round: 0.6,  limbs: 1.2,  hips: 1.1,  vary: 1 },
+  lanky:     { a: 98,  torso: 1.38, legs: 1.80, tw: 0.58, shape: 0.05,  round: 0,    limbs: 0.88, hips: 0.95, vary: 1 },
+  petite:    { a: 100, torso: 1.02, legs: 1.28, tw: 0.60, shape: 0.15,  round: 0,    limbs: 0.9,  hips: 0.9,  vary: 1 },
+  elder:     { a: 104, torso: 1.08, legs: 1.26, tw: 0.84, shape: 0.45,  round: 0.15, limbs: 0.95, hips: 1.05, vary: 1 },
+  round_kid: { a: 102, torso: 0.88, legs: 0.92, tw: 0.92, shape: 0.4,   round: 0.3,  limbs: 1.1,  hips: 1.2,  vary: 1 },
+};
+
+/** Build preset + `spec.body` overrides + a small per-seed variation. */
+function resolveBody(spec: StickCharacterSpec): BodyDims {
+  const base = BODY_PRESETS[spec.build ?? "adult"] ?? BODY_PRESETS.adult;
+  const o: StickBody = spec.body ?? {};
+  const d: BodyDims = {
+    a: base.a * (o.head ?? 1),
+    torso: o.torso ?? base.torso,
+    legs: o.legs ?? base.legs,
+    tw: o.width ?? base.tw,
+    shape: o.shape ?? base.shape,
+    round: o.round ?? base.round,
+    limbs: o.limbs ?? base.limbs,
+    hips: o.hips ?? base.hips,
+    vary: o.vary ?? base.vary,
+  };
+  if (d.vary > 0) {
+    const sd = (spec.seed ?? 17) + 0.37, j = (k: number) => (hh(sd, k) * 2 - 1) * d.vary;
+    d.tw *= 1 + 0.08 * j(1);
+    d.legs *= 1 + 0.05 * j(2);
+    d.torso *= 1 + 0.04 * j(3);
+    d.shape += 0.18 * j(4);
+    d.a *= 1 + 0.03 * j(5);
+  }
+  return d;
+}
+
+/** Torso half-width (x Ta) of a body blob at normalised height Y (-1 top .. 1 bottom). */
+function torsoHalfWidth(Y: number, nTop: number, nBot: number, egg: number) {
+  const n = Y < 0 ? nTop : nBot;
+  return Math.pow(Math.max(0, 1 - Math.pow(Math.abs(Y), n)), 1 / n) * (1 + egg * Y);
+}
 
 function thickAngle(light: number) {
   return Math.atan2(-Math.sin(light) + 0.8, -Math.cos(light));
@@ -248,6 +297,41 @@ function drawOutfitDetails(
       // Waist belt + buckle
       p.band([[tcx - 1.3 * Ta, botY - h * 0.22], [tcx + 1.3 * Ta, botY - h * 0.22]], "#252030", 11 * u, 1.8 * u);
       rbox(cx - 8 * u, botY - h * 0.22 - 7 * u, 16 * u, 14 * u, 2.5 * u, acc, 1.8 * u);
+      break;
+    }
+
+    case "skisuit": {
+      // Ski-jumping suit: one-piece, close-fitting, a bold diagonal color panel with piping, a high mock
+      // collar, and the white start bib (number) tied over the chest. No belt, no zip pull, no patches.
+      const panel: P2[] = [
+        [cx - 70 * u, topY + h * 0.62], [cx + 70 * u, topY + h * 0.10],
+        [cx + 70 * u, topY + h * 0.36], [cx - 70 * u, topY + h * 0.88],
+      ];
+      p.poly(panel, sec, 0);
+      line(panel[0], panel[1], 1.6 * u, acc);
+      line(panel[3], panel[2], 1.6 * u, acc);
+      // high collar band
+      p.band([[tcx - 1.3 * Ta, topY + h * 0.035], [tcx + 1.3 * Ta, topY + h * 0.035]], sec, 10 * u, 1.6 * u);
+      // shoulder seams (raglan) for the fitted-suit read
+      line([cx - 30 * u, topY + h * 0.08], [cx - 48 * u, topY + h * 0.24], 1.4 * u, mul(pri, [0.6, 0.6, 0.66]));
+      line([cx + 30 * u, topY + h * 0.08], [cx + 48 * u, topY + h * 0.24], 1.4 * u, mul(pri, [0.6, 0.6, 0.66]));
+      if (o.label) {
+        const bw = 38 * u, bh = 30 * u, bx = cx - bw / 2, by = topY + h * 0.24;
+        line([bx + 2 * u, by + 4 * u], [cx - 62 * u, by + 10 * u], 1.3 * u);  // side ties
+        line([bx + bw - 2 * u, by + 4 * u], [cx + 62 * u, by + 10 * u], 1.3 * u);
+        rbox(bx, by, bw, bh, 3 * u, "#f6f4ee", 1.6 * u);
+        rbox(bx + 2 * u, by + 2 * u, bw - 4 * u, 5 * u, 1.5 * u, acc, 0);  // event stripe across the top
+        const [tx, ty] = p.P(cx, by + bh * 0.6);
+        g.save();
+        g.translate(tx, ty);
+        if (p.rot) g.rotate(p.rot[0]);
+        g.fillStyle = INK;
+        g.font = `900 ${Math.round(17 * u)}px "Arial Black", sans-serif`;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText(o.label.slice(0, 3), 0, 0);
+        g.restore();
+      }
       break;
     }
 
@@ -501,6 +585,284 @@ const EXPRS: Record<StickExpr, ExprSpec> = {
   whisper:    { eyes: ["dash", "lid"],                browL: [1, -1],   browR: [1, -1],   mouth: "o" },
 };
 
+/** Optional mustache (lifted cleanly above the mouth so expressions stay readable). */
+function drawMustache(p: Pen, spec: StickCharacterSpec, mx: number, my: number, u: number) {
+  const mCol = spec.mustacheColor ?? "#3c2820";
+  if (spec.mustache === "handlebar") {
+    for (const side of [-1, 1]) {
+      p.stroke(throughCurve([mx, my - 9.5 * u], [mx + side * 11 * u, my - 7.5 * u], [mx + side * 19 * u, my - 10.5 * u]), 4.0 * u, mCol);
+    }
+  } else if (spec.mustache === "bushy") {
+    p.poly([
+      [mx - 16 * u, my - 6.5 * u],
+      [mx - 6.5 * u, my - 13.5 * u],
+      [mx, my - 11.5 * u],
+      [mx + 6.5 * u, my - 13.5 * u],
+      [mx + 16 * u, my - 6.5 * u],
+      [mx, my - 8.5 * u],
+    ], mCol, 1.7 * u);
+  } else if (spec.mustache === "stubble") {
+    for (let i = -3; i <= 3; i++) p.dot(mx + i * 5 * u, my + 7 * u + (Math.abs(i) % 2) * 2.5 * u, 1.2 * u, "rgba(40,26,34,0.45)");
+  } else if (spec.mustache === "goatee") {
+    p.ell(mx, my + 9 * u, 7 * u, 5 * u, mCol, 0, 0, 180);
+  }
+}
+
+function drawSweatDrop(p: Pen, sx: number, sy: number, u: number, s = 1) {
+  p.poly([
+    [sx, sy - 9 * u * s],
+    [sx + 5.2 * u * s, sy + 1 * u * s],
+    [sx + 3.8 * u * s, sy + 7.2 * u * s],
+    [sx, sy + 8.4 * u * s],
+    [sx - 3.8 * u * s, sy + 7.2 * u * s],
+    [sx - 5.2 * u * s, sy + 1 * u * s],
+  ], "#8ed6ff", 2.2 * u * Math.min(1, s + 0.2));
+  p.dot(sx - 1.5 * u * s, sy + 1.5 * u * s, 1.5 * u * s, "#ffffff");
+}
+
+const clampN = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+
+/**
+ * Face rig: draws a continuous `FaceState` (see face.ts). Eyes are clipped between the upper and lower lid
+ * lines (so half-lids, smug lower lids and blinks are one mechanism), brows are independent per side, and the
+ * mouth is built from its corners, so smirks, sneers and grimaces fall out of the numbers instead of presets.
+ */
+function drawFaceRig(
+  p: Pen,
+  hp: P2[],
+  cx: number,
+  cy: number,
+  W: number,
+  spec: StickCharacterSpec,
+  opts: StickPoseOpts,
+  F: FaceState,
+  blink: number,
+  hasBrim: boolean,
+) {
+  const u = W / 100;
+  const facing = opts.facing ?? 0;
+  const down = clampN(opts.lookDown ?? 0, 0, 1);
+  const head = spec.headColor ?? WHITE;
+  const fx = cx + 7.5 * u * facing;
+  const ey = cy + (2 + 11 * down) * u;
+  const ex = 12.8 * u;
+  const lw = 3.5 * u;
+  const es = clampN(F.eyeSize, 0.6, 1.7);
+  const gx = clampN(F.gaze[0] + (opts.look ?? 0), -1, 1);
+  const gy = clampN(F.gaze[1] + down * 0.6, -1, 1);
+
+  // Dread / rage shadow over the top of the face.
+  if (F.gloom > 0.01) p.clip(hp, () => {
+    const g = p.g;
+    const [gx0, gy0] = p.P(fx, cy - 30 * u);
+    const gr = g.createRadialGradient(gx0, gy0, 4 * u, gx0, gy0, 48 * u);
+    gr.addColorStop(0, `rgba(32, 10, 40, ${0.7 * F.gloom})`);
+    gr.addColorStop(0.55, `rgba(50, 20, 60, ${0.33 * F.gloom})`);
+    gr.addColorStop(1, "rgba(50, 20, 60, 0)");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(gx0, gy0, 48 * u, 0, Math.PI * 2);
+    g.fill();
+    if (F.gloom > 0.5) {
+      for (const k of [-2, -1, 0, 1, 2]) {
+        const lx = fx + k * 7 * u;
+        p.stroke([[lx, cy - 44 * u + Math.abs(k) * 3 * u], [lx, cy - 26 * u + Math.abs(k) * 2 * u]], 1.6 * u, `rgba(40,20,60,${0.8 * F.gloom})`);
+      }
+    }
+  });
+
+  for (const side of [-1, 1] as const) {
+    const i = side < 0 ? 0 : 1;
+    const x = fx + side * ex;
+    if (p.facingCos(x, ey) < 0.17) continue;
+    const br = F.brow[i];
+    const lidAmt = clampN(Math.max(F.lid[i], blink), 0, 1);
+    const lowAmt = clampN(F.lowLid[i], 0, 1);
+    const tiltSlope = clampN(br.tilt, -6, 6) * 0.3 * u; // lids follow the brows: angry lids slope down to the nose
+
+    // Bags under the eyes (drawn first so the eye sits on top).
+    if (F.bags > 0.01) {
+      p.g.save();
+      p.g.globalAlpha *= clampN(F.bags, 0, 1);
+      p.arc(x, ey + 8.5 * u * es, 8.2 * u, 3.8 * u, 20, 160, 2.0 * u, "rgba(98,70,120,0.75)");
+      p.arc(x + side * 1.5 * u, ey + 12 * u * es, 5.5 * u, 2.4 * u, 30, 150, 1.4 * u, "rgba(98,70,120,0.45)");
+      p.g.restore();
+    }
+    if (F.blush > 0.01) {
+      p.g.save();
+      p.g.globalAlpha *= 0.5 * clampN(F.blush, 0, 1);
+      p.ell(x + side * 3 * u, ey + 11 * u, 7.5 * u, 3.4 * u, "#ff7f8e", 0);
+      p.g.restore();
+    }
+
+    if (F.eye === "happy") {
+      p.arc(x, ey + 3.5 * u, 9.0 * u * es, 6.8 * u * es, 200, 340, 3.8 * u);
+    } else if (F.eye === "squeeze") {
+      p.stroke([[x + 6.5 * u * side, ey - 5.2 * u], [x - 6.5 * u * side, ey], [x + 6.5 * u * side, ey + 5.2 * u]], lw);
+    } else if (F.eye === "spiral") {
+      const s: P2[] = [];
+      for (let t = 1; t < 15; t++) s.push([x + Math.cos(t * 0.9) * t * 0.55 * u, ey + Math.sin(t * 0.9) * t * 0.55 * u]);
+      p.stroke(s, 2.5 * u);
+    } else {
+      const white = F.eye === "white";
+      const rx = (white ? 8.6 : 4.1) * u * es;
+      const ry = (white ? 9.2 : 5.4) * u * es;
+      const cxE = white ? x : x + gx * 3.8 * u;
+      const cyE = white ? ey : ey + gy * 2.2 * u;
+      const top = cyE - ry, bot = cyE + ry;
+      // Upper lid line height at the inner and outer ends of the eye.
+      const lidY = top + 2 * ry * lidAmt;
+      const lowY = bot - ry * 1.15 * lowAmt;
+      if (lidAmt >= 0.93 || lowY - lidY < 1.6 * u) {
+        // Shut: one line, curved down a touch when smiling under it.
+        const yy = Math.min(Math.max(lidY, cyE - ry * 0.2), lowY);
+        const hw = (white ? 9.4 : 8.5) * u;
+        p.stroke(throughCurve([x - hw, yy], [x, yy + (lowAmt > 0.3 ? -1.6 : 0.8) * u], [x + hw, yy]), lw);
+      } else {
+        const wide = rx + 2.5 * u;
+        // Inner end of the lid is toward the nose (screen x toward fx).
+        const inner = -side; // inner direction in screen x
+        const upIn = lidY + tiltSlope, upOut = lidY - tiltSlope * 0.6;
+        const yAt = (sx: number, a: number, b: number) => {
+          const tt = (sx - (x - wide)) / (2 * wide);
+          // tt=0 at screen-left end. Inner end is screen-left for the right eye (side 1).
+          const leftV = inner < 0 ? a : b, rightV = inner < 0 ? b : a;
+          return leftV + (rightV - leftV) * tt;
+        };
+        const lowIn = lowY, lowOut = lowY + 0.8 * u;
+        // Lower lid bows up in the middle (a smiling, smug squint), so the open region is a half-moon.
+        const bow = 3.2 * u * lowAmt * es;
+        const lowLine = throughCurve([x + wide, yAt(x + wide, lowIn, lowOut)], [x, lowY - bow],
+          [x - wide, yAt(x - wide, lowIn, lowOut)], 10);
+        const region: P2[] = [
+          [x - wide, yAt(x - wide, upIn, upOut)], [x + wide, yAt(x + wide, upIn, upOut)], ...lowLine,
+        ];
+        p.clip(region, () => {
+          if (white) {
+            p.ell(x, cyE, rx, ry, "#ffffff", 2.4 * u);
+            const px = x + gx * 4.2 * u * es;
+            const py = cyE + (0.8 + gy * 3.2) * u * es;
+            p.dot(px, py, 2.7 * u * clampN(F.pupil, 0.5, 1.6) * Math.min(1.15, es), INK);
+          } else {
+            p.ell(cxE, cyE, rx, ry, INK, 0);
+          }
+        });
+        if (lidAmt > 0.04) {
+          const xa = x - (white ? rx + 0.8 * u : 8 * u), xb = x + (white ? rx + 0.8 * u : 8 * u);
+          p.stroke([[xa, yAt(xa, upIn, upOut)], [xb, yAt(xb, upIn, upOut)]], white ? 2.8 * u : lw);
+        }
+        if (lowAmt > 0.06) {
+          const xa = x - (white ? rx : 7 * u), xb = x + (white ? rx : 7 * u);
+          const ya = yAt(xa, lowIn, lowOut), yb = yAt(xb, lowIn, lowOut);
+          p.stroke(throughCurve([xa, ya], [x, lowY - bow], [xb, yb], 8), 2.4 * u);
+        }
+      }
+    }
+
+    // Laughing / crying tears from the outer corner.
+    if (F.tears > 0.05) {
+      const t0: P2 = [x + side * 8 * u, ey + 3 * u];
+      const len = 22 * u * clampN(F.tears, 0, 1);
+      const pts = throughCurve(t0, [x + side * 12 * u, ey + 3 * u + len * 0.5], [x + side * 11 * u, ey + 3 * u + len], 8);
+      p.band(pts, "#8ed6ff", 4.2 * u, 1.3 * u, "round");
+    }
+
+    // Brows: inner end (toward the nose) and outer end move separately.
+    const by = ey - (hasBrim ? 15.0 : 17.2) * u - (F.eye === "white" ? Math.max(0, es - 1) * 9 * u + 1.5 * u : 0);
+    const yB = by - br.y * u;
+    const pIn: P2 = [x - side * 9.0 * u, yB + br.tilt * u];
+    const pOut: P2 = [x + side * 9.0 * u, yB - br.tilt * 0.6 * u];
+    const pMid: P2 = [(pIn[0] + pOut[0]) * 0.5, (pIn[1] + pOut[1]) * 0.5 - (1.2 + br.arch * 1.3) * u];
+    p.stroke(throughCurve(pIn, pMid, pOut, 8), 3.7 * u, INK);
+  }
+
+  // Anger vein at the temple.
+  if (F.vein > 0.05) {
+    const vx = fx + 30 * u, vy = ey - 22 * u, s = 4.2 * u * clampN(F.vein, 0.4, 1);
+    for (const [a, b] of [[[-1, -0.3], [-0.3, -1]], [[0.3, -1], [1, -0.3]], [[1, 0.3], [0.3, 1]], [[-0.3, 1], [-1, 0.3]]] as const) {
+      p.stroke(throughCurve([vx + a[0] * s, vy + a[1] * s], [vx + (a[0] + b[0]) * 0.25 * s, vy + (a[1] + b[1]) * 0.25 * s], [vx + b[0] * s, vy + b[1] * s], 6), 1.9 * u, "#c72434");
+    }
+  }
+
+  const hasUpperStache = spec.mustache === "bushy" || spec.mustache === "handlebar";
+  const mx = cx + 8 * u * facing + F.mouth.shift * u;
+  const my = cy + (21 + (hasUpperStache ? 3.5 : 0) + 6.5 * down) * u;
+  drawMustache(p, spec, cx + 8 * u * facing, my, u);
+
+  if (p.facingCos(mx, my) >= 0.17) {
+    let M = F.mouth;
+    const talk = opts.talk && opts.talk !== "none" ? opts.talk : null;
+    if (talk) {
+      const open = { closed: 0, mid: 0.4, wide: 0.75, o: 0.5, teeth: 0.4 }[talk];
+      M = talk === "closed" ? { ...M, shape: M.shape === "line" || M.shape === "wave" ? M.shape : "line" }
+        : talk === "o" ? { ...M, shape: "o", open, w: 0.8 }
+        : talk === "teeth" ? { ...M, shape: "teeth", open }
+        : { ...M, shape: "open", open: Math.max(open, M.shape === "open" ? M.open : 0) };
+    }
+    const hw = 9.2 * u * clampN(M.w, 0.4, 1.7) * (M.shape === "teeth" ? 1.2 : 1);
+    const cL = clampN(M.corner[0], -1.3, 1.3), cR = clampN(M.corner[1], -1.3, 1.3);
+    const yl = my - cL * 5 * u, yr = my - cR * 5 * u;
+    const ymid = my + (cL + cR) * 0.5 * 2.4 * u;
+    const topCurve = throughCurve([mx - hw, yl], [mx, ymid], [mx + hw, yr], 12);
+    const open = clampN(M.open, 0, 1.2);
+
+    if (M.shape === "line" || M.shape === "wave") {
+      if (M.tongue > 0.05) {
+        const tx = mx + hw * 0.35, ty = (ymid + yr) * 0.5 + 1 * u;
+        const th = 7.5 * u * clampN(M.tongue, 0, 1);
+        p.ell(tx, ty + th * 0.5, 4.4 * u, th * 0.62 + 1.2 * u, TONGUE, 2.2 * u);
+        p.stroke([[tx, ty + 1 * u], [tx, ty + th * 0.6]], 1.2 * u, "#b8404e");
+      }
+      if (M.shape === "wave") {
+        const s: P2[] = [];
+        for (let i = 0; i <= 12; i++) s.push([mx - hw * 1.1 + i * hw * 2.2 / 12, my + (cL + cR) * -1.2 * u + 2.2 * u * Math.sin(i * 1.35)]);
+        p.stroke(s, 3.1 * u);
+      } else {
+        p.stroke(topCurve, 3.6 * u, INK);
+      }
+    } else if (M.shape === "o") {
+      const rx = 4.4 * u * M.w + open * 5.4 * u, ry = 5 * u + open * 7.2 * u;
+      p.ell(mx, my + open * 2.2 * u, rx, ry, MOUTH_DARK, 0);
+      if (open > 0.6) p.ell(mx, my + open * 2.2 * u + ry * 0.55, rx * 0.55, ry * 0.3, TONGUE, 0);
+      p.ell(mx, my + open * 2.2 * u, rx, ry, null, 2.8 * u);
+    } else {
+      const teeth = M.shape === "teeth";
+      const drop = teeth ? (6 + open * 11) * u : (2 + open * 16) * u;
+      // Open mouths are a D (lips meet at the corners); teeth are a bar with rounded ends that bends with
+      // the corners (a grin curves up, a grimace curves down), like the reference's clenched-teeth mouths.
+      const n = topCurve.length - 1;
+      const botCurve = teeth
+        ? topCurve.map(([x, y], i): P2 => [x, y + drop * (0.55 + 0.45 * Math.sin(Math.PI * i / n))]).reverse()
+        : throughCurve([mx + hw, yr], [mx, ymid + drop], [mx - hw, yl], 12);
+      const shape: P2[] = [...topCurve, ...botCurve];
+      if (teeth) {
+        p.poly(shape, "#ffffff", 0);
+        p.clip(shape, () => {
+          const bite = topCurve.map(([x, y], i): P2 => [x, y + drop * (0.55 + 0.45 * Math.sin(Math.PI * i / n)) * 0.5]);
+          p.stroke(bite, 1.6 * u, INK);
+          for (const fr of [-0.5, 0, 0.5]) {
+            const xx = mx + fr * hw;
+            p.stroke([[xx, ymid - 10 * u], [xx, ymid + drop + 10 * u]], 1.5 * u, INK);
+          }
+        });
+      } else {
+        p.poly(shape, MOUTH_DARK, 0);
+        p.clip(shape, () => {
+          if (open > 0.25) p.stroke(topCurve.map(([a, b]): P2 => [a, b + 1.4 * u]), 3.6 * u, "#ffffff");
+          if (M.tongue > 0.05 || open > 0.55) p.ell(mx + 2 * u, ymid + drop * 0.85, hw * 0.45, drop * 0.32, TONGUE, 0);
+        });
+      }
+      p.poly(shape, null, 2.8 * u);
+    }
+  }
+
+  if (F.sweat > 0.05 && !p.wrap) {
+    const sx = cx + 36 * u * (facing || 1), sy = cy - 19 * u;
+    drawSweatDrop(p, sx, sy, u, clampN(0.6 + F.sweat * 0.4, 0.6, 1));
+    if (F.sweat > 0.75) drawSweatDrop(p, cx - 34 * u * (facing || 1), sy + 8 * u, u, 0.6);
+  }
+}
+
 function drawFace2D(
   p: Pen,
   hp: P2[],
@@ -621,26 +983,7 @@ function drawFace2D(
   const my = cy + (21 + (hasUpperStache ? 3.5 : 0) + 6.5 * down) * u;
   const mw = 3.6 * u;
 
-  // Optional mustache (lifted cleanly above mouth so expressions remain 100% readable!)
-  const mCol = spec.mustacheColor ?? "#3c2820";
-  if (spec.mustache === "handlebar") {
-    for (const side of [-1, 1]) {
-      p.stroke(throughCurve([mx, my - 9.5 * u], [mx + side * 11 * u, my - 7.5 * u], [mx + side * 19 * u, my - 10.5 * u]), 4.0 * u, mCol);
-    }
-  } else if (spec.mustache === "bushy") {
-    p.poly([
-      [mx - 16 * u, my - 6.5 * u],
-      [mx - 6.5 * u, my - 13.5 * u],
-      [mx, my - 11.5 * u],
-      [mx + 6.5 * u, my - 13.5 * u],
-      [mx + 16 * u, my - 6.5 * u],
-      [mx, my - 8.5 * u],
-    ], mCol, 1.7 * u);
-  } else if (spec.mustache === "stubble") {
-    for (let i = -3; i <= 3; i++) p.dot(mx + i * 5 * u, my + 7 * u + (Math.abs(i) % 2) * 2.5 * u, 1.2 * u, "rgba(40,26,34,0.45)");
-  } else if (spec.mustache === "goatee") {
-    p.ell(mx, my + 9 * u, 7 * u, 5 * u, mCol, 0, 0, 180);
-  }
+  drawMustache(p, spec, mx, my, u);
 
   // Mouth (lip-sync viseme override when speaking!)
   const talk = opts.talk && opts.talk !== "none" ? opts.talk : null;
@@ -999,6 +1342,24 @@ function drawHat2D(
     const yb = crown + 0.26 * HH;
     p.ell(cx, yb, 47 * u, 38 * u, color, hw, 180, 360);
     p.band([[cx - 49 * u, yb - 2 * u], [cx + 49 * u, yb - 2 * u]], bandColor, 12 * u, hw * 0.45, "round");
+  } else if (style === "ski_helmet") {
+    // Smooth hard-shell jump helmet sitting low over the ears, with goggles pushed up on the front:
+    // a dark strap round the shell and a tinted lens with a glint. Ends above the brows so faces still read.
+    const yb = crown + 0.31 * HH;
+    const shell: P2[] = [];
+    for (let i = 0; i <= 20; i++) {
+      const a = Math.PI + (Math.PI * i) / 20;
+      shell.push([cx + 52 * u * Math.cos(a), yb + 47 * u * Math.sin(a)]);
+    }
+    shell.push([cx + 52 * u, yb + 6 * u], [cx - 52 * u, yb + 6 * u]);
+    p.shadedFill(shell, color, sh, light, 50 * u);
+    p.poly(shell, null, hw);
+    drawHairGloss(p, cx - f * 16 * u, yb - 32 * u, 18 * u, 7 * u, light, u);
+    p.band([[cx - 51 * u, yb - 13 * u], [cx + 51 * u, yb - 13 * u]], "#22252e", 7 * u, 1.2 * u);
+    const gx = cx + f * 8 * u, gy = yb - 13 * u;
+    p.poly([[gx - 30 * u, gy - 9 * u], [gx + 30 * u, gy - 9 * u], [gx + 33 * u, gy + 8 * u],
+      [gx + 4 * u, gy + 10 * u], [gx, gy + 5 * u], [gx - 4 * u, gy + 10 * u], [gx - 33 * u, gy + 8 * u]], "#e8912c", hw * 0.8);
+    p.band([[gx - 22 * u, gy - 3 * u], [gx - 8 * u, gy - 5 * u]], "#fff3cf", 3 * u, 0, "round");
   } else if (style === "tophat") {
     const yb = crown + 0.20 * HH;
     const body: P2[] = [[cx - 32 * u, yb], [cx - 38 * u, yb - 62 * u], [cx + 38 * u, yb - 62 * u], [cx + 32 * u, yb]];
@@ -1158,6 +1519,31 @@ function drawHandProp2D(p: Pen, kind: HandPropKind, hand: P2, side: -1 | 1, u: n
 // =============================================================================
 // 5. MAIN 2D STICK-FIGURE CHARACTER DRAWER (FRONT / 3-QUARTER / SIDE)
 // =============================================================================
+/** Hand shapes at the end of a stick arm, oriented along the forearm. */
+function drawHandShape(p: Pen, shape: HandShape, pts: P2[], side: -1 | 1, u: number) {
+  const hand = pts[pts.length - 1];
+  const prev = pts[Math.max(0, pts.length - 4)];
+  let dx = hand[0] - prev[0], dy = hand[1] - prev[1];
+  const L = Math.hypot(dx, dy) || 1;
+  dx /= L; dy /= L;
+  const rot = (a: number): P2 => [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
+  const at = (d: P2, r: number): P2 => [hand[0] + d[0] * r, hand[1] + d[1] * r];
+  if (shape === "fist") {
+    p.dot(hand[0], hand[1], 6.6 * u, INK);
+  } else if (shape === "point") {
+    p.dot(hand[0], hand[1], 5.0 * u, INK);
+    p.stroke([hand, at([dx, dy], 13 * u)], 3.3 * u, INK);
+    p.stroke([hand, at(rot(-side * 1.3), 6.5 * u)], 2.8 * u, INK);
+  } else if (shape === "thumb") {
+    p.dot(hand[0], hand[1], 6.0 * u, INK);
+    p.stroke([hand, [hand[0], hand[1] - 11 * u]], 3.3 * u, INK);
+  } else if (shape === "palm") {
+    p.dot(hand[0], hand[1], 5.6 * u, INK);
+    for (const a of [-0.55, -0.18, 0.18, 0.55]) p.stroke([hand, at(rot(a), 10.5 * u)], 2.6 * u, INK);
+    p.stroke([hand, at(rot(side * 1.35), 7 * u)], 2.6 * u, INK);
+  }
+}
+
 function computeArm(
   side: -1 | 1,
   pose: ArmPose,
@@ -1168,12 +1554,27 @@ function computeArm(
   u: number,
   t: number,
   walkSwing: number,
+  float = 1,
+  shK = 1,
 ): { pts: P2[]; inFront: boolean } {
-  const sh: P2 = [tcx + side * 0.85 * Ta, chinY + 0.14 * HH];
+  const sh: P2 = [tcx + side * 0.85 * Ta * shK, chinY + 0.14 * HH];
   const outX = tcx + side * (1.16 * Ta + 5 * u);
-  // Subtle continuous living micro-float on arms so characters never freeze like cardboard
-  const fY = Math.sin(t * 3.1 + side * 1.2) * 3.6 * u;
-  const fX = Math.cos(t * 2.3 + side * 0.8) * 2.4 * u;
+  // Subtle continuous living micro-float on arms (legacy idle); acted characters hold still (float = 0).
+  const fY = Math.sin(t * 3.1 + side * 1.2) * 3.6 * u * float;
+  const fX = Math.cos(t * 2.3 + side * 0.8) * 2.4 * u * float;
+
+  if (pose === "point_up") {
+    return { pts: throughCurve(sh, [outX + side * 32 * u, chinY + 0.26 * HH], [outX + side * 34 * u, chinY - 0.46 * HH]), inFront: true };
+  }
+  if (pose === "chin") {
+    return { pts: throughCurve(sh, [outX + side * 6 * u, chinY + 0.62 * HH], [tcx + side * Math.min(0.34 * Ta, 13 * u), chinY + 0.13 * HH]), inFront: true };
+  }
+  if (pose === "palm_out") {
+    return { pts: throughCurve(sh, [outX + side * 24 * u, chinY + 0.34 * HH], [outX + side * 34 * u, chinY + 0.0 * HH]), inFront: true };
+  }
+  if (pose === "both_up") {
+    return { pts: throughCurve(sh, [outX + side * 28 * u, chinY + 0.02 * HH], [outX + side * 30 * u, chinY - 0.52 * HH]), inFront: true };
+  }
 
   if (pose === "hip") {
     return {
@@ -1207,14 +1608,14 @@ function computeArm(
     };
   }
   if (pose === "shrug") {
-    const shrugBob = Math.sin(t * 5.2 + side * 0.7) * 4.2 * u;
+    const shrugBob = Math.sin(t * 5.2 + side * 0.7) * 4.2 * u * float;
     return {
       pts: throughCurve(sh, [outX + side * 16 * u + fX, chinY + 0.48 * HH + shrugBob * 0.5], [outX + side * 34 * u + fX, chinY + 0.20 * HH + shrugBob]),
       inFront: true,
     };
   }
   if (pose === "table") {
-    const typeTap = Math.sin(t * 11 + side * 2.1) * 2.5 * u;
+    const typeTap = Math.sin(t * 11 + side * 2.1) * 2.5 * u * float;
     return {
       pts: throughCurve(sh, [outX + side * 10 * u, chinY + 0.56 * HH + fY * 0.3], [tcx + side * 0.45 * Ta, chinY + 0.66 * HH + typeTap]),
       inFront: true,
@@ -1298,6 +1699,19 @@ function drawHairTurn(p: Pen, color: string, hp: P2[], hc: number, H: Blob, th: 
 }
 
 export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: StickPoseOpts = {}) {
+  const sq = opts.squash ?? 0;
+  if (Math.abs(sq) < 1e-4) return drawStickCharacterInner(p, spec, opts);
+  // Squash (+) / stretch (-) about the soles, keeping volume roughly constant.
+  const g = p.g;
+  g.save();
+  g.translate(300, 975);
+  g.scale(1 + sq * 0.6, 1 - sq);
+  g.translate(-300, -975);
+  drawStickCharacterInner(p, spec, opts);
+  g.restore();
+}
+
+function drawStickCharacterInner(p: Pen, spec: StickCharacterSpec, opts: StickPoseOpts) {
   const TV = opts.turn !== undefined ? turnView(opts.turn) : null;
   if (TV) {
     // Back half: mirror the arm assignment so the character's own right arm stays its right arm.
@@ -1306,12 +1720,14 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
       ...opts, facing: 0, rearView: TV.rear, sideView: false,
       ...(TV.back ? {
         leftArm: opts.rightArm, rightArm: opts.leftArm, leftProp: opts.rightProp, rightProp: opts.leftProp,
+        leftHand: opts.rightHand, rightHand: opts.leftHand, leftArmFrom: opts.rightArmFrom, rightArmFrom: opts.leftArmFrom,
+        leftArmMix: opts.rightArmMix, rightArmMix: opts.leftArmMix,
         reach: flipSide(opts.reach), offHand: flipSide(opts.offHand),
       } : {}),
     };
   }
   const seed = spec.seed ?? 17;
-  const B = BUILDS[spec.build ?? "adult"];
+  const B = resolveBody(spec);
   const mode = opts.mode ?? "stand";
   const t = opts.t ?? 0;
   const phase = opts.phase ?? (t * 1.35) % 1;
@@ -1334,15 +1750,20 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   const isShock = mode === "drama_shock";
   const two = Math.PI * 2;
   // Multi-harmonic Rick-style organic idle bobbing & weight shift (never frozen static!)
-  const idleBob = Math.sin(t * 3.3 + seed * 0.7) * 3.5 * u + Math.sin(t * 6.8 + seed * 1.9) * 1.2 * u;
-  const microSway = Math.sin(t * 2.1 + seed * 1.1) * 1.7;
-  const microHeadBob = Math.sin(t * 3.6 + seed * 1.5) * 2.5 + Math.cos(t * 6.2 + seed) * 0.8;
+  // Acted characters ("hold") stay still between acted moves, with only faint breathing.
+  const hold = opts.idle === "hold";
+  const armFloat = hold ? 0 : 1;
+  const idleBob = hold
+    ? Math.sin(t * 1.7 + seed * 0.7) * 0.9 * u
+    : Math.sin(t * 3.3 + seed * 0.7) * 3.5 * u + Math.sin(t * 6.8 + seed * 1.9) * 1.2 * u;
+  const microSway = hold ? 0 : Math.sin(t * 2.1 + seed * 1.1) * 1.7;
+  const microHeadBob = hold ? 0 : Math.sin(t * 3.6 + seed * 1.5) * 2.5 + Math.cos(t * 6.2 + seed) * 0.8;
   const bob = isWalk
     ? -Math.abs(Math.sin(two * phase)) * (opts.feet ? 3.2 : 12) * u
     : isRage ? Math.abs(Math.sin(t * 42)) * 4 * u : isShock ? -16 * u : idleBob;
   const seatDrop = isSit ? 0.46 * HH : 0;
 
-  const torsoBot = sole - B.legs * HH + seatDrop + bob;
+  const torsoBot = sole - B.legs * HH + seatDrop + bob + (opts.bodyDy ?? 0);
   const chinY = torsoBot - B.torso * HH;
   const hc = chinY - H.b + 4 * u; // slight overlap so head sits right on top of pill torso with ZERO neck!
 
@@ -1355,12 +1776,13 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
     : side);
 
   // 1. SLENDER STICK LEGS & THIN BENT-STROKE TICK FEET
-  const legW = 5.6 * u;
-  const footW = 6.8 * u;
+  const legW = 5.6 * u * B.limbs;
+  const footW = 6.8 * u * (B.limbs === 1 ? 1 : Math.sqrt(B.limbs));
+  const hipK = B.hips;
   if (opts.feet && !opts.hideLegs) {
     opts.feet.forEach(({ankle, toe}, i) => {
       const side = i === 0 ? -1 : 1;
-      const hip: P2 = [300 + side * 14 * u * hipSpread, torsoBot - .12 * HH];
+      const hip: P2 = [300 + side * 14 * u * hipK * hipSpread, torsoBot - .12 * HH];
       const knee: P2 = [(hip[0] + ankle[0]) * .5 + (toe[0] - ankle[0]) * .26, (hip[1] + ankle[1]) * .50];
       p.stroke(throughCurve(hip, knee, ankle), legW, INK);
       p.stroke([ankle, toe], footW, INK);
@@ -1368,11 +1790,11 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   } else if (isSit && !opts.hideLegs) {
     // Classic seated stick legs dangling/resting cleanly (Horse Mirror bench look!)
     for (const side of [-1, 1] as const) {
-      const hx = 300 + side * 14 * u;
+      const hx = 300 + side * 14 * u * hipK;
       const hy = torsoBot - 0.10 * HH;
-      const kx = 300 + side * 22 * u;
+      const kx = 300 + side * 22 * u * hipK;
       const ky = torsoBot + 0.14 * HH;
-      const fx = 300 + side * 23 * u;
+      const fx = 300 + side * 23 * u * hipK;
       const fy = sole - 6 * u;
       p.stroke(throughCurve([hx, hy], [kx, ky], [fx, fy]), legW, INK);
       p.stroke([[fx, fy], [fx + side * 15 * u, fy + 2 * u]], footW, INK);
@@ -1382,9 +1804,9 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
     const spread = isRage ? 28 : 22;
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const up = isWalk ? Math.max(0, Math.sin(two * (phase + ph))) * lift : isShock ? 14 : 0;
-      const hx = 300 + side * 14 * u * hipSpread;
+      const hx = 300 + side * 14 * u * hipK * hipSpread;
       const hy = torsoBot - 0.12 * HH;
-      const fx = 300 + side * spread * u * hipSpread;
+      const fx = 300 + side * spread * u * hipK * hipSpread;
       const fy = sole - 4 * u - up;
       const mid: P2 = [(hx + fx) * 0.5 + side * 2.5 * u * hipSpread, (hy + fy) * 0.5];
       p.stroke(throughCurve([hx, hy], mid, [fx, fy]), legW, INK);
@@ -1398,16 +1820,24 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   const torsoRotation: Pen["rot"] = tiltDeg ? [rad(tiltDeg), 300, torsoBot] : null;
   const baseHeadTilt = opts.headTilt ?? (facing * 3 + (seed % 2 ? -2.5 : 2.5));
   const headTiltDeg = baseHeadTilt + microHeadBob;
-  const headRotation: Pen["rot"] = tiltDeg || headTiltDeg ? [rad(tiltDeg + headTiltDeg), 300, chinY] : null;
+  // The torso rotates about the hips (torsoBot), so the neck point moves with it: carry the head along by that
+  // displacement (Pen post-translation), then turn it by tilt + headTilt about the neck. Without the shift a
+  // strongly leaning body (ski tuck, flight) leaves the head floating where an upright neck would be.
+  const tR = rad(tiltDeg);
+  const neckDx = -(chinY - torsoBot) * Math.sin(tR);
+  const neckDy = (chinY - torsoBot) * Math.cos(tR) - (chinY - torsoBot);
+  const headRotation: Pen["rot"] = tiltDeg || headTiltDeg ? [rad(tiltDeg + headTiltDeg), 300, chinY, neckDx, neckDy] : null;
   p.rot = torsoRotation;
 
-  // Slim vertical bean/pill torso geometry
+  // Torso: a superellipse bean. Pill by default; `round` boxes it into a barrel, `shape` moves the weight
+  // to the hips (pear, +) or the shoulders (broad, -). A wide body thins less when turned (it's a drum, not a slab).
+  const turnThin = B.tw > 0.8 ? 0.2 * 0.8 / B.tw : 0.2;
   const T: Blob = {
-    a: (B.tw * 0.5) * W / 1.04 * (TV ? 1 - 0.2 * Math.abs(TV.s) : 1),
+    a: (B.tw * 0.5) * W / 1.04 * (TV ? 1 - turnThin * Math.abs(TV.s) : 1),
     b: 0.5 * (torsoBot - (chinY - 0.22 * HH)),
-    nTop: 2.2,
-    nBot: 2.5,
-    egg: 0.08,
+    nTop: 2.2 + 0.9 * B.round,
+    nBot: 2.5 + 1.1 * B.round,
+    egg: 0.08 + (B.shape > 0 ? 0.32 : 0.46) * B.shape,
     asym: 0.035 * facing,
     rot: 0,
     noise: 0.006,
@@ -1416,6 +1846,12 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   const tcx = 300 + 3 * u * facing;
   const tcy = torsoBot - T.b;
   const tp = blobPts(tcx, tcy, T);
+  // Shoulders sit on the torso's real outline at shoulder height (narrow on a pear, wide on a broad body).
+  const shY = -1 + 0.36 * HH / T.b;
+  const shK = B.shape === 0 && B.round === 0
+    ? 1
+    : torsoHalfWidth(shY, T.nTop, T.nBot, T.egg) / torsoHalfWidth(shY, 2.2, 2.5, 0.08);
+  const arm = (side: -1 | 1, pose: ArmPose) => computeArm(side, pose, tcx, T.a, chinY, HH, u, t, side * walkSwing, armFloat, shK);
 
   const walkSwing = isWalk ? Math.sin(two * phase) : 0;
   const leftPose: ArmPose = opts.leftArm ?? (isRage ? "raise" : isShock ? "shrug" : isSit ? "table" : "rest");
@@ -1439,7 +1875,8 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
         })()
       : arm.pts.map(([x, y]): P2 => [x + dx, y]);
     const front = armDepth(side) > -0.2 && arm.inFront || armDepth(side) > 0.55;
-    return { ...arm, pts, inFront: TV.back ? !front : front };
+    const ghosts = (arm as { ghosts?: P2[][] }).ghosts?.map((gp) => gp.map(([x, y]): P2 => [x + dx, y]));
+    return { ...arm, pts, inFront: TV.back ? !front : front, ...(ghosts ? { ghosts } : {}) };
   };
 
   const buildArm = (side: -1 | 1, armPose: ArmPose, prop: HandPropKind | undefined) => {
@@ -1454,7 +1891,7 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
       p.rot = torsoRotation ? [-torsoRotation[0], torsoRotation[1], torsoRotation[2]] : null;
       const hand = p.P(...anchor);
       p.rot = torsoRotation;
-      const base = computeArm(side, armPose, tcx, T.a, chinY, HH, u, t, side * walkSwing);
+      const base = arm(side, armPose);
       const bent = throughCurve(base.pts[0], [hand[0] + side * 27 * u, chinY + .10 * HH], hand);
       return {
         pts: base.pts.map(([x, y], i): P2 => [
@@ -1467,8 +1904,8 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
     }
     const reach = opts.reach?.side === side ? opts.reach : opts.offHand?.side === side ? opts.offHand : undefined;
     if (reach) {
-      const sh: P2 = [tcx + side * 0.85 * T.a, chinY + 0.14 * HH];
-      const base = computeArm(side, armPose, tcx, T.a, chinY, HH, u, t, side * walkSwing).pts;
+      const base = arm(side, armPose).pts;
+      const sh: P2 = base[0];
       const amt = reach.amount ?? 1;
       const tip = reach.lockTip && torsoRotation
         ? (() => {
@@ -1485,23 +1922,43 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
       const mid: P2 = [(sh[0] + hand[0]) * 0.5 + side * 10 * u, (sh[1] + hand[1]) * 0.5 + 14 * u];
       return { pts: throughCurve(sh, mid, hand), inFront: true, prop };
     }
-    const res = computeArm(side, armPose, tcx, T.a, chinY, HH, u, t, side * walkSwing);
+    const res = arm(side, armPose);
+    const from = side < 0 ? opts.leftArmFrom : opts.rightArmFrom;
+    const mixK = side < 0 ? opts.leftArmMix : opts.rightArmMix;
+    if (from && from !== armPose && mixK !== undefined && Math.abs(mixK - 1) > 1e-3) {
+      // Blend from the previous pose (k > 1 overshoots), and leave a short smear of where the arm just was.
+      const prev = arm(side, from);
+      const at = (k: number) => res.pts.map(([x, y], i): P2 => [prev.pts[i][0] + (x - prev.pts[i][0]) * k, prev.pts[i][1] + (y - prev.pts[i][1]) * k]);
+      const ghosts = mixK > 0.12 && mixK < 0.92 ? [Math.max(0, mixK - 0.2), Math.max(0, mixK - 0.4)].map(at) : [];
+      return { pts: at(mixK), inFront: res.inFront || prev.inFront || (!!prop && prop !== "none"), prop, ghosts };
+    }
     return { ...res, inFront: res.inFront || (!!prop && prop !== "none"), prop };
   };
 
   const armL = buildArm(-1, leftPose, opts.leftProp);
   const armR = buildArm(1, rightPose, opts.rightProp);
 
-  const drawArm = (a: { pts: P2[]; prop?: HandPropKind }, side: -1 | 1) => {
+  const drawArm = (a: { pts: P2[]; prop?: HandPropKind; ghosts?: P2[][] }, side: -1 | 1) => {
     const hand = a.pts[a.pts.length - 1];
-    p.stroke(a.pts, 5.0 * u, INK);
+    if (a.ghosts?.length) {
+      // Smear: faint trailing copies of the arm on a fast move (one or two frames only).
+      a.ghosts.forEach((gp, i) => {
+        p.g.save();
+        p.g.globalAlpha *= i === 0 ? 0.32 : 0.16;
+        p.stroke(gp, 4.2 * u * B.limbs, INK);
+        p.g.restore();
+      });
+    }
+    p.stroke(a.pts, 5.0 * u * B.limbs, INK);
     if (a.prop && a.prop !== "none") drawHandProp2D(p, a.prop, hand, side, u, ow);
-    p.dot(hand[0], hand[1], 5.4 * u, INK);
+    const shape = side < 0 ? opts.leftHand : opts.rightHand;
+    if (shape && shape !== "dot" && !(a.prop && a.prop !== "none")) drawHandShape(p, shape, a.pts, side, u);
+    else p.dot(hand[0], hand[1], 5.4 * u * (B.limbs === 1 ? 1 : Math.sqrt(B.limbs)), INK);
   };
 
   // 2. BACK ARMS (behind pill torso)
-  if (!armL.inFront) drawArm(armL, -1);
-  if (!armR.inFront) drawArm(armR, 1);
+  if (!opts.hideArms && !armL.inFront) drawArm(armL, -1);
+  if (!opts.hideArms && !armR.inFront) drawArm(armR, 1);
 
   // 3. SLIM PILL TORSO + CLIPPED OUTFIT + GLOSSY SHEEN + THICK-THIN INK RING
   p.gradFill(tp, spec.outfit.primary, mul(spec.outfit.primary, SH_CLOTH), light, 0.25);
@@ -1529,8 +1986,8 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   p.inkRing(tp, ow, thick, 0.46, INK);
 
   // 4. FRONT ARMS (gesturing / holding props / reaching!)
-  if (armL.inFront) drawArm(armL, -1);
-  if (armR.inFront) drawArm(armR, 1);
+  if (!opts.hideArms && armL.inFront) drawArm(armL, -1);
+  if (!opts.hideArms && armR.inFront) drawArm(armR, 1);
 
   // 5. HEAD + HAIR + HAT + FACE + ACCESSORIES
   p.rot = headRotation;
@@ -1578,7 +2035,7 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
     if (!TV.rear) {
       const hasBrim = ["police_cap", "bowler", "boater", "fedora", "baseball_cap", "hardhat"].includes(hatStyle);
       p.wrap = headWrap;
-      p.clip(hp, () => drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim));
+      p.clip(hp, () => opts.face ? drawFaceRig(p, hp, 300, hc, W, spec, opts, opts.face, blink, hasBrim) : drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim));
       drawAccessories2D(p, spec, 300, hc, chinY, W, 0, ow);
       p.wrap = null;
     }
@@ -1604,7 +2061,8 @@ export function drawStickCharacter(p: Pen, spec: StickCharacterSpec, opts: Stick
   // Face drawn over head (so brows sit crisply even below hat brims!)
   if (!opts.rearView) {
     const hasBrim = ["police_cap", "bowler", "boater", "fedora", "baseball_cap", "hardhat"].includes(hatStyle);
-    drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim);
+    if (opts.face) drawFaceRig(p, hp, 300, hc, W, spec, opts, opts.face, blink, hasBrim);
+    else drawFace2D(p, hp, 300, hc, W, spec, opts, blink, hasBrim);
     drawAccessories2D(p, spec, 300, hc, chinY, W, facing, ow);
   }
 

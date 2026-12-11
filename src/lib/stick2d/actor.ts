@@ -187,7 +187,7 @@ export class StickActor {
         contact.side, Math.round(contact.tip[0]), Math.round(contact.tip[1]),
         Math.round((contact.amount ?? 1) * 20), contact.lockTip,
       ]),
-      ft: feet?.flatMap(({ankle, toe}) => [...ankle, ...toe].map(Math.round)), hl: drawOpts.hideLegs,
+      ft: feet?.flatMap(({ankle, toe}) => [...ankle, ...toe].map(Math.round)), hl: drawOpts.hideLegs, ha: drawOpts.hideArms,
     });
     if (key === this.lastKey) return;
     this.lastKey = key;

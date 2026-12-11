@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import bpy
 from mathutils import Vector
@@ -67,9 +67,14 @@ class BlenderCardActor:
         self.width = CARD_W * scale
         self.height = CARD_H * scale
         self.frames: dict[int, dict[str, Any]] = {}
+        self.acting: dict[str, Any] | None = None
 
         self.obj = self._build_card(emission, cast_shadow)
         self.blob = self._build_blob() if contact_blob else None
+        self.double: bpy.types.Object | None = None
+        self.occluder: bpy.types.Object | None = None
+        self._placements: dict[int, tuple[Vector, Vector, float]] = {}  # frame -> (sole point, card right, roll rad)
+        self.contact_shown: dict[int, bool] = {}  # frame -> show_contact (callers re-baking blob visibility keep it)
 
     # ------------------------------------------------------------------ build
     def _build_card(self, emission: float, cast_shadow: bool) -> bpy.types.Object:
@@ -83,6 +88,7 @@ class BlenderCardActor:
             loop.uv = co
         mesh.update()
         obj = bpy.data.objects.new(f"{self.name}_Card", mesh)
+        obj.lineart.usage = "EXCLUDE"  # Line Art ignores alpha: the whole quad would hide every outline behind it
         self.scene.collection.objects.link(obj)
         obj.visible_shadow = cast_shadow
 
@@ -149,6 +155,7 @@ class BlenderCardActor:
         for loop, co in zip(uv.data, [(0, 0), (1, 0), (1, 1), (0, 1)]):
             loop.uv = co
         obj = bpy.data.objects.new(f"{self.name}_ContactBlob", mesh)
+        obj.lineart.usage = "EXCLUDE"  # Line Art ignores alpha: the whole quad would hide every outline behind it
         self.scene.collection.objects.link(obj)
         obj.visible_shadow = False
 
@@ -174,6 +181,73 @@ class BlenderCardActor:
         nt.links.new(mix.outputs[0], out.inputs["Surface"])
         obj.data.materials.append(mat)
         return obj
+
+    def add_shadow_double(self) -> bpy.types.Object:
+        """Shadow double: an invisible-to-camera copy of the card (same mesh, same PNG sequence) that only casts
+        shadows. The visible card keeps facing the lens; the double is turned toward the key light each frame
+        (`bake_shadow_double`), so lights throw the character's real drawn silhouette instead of the thin sliver
+        an edge-on, camera-facing card casts. The visible card stops casting so there is one shadow per light."""
+        if self.double is None:
+            d = bpy.data.objects.new(f"{self.name}_ShadowDouble", self.obj.data)
+            d.lineart.usage = "EXCLUDE"
+            for c in self.obj.users_collection:
+                c.objects.link(d)
+            d.visible_camera = False
+            d.visible_diffuse = d.visible_glossy = d.visible_transmission = d.visible_volume_scatter = False
+            d.visible_shadow = True
+            self.obj.visible_shadow = False
+            self.double = d
+        return self.double
+
+    def bake_shadow_double(self, key_dir: Callable[[int, Vector], Vector | None], hide: Sequence[float] | None = None) -> None:
+        """Turn the double toward `key_dir(frame, sole_point)` (unit vector from the character toward the key light;
+        None = copy the visible card) on every posed frame. The double keeps the card's image orientation in the
+        world (its image-right stays on the card's side, the in-plane roll is carried across), so a leaning flyer
+        or a raised arm casts the matching shape. `hide`: per-frame hide_render values from frame 1 (card spans)."""
+        d = self.add_shadow_double()
+        d.rotation_mode = "XYZ"
+        locs, rots = [], []
+        frames = sorted(self._placements)
+        for f in frames:
+            p, right, r = self._placements[f]
+            L = key_dir(f, p)
+            h = Vector((L.x, L.y, 0.0)) if L is not None else Vector((0.0, 0.0, 0.0))
+            if h.length < 0.05:  # light straight overhead or none: an upright double facing the lens
+                n2 = Vector((right.y, -right.x, 0.0))  # the visible card's own facing (right = (-n.y, n.x))
+            else:
+                n2 = h.normalized()
+            r2 = Vector((-n2.y, n2.x, 0.0))
+            if r2.dot(right) < 0.0:  # keep the drawing's right on the card's right (planes cast from both sides)
+                n2, r2 = -n2, -r2
+            theta2 = math.atan2(n2.x, -n2.y)
+            roll2 = math.atan2(math.sin(r) * r2.dot(right), math.cos(r))
+            locs.append((f, tuple(p)))
+            rots.append((f, (0.0, -roll2, theta2)))
+        ad = d.animation_data or d.animation_data_create()
+        ad.action = bpy.data.actions.new(f"{d.name}_Bake")
+        for path, rows in (("location", locs), ("rotation_euler", rots)):
+            for k in range(3):
+                fc = ad.action.fcurve_ensure_for_datablock(d, path, index=k) if hasattr(ad.action, "fcurve_ensure_for_datablock") \
+                    else ad.action.fcurves.new(path, index=k)
+                fc.keyframe_points.add(len(rows))
+                co = []
+                for f, v in rows:
+                    co += [f, float(v[k])]
+                fc.keyframe_points.foreach_set("co", co)
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "CONSTANT"
+                fc.update()
+        if hide is not None:
+            fc = ad.action.fcurve_ensure_for_datablock(d, "hide_render", index=0) if hasattr(ad.action, "fcurve_ensure_for_datablock") \
+                else ad.action.fcurves.new("hide_render", index=0)
+            fc.keyframe_points.add(len(hide))
+            co = []
+            for j, v in enumerate(hide):
+                co += [j + 1, float(v)]
+            fc.keyframe_points.foreach_set("co", co)
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+            fc.update()
 
     # --------------------------------------------------------------- per-frame
     def _camera_at(self, frame: int) -> Vector:
@@ -223,6 +297,8 @@ class BlenderCardActor:
 
         r = math.radians(roll)
         cos_r, sin_r = math.cos(r), math.sin(r)
+        self._placements[frame] = (p.copy(), right.copy(), r)
+        self.contact_shown[frame] = show_contact
         self.obj.location = p
         # Card plane is local XZ; local +Y points away from the camera, so CCW-from-camera is a negative Y turn.
         self.obj.rotation_euler = (0.0, -r, theta)
@@ -279,13 +355,25 @@ class BlenderCardActor:
         self.frames[frame] = opts
         return opts
 
+    def set_acting(self, script: Mapping[str, Any]) -> None:
+        """Attach an acting script (see `src/lib/stick2d/acting.ts` and `scripts/acting.py`).
+
+        Beats are keyed to the frames' `t` (narration seconds), so pass `t=` in every `pose()` call. With a
+        script attached, leave `expr`/`blink` out of `pose()`: the face, blinks, head/torso accents, body
+        takes and arm changes come from the beats, and the card holds still between them (no sine idle).
+        Reach targets, feet, turn/heading and props set in `pose()` still win."""
+        self.acting = dict(script)
+
     # ----------------------------------------------------------------- outputs
     def write_track(self, path: str | Path, *, fps: int, scale: float = 1.25) -> Path:
         """Write the Remotion `StickCardSequence` track (frames ordered from scene.frame_start)."""
         out = Path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
         ordered = [self.frames[f] for f in sorted(self.frames)]
-        out.write_text(json.dumps({"fps": fps, "scale": scale, "spec": self.spec, "frames": ordered}, separators=(",", ":")))
+        track: dict[str, Any] = {"fps": fps, "scale": scale, "spec": self.spec, "frames": ordered}
+        if self.acting:
+            track["acting"] = self.acting
+        out.write_text(json.dumps(track, separators=(",", ":")))
         return out
 
     def attach_sequence(self, seq_dir: str | Path, *, frame_start: int = 1) -> None:
@@ -301,6 +389,67 @@ class BlenderCardActor:
         user = self.tex_node.image_user
         user.frame_start = frame_start
         user.frame_offset = 0
-        user.frame_duration = len(files)
+        # Duration from the highest card number, not the file count: a test-still pass writes only the frames
+        # it needs (card_0042.png ...), and Blender resolves each frame by number from the filename pattern.
+        user.frame_duration = max(int(f.stem.split("_")[-1]) for f in files)
         user.use_auto_refresh = True
         user.use_cyclic = False
+        self.occluder = self._build_lineart_occluder(img, frame_start)
+
+    def _build_lineart_occluder(self, img: bpy.types.Image, frame_start: int) -> bpy.types.Object:
+        """Invisible Line Art occluder cut to the drawn silhouette every frame (Geometry Nodes samples the card PNG's
+        alpha), so set outlines stop at the character instead of crossing him (the card itself is EXCLUDEd: its quad
+        would erase every outline behind it). Parented to the card with an identity transform; bake its
+        hide_render with the card's."""
+        w, h = self.width, self.height
+        z0, z1 = -SOLE_V * h, (1.0 - SOLE_V) * h
+        ng = bpy.data.node_groups.new(f"{self.name}_OccluderGN", "GeometryNodeTree")
+        ng.interface.new_socket(name="Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+        ng.interface.new_socket(name="Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        N = ng.nodes
+        gi, go = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
+        sub = N.new("GeometryNodeSubdivideMesh")
+        sub.inputs["Level"].default_value = 7
+        pos = N.new("GeometryNodeInputPosition")
+        sep = N.new("ShaderNodeSeparateXYZ")
+        mu, mv = N.new("ShaderNodeMapRange"), N.new("ShaderNodeMapRange")
+        for m, a0, a1 in ((mu, -w / 2, w / 2), (mv, z0, z1)):
+            m.inputs["From Min"].default_value, m.inputs["From Max"].default_value = a0, a1
+        comb = N.new("ShaderNodeCombineXYZ")
+        tex = N.new("GeometryNodeImageTexture")
+        tex.inputs["Image"].default_value = img
+        st = N.new("GeometryNodeInputSceneTime")
+        off = N.new("ShaderNodeMath")
+        off.operation = "SUBTRACT"
+        off.inputs[1].default_value = frame_start - 1
+        cmp = N.new("FunctionNodeCompare")
+        cmp.data_type = "FLOAT"
+        cmp.operation = "LESS_THAN"
+        cmp.inputs["B"].default_value = 0.5
+        dele = N.new("GeometryNodeDeleteGeometry")
+        dele.domain = "FACE"
+        L = ng.links.new
+        L(gi.outputs["Geometry"], sub.inputs["Mesh"])
+        L(pos.outputs["Position"], sep.inputs["Vector"])
+        L(sep.outputs["X"], mu.inputs["Value"])
+        L(sep.outputs["Z"], mv.inputs["Value"])
+        L(mu.outputs["Result"], comb.inputs["X"])
+        L(mv.outputs["Result"], comb.inputs["Y"])
+        L(comb.outputs["Vector"], tex.inputs["Vector"])
+        L(st.outputs["Frame"], off.inputs[0])
+        L(off.outputs["Value"], tex.inputs["Frame"])
+        L(tex.outputs["Alpha"], cmp.inputs["A"])
+        L(sub.outputs["Mesh"], dele.inputs["Geometry"])
+        L(cmp.outputs["Result"], dele.inputs["Selection"])
+        L(dele.outputs["Geometry"], go.inputs["Geometry"])
+        occ = bpy.data.objects.new(f"{self.name}_LineOccluder", self.obj.data)
+        for c in self.obj.users_collection:
+            c.objects.link(occ)
+        occ.parent = self.obj
+        occ.matrix_parent_inverse.identity()
+        occ.visible_camera = occ.visible_shadow = False
+        occ.visible_diffuse = occ.visible_glossy = occ.visible_transmission = occ.visible_volume_scatter = False
+        occ.lineart.usage = "OCCLUSION_ONLY"
+        mod = occ.modifiers.new("Silhouette", "NODES")
+        mod.node_group = ng
+        return occ

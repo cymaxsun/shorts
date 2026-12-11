@@ -1,0 +1,197 @@
+{
+ "fps": 30,
+ "start": 46.4,
+ "end": 55.0,
+ "audio": "tsunami-data-center/mix.wav",
+ "tScale": 1.0,
+ "tOffset": 2.65,
+ "words": [
+  {
+   "word": "roof.",
+   "start": 45.908,
+   "end": 46.369
+  },
+  {
+   "word": "And",
+   "start": 46.523,
+   "end": 46.646
+  },
+  {
+   "word": "from",
+   "start": 46.708,
+   "end": 46.769
+  },
+  {
+   "word": "up",
+   "start": 46.831,
+   "end": 46.892
+  },
+  {
+   "word": "there,",
+   "start": 46.954,
+   "end": 47.385
+  },
+  {
+   "word": "you",
+   "start": 47.446,
+   "end": 47.569
+  },
+  {
+   "word": "realize",
+   "start": 47.662,
+   "end": 47.938
+  },
+  {
+   "word": "no",
+   "start": 48.062,
+   "end": 48.246
+  },
+  {
+   "word": "wall",
+   "start": 48.308,
+   "end": 48.554
+  },
+  {
+   "word": "on",
+   "start": 48.615,
+   "end": 48.738
+  },
+  {
+   "word": "Earth",
+   "start": 48.862,
+   "end": 49.046
+  },
+  {
+   "word": "can",
+   "start": 49.108,
+   "end": 49.169
+  },
+  {
+   "word": "hold",
+   "start": 49.231,
+   "end": 49.415
+  },
+  {
+   "word": "back",
+   "start": 49.477,
+   "end": 49.6
+  },
+  {
+   "word": "the",
+   "start": 49.662,
+   "end": 49.723
+  },
+  {
+   "word": "ocean.",
+   "start": 49.785,
+   "end": 50.092
+  },
+  {
+   "word": "So",
+   "start": 50.462,
+   "end": 50.523
+  },
+  {
+   "word": "you",
+   "start": 50.585,
+   "end": 50.646
+  },
+  {
+   "word": "climb",
+   "start": 50.708,
+   "end": 50.892
+  },
+  {
+   "word": "back",
+   "start": 50.954,
+   "end": 51.077
+  },
+  {
+   "word": "down,",
+   "start": 51.138,
+   "end": 51.631
+  },
+  {
+   "word": "drag",
+   "start": 51.692,
+   "end": 51.938
+  },
+  {
+   "word": "out",
+   "start": 52.0,
+   "end": 52.062
+  },
+  {
+   "word": "the",
+   "start": 52.092,
+   "end": 52.123
+  },
+  {
+   "word": "couch,",
+   "start": 52.185,
+   "end": 52.677
+  },
+  {
+   "word": "and",
+   "start": 52.708,
+   "end": 52.738
+  },
+  {
+   "word": "build",
+   "start": 52.8,
+   "end": 52.985
+  },
+  {
+   "word": "an",
+   "start": 53.046,
+   "end": 53.108
+  },
+  {
+   "word": "AI",
+   "start": 53.169,
+   "end": 53.477
+  },
+  {
+   "word": "data",
+   "start": 53.6,
+   "end": 53.785
+  },
+  {
+   "word": "center",
+   "start": 53.846,
+   "end": 54.031
+  },
+  {
+   "word": "in",
+   "start": 54.092,
+   "end": 54.154
+  },
+  {
+   "word": "your",
+   "start": 54.185,
+   "end": 54.215
+  },
+  {
+   "word": "living",
+   "start": 54.277,
+   "end": 54.462
+  },
+  {
+   "word": "room.",
+   "start": 54.523,
+   "end": 54.954
+  }
+ ],
+ "zoom": 1.3,
+ "focusY": 470,
+ "panels": [
+  {
+   "label": "BEFORE: presets",
+   "trackSrc": "tsunami-data-center/cards/you.json"
+  },
+  {
+   "label": "AFTER: acting",
+   "trackSrc": "acting-lab/tsunami-payoff.track.json"
+  }
+ ]
+}

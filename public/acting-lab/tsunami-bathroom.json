@@ -1,0 +1,372 @@
+{
+ "fps": 30,
+ "start": 15.0,
+ "end": 32.7,
+ "audio": "tsunami-data-center/mix.wav",
+ "tScale": 1.0,
+ "tOffset": 2.65,
+ "words": [
+  {
+   "word": "Now",
+   "start": 15.2,
+   "end": 15.385
+  },
+  {
+   "word": "the",
+   "start": 15.415,
+   "end": 15.446
+  },
+  {
+   "word": "door",
+   "start": 15.508,
+   "end": 15.692
+  },
+  {
+   "word": "holds,",
+   "start": 15.754,
+   "end": 16.369
+  },
+  {
+   "word": "but",
+   "start": 16.431,
+   "end": 16.492
+  },
+  {
+   "word": "water",
+   "start": 16.554,
+   "end": 16.8
+  },
+  {
+   "word": "starts",
+   "start": 16.862,
+   "end": 17.108
+  },
+  {
+   "word": "gurgling",
+   "start": 17.169,
+   "end": 17.477
+  },
+  {
+   "word": "up",
+   "start": 17.538,
+   "end": 17.6
+  },
+  {
+   "word": "through",
+   "start": 17.662,
+   "end": 17.723
+  },
+  {
+   "word": "the",
+   "start": 17.785,
+   "end": 17.846
+  },
+  {
+   "word": "toilet",
+   "start": 17.908,
+   "end": 18.215
+  },
+  {
+   "word": "and",
+   "start": 18.246,
+   "end": 18.277
+  },
+  {
+   "word": "the",
+   "start": 18.338,
+   "end": 18.4
+  },
+  {
+   "word": "shower",
+   "start": 18.462,
+   "end": 18.646
+  },
+  {
+   "word": "drain.",
+   "start": 18.708,
+   "end": 19.077
+  },
+  {
+   "word": "So",
+   "start": 19.385,
+   "end": 19.446
+  },
+  {
+   "word": "you",
+   "start": 19.508,
+   "end": 19.569
+  },
+  {
+   "word": "jam",
+   "start": 19.631,
+   "end": 19.815
+  },
+  {
+   "word": "a",
+   "start": 19.877,
+   "end": 19.938
+  },
+  {
+   "word": "rubber",
+   "start": 20.0,
+   "end": 20.123
+  },
+  {
+   "word": "plug",
+   "start": 20.246,
+   "end": 20.431
+  },
+  {
+   "word": "in",
+   "start": 20.492,
+   "end": 20.615
+  },
+  {
+   "word": "every",
+   "start": 20.677,
+   "end": 20.862
+  },
+  {
+   "word": "drain",
+   "start": 20.923,
+   "end": 21.231
+  },
+  {
+   "word": "and",
+   "start": 21.292,
+   "end": 21.354
+  },
+  {
+   "word": "sit",
+   "start": 21.477,
+   "end": 21.538
+  },
+  {
+   "word": "on",
+   "start": 21.6,
+   "end": 21.662
+  },
+  {
+   "word": "the",
+   "start": 21.692,
+   "end": 21.723
+  },
+  {
+   "word": "toilet",
+   "start": 21.785,
+   "end": 22.031
+  },
+  {
+   "word": "lid.",
+   "start": 22.092,
+   "end": 22.492
+  },
+  {
+   "word": "But",
+   "start": 22.708,
+   "end": 22.769
+  },
+  {
+   "word": "outside,",
+   "start": 23.015,
+   "end": 23.446
+  },
+  {
+   "word": "the",
+   "start": 23.508,
+   "end": 23.569
+  },
+  {
+   "word": "water",
+   "start": 23.631,
+   "end": 23.815
+  },
+  {
+   "word": "piles",
+   "start": 23.877,
+   "end": 24.185
+  },
+  {
+   "word": "up",
+   "start": 24.246,
+   "end": 24.308
+  },
+  {
+   "word": "against",
+   "start": 24.431,
+   "end": 24.554
+  },
+  {
+   "word": "the",
+   "start": 24.585,
+   "end": 24.615
+  },
+  {
+   "word": "house,",
+   "start": 24.677,
+   "end": 25.108
+  },
+  {
+   "word": "and",
+   "start": 25.138,
+   "end": 25.169
+  },
+  {
+   "word": "the",
+   "start": 25.231,
+   "end": 25.292
+  },
+  {
+   "word": "front",
+   "start": 25.354,
+   "end": 25.538
+  },
+  {
+   "word": "wall",
+   "start": 25.6,
+   "end": 25.785
+  },
+  {
+   "word": "starts",
+   "start": 25.846,
+   "end": 26.092
+  },
+  {
+   "word": "to",
+   "start": 26.154,
+   "end": 26.215
+  },
+  {
+   "word": "bow.",
+   "start": 26.277,
+   "end": 26.769
+  },
+  {
+   "word": "So",
+   "start": 26.954,
+   "end": 27.015
+  },
+  {
+   "word": "you",
+   "start": 27.077,
+   "end": 27.138
+  },
+  {
+   "word": "open",
+   "start": 27.2,
+   "end": 27.385
+  },
+  {
+   "word": "the",
+   "start": 27.415,
+   "end": 27.446
+  },
+  {
+   "word": "garage",
+   "start": 27.508,
+   "end": 27.754
+  },
+  {
+   "word": "door",
+   "start": 27.815,
+   "end": 28.062
+  },
+  {
+   "word": "and",
+   "start": 28.123,
+   "end": 28.185
+  },
+  {
+   "word": "let",
+   "start": 28.246,
+   "end": 28.308
+  },
+  {
+   "word": "the",
+   "start": 28.338,
+   "end": 28.369
+  },
+  {
+   "word": "flood",
+   "start": 28.492,
+   "end": 28.738
+  },
+  {
+   "word": "pour",
+   "start": 28.862,
+   "end": 29.108
+  },
+  {
+   "word": "through",
+   "start": 29.169,
+   "end": 29.292
+  },
+  {
+   "word": "the",
+   "start": 29.354,
+   "end": 29.415
+  },
+  {
+   "word": "ground",
+   "start": 29.538,
+   "end": 29.662
+  },
+  {
+   "word": "floor,",
+   "start": 29.723,
+   "end": 30.215
+  },
+  {
+   "word": "because",
+   "start": 30.277,
+   "end": 30.462
+  },
+  {
+   "word": "water",
+   "start": 30.523,
+   "end": 30.769
+  },
+  {
+   "word": "inside",
+   "start": 30.831,
+   "end": 31.262
+  },
+  {
+   "word": "pushes",
+   "start": 31.323,
+   "end": 31.569
+  },
+  {
+   "word": "back",
+   "start": 31.631,
+   "end": 31.754
+  },
+  {
+   "word": "against",
+   "start": 31.877,
+   "end": 32.0
+  },
+  {
+   "word": "water",
+   "start": 32.062,
+   "end": 32.246
+  },
+  {
+   "word": "outside.",
+   "start": 32.308,
+   "end": 32.862
+  }
+ ],
+ "zoom": 1.3,
+ "focusY": 470,
+ "panels": [
+  {
+   "label": "BEFORE: presets",
+   "trackSrc": "tsunami-data-center/cards/you.json"
+  },
+  {
+   "label": "AFTER: acting",
+   "trackSrc": "acting-lab/tsunami-bathroom.track.json"
+  }
+ ]
+}

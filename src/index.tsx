@@ -1,6 +1,6 @@
 import { BlenderWorkbench } from "./videos/blender-workbench/BlenderWorkbench";
 import { BlenderEeveeWorkbench } from "./videos/blender-workbench/BlenderEeveeWorkbench";
-import { calculateStickCardMetadata, StickCardSequence } from "./lib/blender";
+import { ActingLab, ActingSheet, calculateActingLabMetadata, calculateStickCardMetadata, StickCardSequence } from "./lib/blender";
 import { FPS as WORKBENCH_FPS, FRAMES as WORKBENCH_FRAMES } from "./videos/blender-workbench/direction";
 import { UpsideDownCryoPod } from "./videos/upside-down-cryo-pod/UpsideDownCryoPod";
 import { UpsideDownCryoPodEevee } from "./videos/upside-down-cryo-pod/UpsideDownCryoPodEevee";
@@ -56,6 +56,20 @@ import { DOORWAY_FPS, DOORWAY_FRAMES } from "./videos/motel-room-he-never-entere
 
 const Root = () => (
   <>
+    <Composition
+      id="ActingLab"
+      component={ActingLab}
+      durationInFrames={1}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{ labSrc: "acting-lab/tsunami-bathroom.json" }}
+      calculateMetadata={calculateActingLabMetadata}
+    />
+    <Composition id="ActingSheetFaces" component={ActingSheet} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ page: "faces" as const }} />
+    <Composition id="ActingSheetArms" component={ActingSheet} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ page: "arms" as const }} />
+    <Composition id="ActingSheetBodies" component={ActingSheet} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ page: "bodies" as const }} />
+    <Composition id="ActingSheetOutfits" component={ActingSheet} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ page: "outfits" as const }} />
     <Composition
       id="UpsideDownCryoPod"
       component={UpsideDownCryoPodEevee}
